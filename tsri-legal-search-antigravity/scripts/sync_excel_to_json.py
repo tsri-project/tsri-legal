@@ -255,21 +255,26 @@ def main():
         json.dump(items, f, ensure_ascii=False, indent=2)
     print(f"✅ Successfully exported {len(items)} items to {OUT_JSON}")
     
-    # Update EMBEDDED_DATA in index.html
+    # Update EMBEDDED_DATA in index.html safely without regex backslash unescaping
     if os.path.exists(INDEX_HTML):
         with open(INDEX_HTML, "r", encoding="utf-8") as f:
             html_content = f.read()
             
         json_str = json.dumps(items, ensure_ascii=False)
-        # Replace const EMBEDDED_DATA = [...];
-        pattern = r"const EMBEDDED_DATA = \[.*?\];"
-        new_embedded = f"const EMBEDDED_DATA = {json_str};"
+        tag_start = "const EMBEDDED_DATA = ["
+        tag_end = "];"
         
-        updated_html, count = re.subn(pattern, new_embedded, html_content, count=1, flags=re.DOTALL)
-        if count > 0:
-            with open(INDEX_HTML, "w", encoding="utf-8") as f:
-                f.write(updated_html)
-            print(f"✅ Successfully updated EMBEDDED_DATA in {INDEX_HTML}")
+        start_idx = html_content.find(tag_start)
+        if start_idx != -1:
+            end_idx = html_content.find(tag_end, start_idx)
+            if end_idx != -1:
+                end_idx += len(tag_end)
+                updated_html = html_content[:start_idx] + f"const EMBEDDED_DATA = {json_str};" + html_content[end_idx:]
+                with open(INDEX_HTML, "w", encoding="utf-8") as f:
+                    f.write(updated_html)
+                print(f"✅ Successfully updated EMBEDDED_DATA in {INDEX_HTML}")
+            else:
+                print("⚠️ Could not find end of EMBEDDED_DATA array in index.html")
         else:
             print("⚠️ Could not find const EMBEDDED_DATA pattern in index.html")
 
