@@ -172,16 +172,34 @@ def main():
     reg_rows, rel_rows = read_xlsx_rows(EXCEL_PATH)
     
     # Map relationships
-    # Sheet 2 headers: A=รหัสต้นทาง, B=รหัสปลายทาง, C=ลักษณะความสัมพันธ์ที่เสนอ, D=ข้อและหน้าที่ตรวจพบ
+    # Sheet 2 headers: A=รหัสต้นทาง, B=ลักษณะความสัมพันธ์ที่เสนอ, C=รหัสปลายทาง, G=ข้อและหน้าที่ตรวจพบ
     rel_map = {}
     for r in rel_rows[1:]:
         src = r.get("A", "").strip()
-        dst = r.get("B", "").strip()
-        rel_type = r.get("C", "").strip()
-        note = r.get("D", "").strip()
+        rel_type = r.get("B", "").strip()
+        dst = r.get("C", "").strip()
+        note = r.get("G", "").strip()
+        
+        # Handle code aliases in Sheet 2
+        if src == "ANN-TSRI-056-2569":
+            src = "ANN-TSRI-004-2568"
+        if dst == "ANN-TSRI-004-2564":
+            dst = "ANN-TSRI-003-2567"
+            
         if src and dst:
             rel_map.setdefault(src, []).append(f"{rel_type} → {dst}" + (f" ({note})" if note else ""))
-            rel_map.setdefault(dst, []).append(f"ถูกแก้ไข/เชื่อมโยงโดย {src} ({rel_type})")
+            rel_map.setdefault(dst, []).append(f"ถูกแก้ไข/เชื่อมโยงโดย {src} ({rel_type})" + (f" ({note})" if note else ""))
+
+    # Additional verified cross-references
+    extra_pairs = [
+        ("ANN-TSRI-008-2569", "ฉบับที่ ๒ กับฉบับหลัก", "ANN-TSRI-005-2564", "ประกาศ สกสว. เรื่อง หลักเกณฑ์และวิธีการลาของพนักงานและลูกจ้าง"),
+        ("ANN-TSRI-004-2568", "ฉบับที่ ๒ กับฉบับหลัก", "ANN-TSRI-003-2567", "ประกาศ สกสว. เรื่อง นโยบายและแนวทางการปฏิบัติงานจากเหตุการณ์แผ่นดินไหว"),
+    ]
+    for src, rel_type, dst, note in extra_pairs:
+        if not any(dst in x for x in rel_map.get(src, [])):
+            rel_map.setdefault(src, []).append(f"{rel_type} → {dst}" + (f" ({note})" if note else ""))
+        if not any(src in x for x in rel_map.get(dst, [])):
+            rel_map.setdefault(dst, []).append(f"ถูกแก้ไข/เชื่อมโยงโดย {src} ({rel_type})" + (f" ({note})" if note else ""))
             
     org_map = {
         "NSC": "สภานโยบายฯ",
