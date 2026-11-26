@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบสืบค้นเอกสารและสร้างเชิงอรรถรายงานวิจัย สกสว. (๑๐๐ รายการ) | โครงการ ORG๖๘F๕๐๐๔</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Thai Academic Fonts: Sarabun & Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tsriNavy: '#1E3A8A',
+            tsriNavyDark: '#172554',
+            tsriOrange: '#EA580C',
+            tsriOrangeLight: '#FFF7ED',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', '"Sarabun"', 'sans-serif'],
+            sarabun: ['"Sarabun"', '"Noto Sans Thai"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for clean academic desktop/tablet experience */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .academic-preview {
+      font-family: 'Sarabun', 'Noto Sans Thai', serif;
+      line-height: 1.75;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Header Bar -->
+  <header class="bg-gradient-to-r from-tsriNavyDark via-tsriNavy to-blue-800 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base sm:text-lg lg:text-xl font-bold tracking-tight leading-snug">
+                ระบบสืบค้นเอกสารและสร้างเชิงอรรถรายงานวิจัย สกสว. (๑๐๐ รายการ)
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-tsriOrange text-white shadow-sm">
+                โครงการ ORG๖๘F๕๐๐๔
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-blue-100 mt-0.5">
+              ฐานข้อมูลกฎหมาย ระเบียบ ประกาศ ข้อบังคับ คำสั่ง และคู่มือปฏิบัติงาน สกสว. ตามมาตรฐาน ISO 15489 (พร้อมส่งออกเข้า Word ในคลิกเดียว)
+            </p>
+          </div>
+        </div>
+
+        <!-- Stats & Quick Reset -->
+        <div class="flex items-center gap-2.5 self-end md:self-center">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-3.5 py-1.5 text-right">
+            <div class="text-[11px] text-blue-200 uppercase tracking-wider">ผลลัพธ์การค้นหา</div>
+            <div class="text-sm sm:text-base font-bold text-white">
+              พบ <span id="stat-found" class="text-orange-300">๑๐๐</span> / <span id="stat-total">๑๐๐</span> รายการ
+            </div>
+          </div>
+          <button id="btn-reset-all" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium text-white transition cursor-pointer" title="ล้างเงื่อนไขการค้นหาและตัวกรองทั้งหมด">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            <span>ล้างตัวกรอง</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search & Filter Control Panel -->
+  <section class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <!-- Real-time Search Input -->
+        <div class="md:col-span-5 relative">
+          <label for="search-input" class="block text-xs font-semibold text-slate-600 mb-1">
+            ค้นหาแบบ Real-time (รหัส DOC-ID, ชื่อเอกสาร, มาตรา, วัตถุประสงค์, SLA)
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </span>
+            <input id="search-input" type="text" placeholder="เช่น มาตรา ๔๓, จัดประเภทหน่วยงาน, เงินยืม, ๔๕ วัน, ANN-NSC..."
+              class="w-full pl-9 pr-8 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-tsriNavy focus:border-tsriNavy transition">
+            <button id="btn-clear-search" type="button" class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter: Cluster -->
+        <div class="md:col-span-3">
+          <label for="filter-cluster" class="block text-xs font-semibold text-slate-600 mb-1">
+            กลุ่มภารกิจ (Cluster A1–A5, B1–B4)
+          </label>
+          <select id="filter-cluster" class="w-full py-2 px-3 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-tsriNavy focus:border-tsriNavy transition">
+            <option value="">ทุกกลุ่มภารกิจ (๙ กลุ่ม)</option>
+            <option value="A1">A1: นโยบาย ยุทธศาสตร์ และแผน ววน.</option>
+            <option value="A2">A2: งบประมาณ คำของบ จัดสรร และคำรับรอง</option>
+            <option value="A3">A3: พัฒนากองทุน แหล่งเงิน และระบบนิเวศ</option>
+            <option value="A4">A4: ความร่วมมือและการใช้ประโยชน์ผลงานวิจัย</option>
+            <option value="A5">A5: ฐานข้อมูลกลางและติดตามประเมินผล</option>
+            <option value="B1">B1: โครงสร้าง ธรรมาภิบาล และการมอบอำนาจ</option>
+            <option value="B2">B2: การบริหารงานบุคคล วินัย และสวัสดิการ</option>
+            <option value="B3">B3: การเงินสำนักงาน พัสดุ และอาคารสถานที่</option>
+            <option value="B4">B4: บัญชี ตรวจสอบภายใน และรายงานประจำปี</option>
+          </select>
+        </div>
+
+        <!-- Filter: Document Type -->
+        <div class="md:col-span-2">
+          <label for="filter-type" class="block text-xs font-semibold text-slate-600 mb-1">
+            ประเภทเอกสาร
+          </label>
+          <select id="filter-type" class="w-full py-2 px-3 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-tsriNavy focus:border-tsriNavy transition">
+            <option value="">ทุกประเภท (๑๐ ประเภท)</option>
+            <option value="LAW">พระราชบัญญัติ (LAW)</option>
+            <option value="REG">ระเบียบ (REG)</option>
+            <option value="ANN">ประกาศ / หลักเกณฑ์ (ANN)</option>
+            <option value="BYL">ข้อบังคับ (BYL)</option>
+            <option value="ORD">คำสั่ง (ORD)</option>
+            <option value="GUIDE">คู่มือปฏิบัติงาน / แนวทาง (GUIDE)</option>
+            <option value="SOP">ขั้นตอนการทำงานมาตรฐาน (SOP)</option>
+            <option value="EVD">เอกสารหลักฐานประกอบ (EVD)</option>
+            <option value="TOR">ขอบเขตของงาน / สัญญา (TOR)</option>
+            <option value="REP">รายงานวิจัย / ผลการศึกษา (REP)</option>
+          </select>
+        </div>
+
+        <!-- Filter: Issuing Org -->
+        <div class="md:col-span-2">
+          <label for="filter-org" class="block text-xs font-semibold text-slate-600 mb-1">
+            องค์กรผู้ออก / หมวด
+          </label>
+          <select id="filter-org" class="w-full py-2 px-3 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-tsriNavy focus:border-tsriNavy transition">
+            <option value="">ทุกองค์กร / หมวด</option>
+            <option value="NSC">สภานโยบายฯ (NSC)</option>
+            <option value="CSRP">กสว. (CSRP)</option>
+            <option value="BOARD">คณะกรรมการอำนวยการ สกสว. (BOARD)</option>
+            <option value="TSRI">สำนักงาน สกสว. (TSRI)</option>
+            <option value="SRI">พ.ร.บ.ส่งเสริม ววน. (SRI)</option>
+            <option value="REL">กฎหมายกลาง / TRIUP (REL)</option>
+            <option value="PROJ">โครงการวิจัย (PROJ)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Preset Chips for Researchers -->
+      <div class="flex flex-wrap items-center gap-2 mt-3 pt-2.5 border-t border-slate-100">
+        <span class="text-xs font-semibold text-slate-500">ชุดสืบค้นด่วน:</span>
+        <button type="button" data-preset="org-type" class="preset-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 text-tsriNavy hover:bg-blue-100 border border-blue-200 transition cursor-pointer">
+          ชุดประกาศจัดประเภทหน่วยงาน (๕ ฉบับ)
+        </button>
+        <button type="button" data-preset="mother-laws" class="preset-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 text-tsriNavy hover:bg-blue-100 border border-blue-200 transition cursor-pointer">
+          กฎหมายแม่บทระดับที่ ๑ (๔ ฉบับ)
+        </button>
+        <button type="button" data-preset="triup" class="preset-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-orange-50 text-tsriOrange hover:bg-orange-100 border border-orange-200 transition cursor-pointer">
+          ชุด พ.ร.บ. TRIUP และระเบียบใช้ประโยชน์ฯ
+        </button>
+        <button type="button" data-preset="budget-csrp" class="preset-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition cursor-pointer">
+          หลักเกณฑ์คำของบประมาณ กสว. (A2)
+        </button>
+        <button type="button" data-preset="org-manual" class="preset-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition cursor-pointer">
+          คู่มือบริหารโครงการ ORG และ SOP
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main 2-Column Workspace -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Document List (7 cols on lg) -->
+      <div class="lg:col-span-7 space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-bold text-slate-700 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-tsriNavy"></span>
+            <span>รายการเอกสารในฐานข้อมูล (คลิกการ์ดเพื่อสกัดข้อมูล หรือติ๊กเพื่อรวมชุดเชิงอรรถ)</span>
+          </h2>
+          <span id="page-indicator" class="text-xs text-slate-500">แสดงทั้งหมด ๑๐๐ รายการ</span>
+        </div>
+
+        <!-- Document Cards Container -->
+        <div id="doc-list-container" class="space-y-2.5">
+          <!-- Cards populated via JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm">
+          <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-slate-700">ไม่พบเอกสารที่ตรงกับเงื่อนไขการค้นหา</h3>
+          <p class="text-sm text-slate-500 mt-1">ลองเปลี่ยนคำค้นหา หรือกดปุ่ม "ล้างตัวกรอง" เพื่อแสดงเอกสารทั้ง ๑๐๐ รายการ</p>
+          <button id="btn-empty-reset" type="button" class="mt-4 px-4 py-2 rounded-xl bg-tsriNavy text-white text-sm font-medium hover:bg-blue-900 transition cursor-pointer">
+            แสดงเอกสารทั้งหมด
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Sticky Extraction & Word Synthesis Panel (5 cols on lg) -->
+      <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
+
+        <!-- Box 1: Single Document Detail & Word Citation Generator -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-tsriOrange text-white text-xs font-bold">๑</span>
+              <h2 class="text-sm font-bold">รายละเอียดรายฉบับ & สร้างข้อความเข้า Word</h2>
+            </div>
+            <span id="detail-doc-id" class="text-xs font-mono bg-white/15 px-2.5 py-0.5 rounded-md text-orange-200">
+              LAW-NSC-001-2562
+            </span>
+          </div>
+
+          <div class="p-4 space-y-3.5 max-h-[62vh] overflow-y-auto">
+            <!-- Badges -->
+            <div class="flex flex-wrap items-center gap-1.5" id="detail-badges">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Official Full Title -->
+            <div>
+              <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">ชื่อเต็มทางราชการ</div>
+              <h3 id="detail-title" class="text-sm sm:text-base font-bold text-tsriNavy leading-snug mt-0.5">
+                <!-- Populated by JS -->
+              </h3>
+            </div>
+
+            <!-- Metadata Grid -->
+            <div class="grid grid-cols-1 gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200/80 text-xs">
+              <div>
+                <span class="font-bold text-slate-700">แหล่งที่มา / ราชกิจจานุเบกษา / ฐานอำนาจ:</span>
+                <p id="detail-source" class="text-slate-600 mt-0.5 leading-relaxed"></p>
+              </div>
+              <div class="border-t border-slate-200 pt-2">
+                <span class="font-bold text-slate-700">ความสัมพันธ์ฉบับแก้ไข (Cross-Reference):</span>
+                <p id="detail-rel" class="text-slate-600 mt-0.5 leading-relaxed"></p>
+              </div>
+              <div class="border-t border-slate-200 pt-2">
+                <span class="font-bold text-slate-700">วัตถุประสงค์และสาระสำคัญ:</span>
+                <p id="detail-obj" class="text-slate-700 mt-0.5 leading-relaxed"></p>
+              </div>
+              <div class="border-t border-slate-200 pt-2">
+                <span class="font-bold text-slate-700">อำนาจหน้าที่ / หน่วยงานรับผิดชอบ / กระบวนงาน:</span>
+                <p id="detail-auth" class="text-slate-600 mt-0.5 leading-relaxed"></p>
+              </div>
+              <div class="border-t border-slate-200 pt-2 bg-amber-50/70 -mx-1 px-2 py-1.5 rounded-lg border border-amber-200/60">
+                <span class="font-bold text-amber-900">เงื่อนไขเวลาวิกฤต / เพดานบังคับ (SLA & Triggers):</span>
+                <p id="detail-sla" class="text-amber-800 mt-0.5 leading-relaxed font-medium"></p>
+              </div>
+            </div>
+
+            <!-- Generated Word Snippets Preview (Single Doc) -->
+            <div class="space-y-2.5 pt-1">
+              <!-- Body Paragraph Preview -->
+              <div class="rounded-xl border border-blue-200 bg-blue-50/40 p-3">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-xs font-bold text-tsriNavy">ตัวอย่างข้อความสรุปเข้าเนื้อหารายงาน (ไม่มีรหัสแทรก)</span>
+                  <button id="btn-copy-single-body" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-tsriNavy hover:bg-blue-900 active:scale-[0.99] text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                    </svg>
+                    <span>คัดลอกข้อความสรุปเข้าเนื้อหารายงาน</span>
+                  </button>
+                </div>
+                <p id="preview-single-body" class="academic-preview text-xs sm:text-[13px] text-slate-800 bg-white p-2.5 rounded-lg border border-blue-100 select-all"></p>
+              </div>
+
+              <!-- Footnote Preview -->
+              <div class="rounded-xl border border-orange-200 bg-tsriOrangeLight/60 p-3">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-xs font-bold text-tsriOrange">ตัวอย่างเชิงอรรถรายฉบับ (วางท้ายหน้า Word)</span>
+                  <button id="btn-copy-single-footnote" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-tsriOrange hover:bg-orange-700 active:scale-[0.99] text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                    </svg>
+                    <span>คัดลอกเชิงอรรถรายฉบับ (Footnote)</span>
+                  </button>
+                </div>
+                <p id="preview-single-footnote" class="academic-preview text-xs sm:text-[13px] text-slate-800 bg-white p-2.5 rounded-lg border border-orange-100 select-all"></p>
+              </div>
+            </div>
+
+            <!-- Drive Link Button -->
+            <div class="pt-1 flex items-center justify-between border-t border-slate-100">
+              <span class="text-[11px] text-slate-400">ทะเบียนสืบค้น: <strong id="detail-reg-id" class="text-slate-600">R002</strong></span>
+              <a id="detail-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-tsriNavy hover:text-tsriOrange transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+                <span>เปิดไฟล์ต้นฉบับ (Google Drive)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 2: Multi-Document Footnote & Synthesis Builder -->
+        <div class="bg-white rounded-2xl border-2 border-tsriNavy/20 shadow-md overflow-hidden">
+          <div class="bg-gradient-to-r from-tsriNavy to-blue-900 text-white px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-white text-tsriNavy text-xs font-bold">๒</span>
+              <div>
+                <h2 class="text-sm font-bold leading-tight">เครื่องมือรวบรวมเอกสารหลายฉบับเข้าด้วยกัน</h2>
+                <p class="text-[11px] text-blue-200">สร้างข้อความเกริ่นนำและเชิงอรรถรวมทั้งชุด (ตามรูปแบบรายงาน สกสว.)</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="basket-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-tsriOrange text-white">
+                ๐ ฉบับ
+              </span>
+              <button id="btn-clear-basket" type="button" class="text-xs text-blue-200 hover:text-white underline cursor-pointer">
+                ล้างชุด
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 space-y-3">
+            <!-- Selected Items Reorderable List -->
+            <div id="basket-empty-msg" class="text-center py-4 px-3 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+              <p class="text-xs text-slate-600 font-medium">ยังไม่ได้เลือกเอกสารเข้าชุดเชิงอรรถรวม</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">กดปุ่ม <span class="text-tsriNavy font-semibold">"+ เพิ่มลงชุดเชิงอรรถรวม"</span> ที่การ์ดฝั่งซ้าย หรือเลือกชุดตัวอย่างด้านล่าง</p>
+              <button id="btn-load-sample-basket" type="button" class="mt-2.5 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-tsriNavy border border-blue-200 text-xs font-semibold transition cursor-pointer">
+                <span>โหลดตัวอย่าง: ชุดประกาศจัดประเภทหน่วยงาน ๕ ฉบับ</span>
+              </button>
+            </div>
+
+            <div id="basket-items-list" class="hidden space-y-1.5 max-h-40 overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Synthesis Outputs (Shown when >= 1 item selected) -->
+            <div id="basket-outputs" class="hidden space-y-3 pt-1">
+              <!-- Output 1: Main Body Lead-in Text -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-xs font-bold text-slate-700">๑) ข้อความเกริ่นนำในเนื้อหาหลัก</span>
+                  <button id="btn-copy-group-body" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-tsriNavy hover:bg-blue-900 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                    </svg>
+                    <span>คัดลอกเกริ่นนำ</span>
+                  </button>
+                </div>
+                <p id="preview-group-body" class="academic-preview text-xs sm:text-[13px] text-slate-800 bg-white p-2.5 rounded-lg border border-slate-200 select-all"></p>
+              </div>
+
+              <!-- Output 2: Combined Footnote Text -->
+              <div class="rounded-xl border border-orange-300 bg-tsriOrangeLight p-3">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-xs font-bold text-tsriOrange">๒) ข้อความเชิงอรรถรวมทั้งชุด (วางท้ายหน้า Word)</span>
+                  <button id="btn-copy-group-footnote" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-tsriOrange hover:bg-orange-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                    </svg>
+                    <span>คัดลอกเชิงอรรถรวมทั้งชุด</span>
+                  </button>
+                </div>
+                <p id="preview-group-footnote" class="academic-preview text-xs sm:text-[13px] text-slate-900 bg-white p-2.5 rounded-lg border border-orange-200 select-all"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>
+        โครงการวิจัยเพื่อพัฒนาการปฏิบัติงานตามพันธกิจ (Operational Research Grant: ORG) สัญญาเลขที่ <strong class="text-slate-700">ORG๖๘F๕๐๐๔</strong>
+      </div>
+      <div>
+        ฐานข้อมูลเอกสารกฎหมายและข้อกำหนด สกสว. ครบทั้ง <strong class="text-tsriNavy">๑๐๐ รายการ</strong> (ISO 15489 Traceability)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <script>
+    // =========================================================================
+    // 1. EMBEDDED OFFICIAL TSRI 100-DOCUMENT DATABASE (tsri_laws_100.json)
+    // =========================================================================
+    const TSRI_LAWS_100 = [
+      {
+        "id": "R002",
+        "code": "LAW-NSC-001-2562",
+        "type": "LAW",
+        "org": "NSC",
+        "level": "ระดับ ๑: กฎหมายแม่บท",
+        "cluster": "A1–A5, B1–B4",
+        "cat": "หมวด ๑: แม่บท สภานโยบายฯ",
+        "title": "พระราชบัญญัติสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ พ.ศ. ๒๕๖๒",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๖ ตอนที่ ๕๗ ก หน้า ๘–๔๑ (มาตรา ๑–๘๐) ประกาศใช้เมื่อวันที่ ๑ พฤษภาคม พ.ศ. ๒๕๖๒",
+        "rel": "กฎหมายแม่บทจัดตั้งและโครงสร้างองค์กรหลัก แก้ไขเพิ่มเติมโดยพระราชบัญญัติสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ (ฉบับที่ ๒) พ.ศ. ๒๕๖๘ (เฉพาะมาตรา ๑๒ (๑))",
+        "obj": "จัดตั้งสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.) และกองทุนส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เพื่อกำหนดนโยบาย ยุทธศาสตร์ แผน และกลไกการจัดสรรงบประมาณด้าน อววน. ของประเทศให้เป็นเอกภาพ",
+        "auth": "มาตรา ๔๐–๔๒ (อำนาจ กสว. ๑๗ ประการ), มาตรา ๔๓ (ฐานะนิติบุคคลของ สกสว. ไม่เป็นส่วนราชการหรือรัฐวิสาหกิจ และห้ามดำเนินการวิจัยเอง), มาตรา ๔๔ (ภารกิจหลัก ๑๕ ประการของ สกสว.), มาตรา ๔๖–๔๗ (คณะกรรมการอำนวยการ สกสว.), มาตรา ๕๔–๖๕ (กองทุนส่งเสริม ววน. และการติดตามประเมินผล)",
+        "sla": "ส่งงบการเงินสำนักงานและกองทุนให้ผู้สอบบัญชีตรวจสอบภายใน ๙๐ วัน และรายงานผลต่อ อนก.สกสว./กสว. พร้อมจัดทำรายงานประจำปีภายใน ๑๘๐ วันนับแต่วันสิ้นปีงบประมาณ (มาตรา ๕๑, ๕๒, ๖๐–๖๒)",
+        "proc": "P01–P27 (ทุกกระบวนงานหลัก)",
+        "link": "https://drive.google.com/drive/folders/tsri-law-nsc-001"
+      },
+      {
+        "id": "R003",
+        "code": "LAW-NSC-002-2568",
+        "type": "LAW",
+        "org": "NSC",
+        "level": "ระดับ ๑: กฎหมายแม่บท",
+        "cluster": "A2",
+        "cat": "หมวด ๑: แม่บท สภานโยบายฯ",
+        "title": "พระราชบัญญัติสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ (ฉบับที่ ๒) พ.ศ. ๒๕๖๘",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๒ ตอนที่ ๑๔ ก หน้า ๔–๖ (มาตรา ๑–๓) ประกาศใช้เมื่อวันที่ ๒๔ มีนาคม พ.ศ. ๒๕๖๘",
+        "rel": "แก้ไขเพิ่มเติมพระราชบัญญัติสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ พ.ศ. ๒๕๖๒ โดยยกเลิกความในมาตรา ๑๒ (๑) เดิม",
+        "obj": "ปรับปรุงองค์ประกอบและอำนาจหน้าที่ของคณะกรรมการพิจารณางบประมาณด้านการอุดมศึกษาในการพิจารณาคำของบประมาณของกองทุนเพื่อพัฒนาการอุดมศึกษาให้สอดคล้องกับกฎหมายว่าด้วยการอุดมศึกษา โดยมิได้เปลี่ยนแปลงบทบัญญัติในส่วนของมาตรา ๑๒ (๒) หรืออำนาจหน้าที่ของ กสว. และ สกสว. แต่อย่างใด",
+        "auth": "สภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ และคณะกรรมการพิจารณางบประมาณด้านการอุดมศึกษา (คงกลไกคณะกรรมการพิจารณางบประมาณด้าน ววน. ตามมาตรา ๑๒ (๒) ไว้ตามเดิม)",
+        "sla": "พิจารณาคำของบประมาณก่อนเสนอไปยังสำนักงบประมาณเพื่อเสนอคณะรัฐมนตรีตามปฏิทินงบประมาณประจำปี",
+        "proc": "P04, P05",
+        "link": "https://drive.google.com/drive/folders/tsri-law-nsc-002"
+      },
+      {
+        "id": "R004",
+        "code": "LAW-SRI-001-2562",
+        "type": "LAW",
+        "org": "SRI",
+        "level": "ระดับ ๑: กฎหมายแม่บท",
+        "cluster": "A1–A5, B1",
+        "cat": "หมวด ๒: แม่บท ส่งเสริม ววน.",
+        "title": "พระราชบัญญัติการส่งเสริมวิทยาศาสตร์ การวิจัยและนวัตกรรม พ.ศ. ๒๕๖๒",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๖ ตอนที่ ๖๘ ก หน้า ๑–๑๘ (มาตรา ๑–๓๙) ประกาศใช้เมื่อวันที่ ๒๕ พฤษภาคม พ.ศ. ๒๕๖๒",
+        "rel": "กฎหมายแม่บทคู่ขนานเชิงระบบและกลไกปฏิบัติการ แก้ไขเพิ่มเติมโดยพระราชบัญญัติการส่งเสริมวิทยาศาสตร์ การวิจัยและนวัตกรรม (ฉบับที่ ๒) พ.ศ. ๒๕๖๘ (แก้ไขมาตรา ๑๘)",
+        "obj": "วางกลไกการขับเคลื่อนระบบวิทยาศาสตร์ วิจัยและนวัตกรรมทั้งห่วงโซ่ ตั้งแต่การจัดประเภทหน่วยงาน ๖ ประเภท การจัดทำนโยบาย ยุทธศาสตร์ และแผนด้าน ววน. การจัดทำประมาณการกรอบวงเงินและคำของบประมาณ การจัดซื้อจัดจ้างเพื่อการวิจัย บุคลากรวิจัย ฐานข้อมูลกลาง การนำผลงานวิจัยไปใช้ประโยชน์ และมาตรฐานจริยธรรมการวิจัย",
+        "auth": "มาตรา ๗ (การจัดประเภทหน่วยงาน ๖ ประเภทโดยสภานโยบายฯ และตัวชี้วัดโดย กสว.), มาตรา ๙ (ข้อยกเว้นให้หน่วยงานนโยบาย/ให้ทุนวิจัยเพื่อพัฒนางานในหน้าที่ได้), มาตรา ๑๖–๑๘ (คำของบประมาณรายแผนงาน), มาตรา ๒๒–๒๗ (ฐานข้อมูลกลาง วช. และการใช้ข้อมูลของ สกสว.), มาตรา ๒๘–๓๑ (การใช้ประโยชน์ผลงานวิจัย), มาตรา ๓๒–๓๓ (มาตรฐานและจริยธรรมการวิจัย)",
+        "sla": "โทษอาญาตามมาตรา ๓๖ กรณีผู้มีหน้าที่รักษาความลับเปิดเผยข้อมูลโดยมิชอบ (จำคุกไม่เกิน ๕ ปี หรือปรับไม่เกิน ๑๐๐,๐๐๐ บาท หรือทั้งจำทั้งปรับ)",
+        "proc": "P01–P15, P22",
+        "link": "https://drive.google.com/drive/folders/tsri-law-sri-001"
+      },
+      {
+        "id": "R005",
+        "code": "LAW-SRI-002-2568",
+        "type": "LAW",
+        "org": "SRI",
+        "level": "ระดับ ๑: กฎหมายแม่บท",
+        "cluster": "A2",
+        "cat": "หมวด ๒: แม่บท ส่งเสริม ววน.",
+        "title": "พระราชบัญญัติการส่งเสริมวิทยาศาสตร์ การวิจัยและนวัตกรรม (ฉบับที่ ๒) พ.ศ. ๒๕๖๘",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๒ ตอนที่ ๑๔ ก หน้า ๒๔–๒๖ (มาตรา ๑–๓) ประกาศใช้เมื่อวันที่ ๒๔ มีนาคม พ.ศ. ๒๕๖๘",
+        "rel": "แก้ไขเพิ่มเติมพระราชบัญญัติการส่งเสริมวิทยาศาสตร์ การวิจัยและนวัตกรรม พ.ศ. ๒๕๖๒ (มาตรา ๓ ยกเลิกความในมาตรา ๑๘ เดิมและบัญญัติใหม่)",
+        "obj": "ปรับปรุงรูปแบบนิติสัมพันธ์ในการจัดสรรเงินอุดหนุนโครงการต่อเนื่องหลายปีงบประมาณจากเดิมที่เรียกว่า 'ข้อตกลง' ให้เปลี่ยนเป็น 'คำรับรองการปฏิบัติตามเงื่อนไขของการรับเงินอุดหนุน' เพื่อให้สอดคล้องกับกฎหมายว่าด้วยการอุดมศึกษาและลดความคลุมเครือทางกฎหมายในการเบิกจ่ายเงินกองทุนเกินหนึ่งปีงบประมาณ",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.) และหน่วยงานในระบบวิจัยและนวัตกรรม",
+        "sla": "รองรับการทำคำรับรองการปฏิบัติตามเงื่อนไขของการรับเงินอุดหนุนเพื่อดำเนินโครงการที่ได้รับเงินงบประมาณจากกองทุนส่งเสริม ววน. เกินหนึ่งปีงบประมาณ",
+        "proc": "P06",
+        "link": "https://drive.google.com/drive/folders/tsri-law-sri-002"
+      },
+      {
+        "id": "R006",
+        "code": "LAW-REL-001-2561",
+        "type": "LAW",
+        "org": "REL",
+        "level": "ระดับ ๓: กฎหมายที่เกี่ยวข้อง",
+        "cluster": "A2, A5, B3",
+        "cat": "หมวด ๓: กฎหมายที่เกี่ยวข้อง",
+        "title": "พระราชบัญญัติวิธีการงบประมาณ พ.ศ. ๒๕๖๑",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๕ ตอนที่ ๙๒ ก หน้า ๑–๑๘ (มาตรา ๑–๖๑) ประกาศใช้เมื่อวันที่ ๑๑ พฤศจิกายน พ.ศ. ๒๕๖๑",
+        "rel": "กฎหมายกลางด้านการงบประมาณของรัฐที่บังคับใช้ร่วมกับกระบวนการจัดทำคำของบประมาณของ สกสว. และกองทุนส่งเสริม ววน.",
+        "obj": "กำหนดหลักเกณฑ์และวิธีการจัดทำงบประมาณ การบริหารงบประมาณรายจ่าย การควบคุมงบประมาณ และการประเมินผลและรายงานการใช้จ่ายงบประมาณของรัฐให้มุ่งผลสัมฤทธิ์และมีความคุ้มค่า",
+        "auth": "สำนักงบประมาณ คณะรัฐมนตรี และ สกสว. ในฐานะหน่วยรับงบประมาณตามมาตรา ๔ (๗) และกลไกกลั่นกรองงบประมาณด้าน ววน.",
+        "sla": "การก่อหนี้ผูกพันตั้งแต่ ๑,๐๐๐ ล้านบาทขึ้นไปต้องเสนอคณะรัฐมนตรี (มาตรา ๒๖) และการรายงานผลการใช้จ่ายงบประมาณต่อสำนักงบประมาณภายใน ๔๕ วันหลังสิ้นปีงบประมาณ (มาตรา ๕๐)",
+        "proc": "P04, P05, P19",
+        "link": "https://drive.google.com/drive/folders/tsri-law-rel-001"
+      },
+      {
+        "id": "R007",
+        "code": "LAW-REL-002-2561",
+        "type": "LAW",
+        "org": "REL",
+        "level": "ระดับ ๓: กฎหมายที่เกี่ยวข้อง",
+        "cluster": "B4, B3, A2, A3",
+        "cat": "หมวด ๓: กฎหมายที่เกี่ยวข้อง",
+        "title": "พระราชบัญญัติวินัยการเงินการคลังของรัฐ พ.ศ. ๒๕๖๑",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๕ ตอนที่ ๒๗ ก หน้า ๑–๒๓ (มาตรา ๑–๘๗) ประกาศใช้เมื่อวันที่ ๑๙ เมษายน พ.ศ. ๒๕๖๑",
+        "rel": "กฎหมายกลางกำกับวินัยทางการคลังของหน่วยงานของรัฐและการบริหารเงินนอกงบประมาณของ สกสว. และกองทุนส่งเสริม ววน.",
+        "obj": "กำหนดกรอบการดำเนินการทางการคลังและงบประมาณของรัฐ วินัยทางการคลังด้านรายได้และรายจ่ายทั้งเงินงบประมาณและเงินนอกงบประมาณ การจัดทำบัญชี และการตรวจสอบภายใน",
+        "auth": "กระทรวงการคลัง คณะกรรมการนโยบายการเงินการคลังของรัฐ และ สกสว. ในฐานะหน่วยงานของรัฐตามมาตรา ๔ (๗) (สำนัก F5 และหน่วยตรวจสอบภายใน IA)",
+        "sla": "ส่งรายงานการเงินให้ผู้สอบบัญชีตรวจสอบภายใน ๙๐ วันนับแต่วันสิ้นปีงบประมาณ (มาตรา ๗๐–๗๑) และจัดให้มีการตรวจสอบภายในและควบคุมภายในตามมาตรฐานกระทรวงการคลัง (มาตรา ๗๙)",
+        "proc": "P07, P19, P27",
+        "link": "https://drive.google.com/drive/folders/tsri-law-rel-002"
+      },
+      {
+        "id": "R008",
+        "code": "LAW-REL-003-2560",
+        "type": "LAW",
+        "org": "REL",
+        "level": "ระดับ ๓: กฎหมายที่เกี่ยวข้อง",
+        "cluster": "B3, B1, A4",
+        "cat": "หมวด ๓: กฎหมายที่เกี่ยวข้อง",
+        "title": "พระราชบัญญัติการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. ๒๕๖๐",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๔ ตอนที่ ๒๔ ก หน้า ๑–๕๔ (มาตรา ๑–๑๓๒) ประกาศใช้เมื่อวันที่ ๒๔ กุมภาพันธ์ พ.ศ. ๒๕๖๐",
+        "rel": "กฎหมายกลางด้านการจัดซื้อจัดจ้างภาครัฐ ประกอบมาตรา ๑๙ แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒ และคำสั่งมอบอำนาจ พด.๗๐/๒๕๖๔",
+        "obj": "กำหนดกรอบมาตรฐานกลางในการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐให้เกิดความคุ้มค่า โปร่งใส มีประสิทธิภาพและประสิทธิผล และตรวจสอบได้",
+        "auth": "คณะกรรมการนโยบายการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ กรมบัญชีกลาง และ สกสว. (มาตรา ๗ (๓) ข้อยกเว้นการจัดซื้อจัดจ้างเพื่อการวิจัยและพัฒนา)",
+        "sla": "ต้องยึดหลักความคุ้มค่า โปร่งใส และตรวจสอบได้ (มาตรา ๘) รวมถึงหลักเกณฑ์การทำสัญญา (มาตรา ๙๓–๙๖) และการควบคุมพัสดุ (มาตรา ๑๑๒–๑๑๓)",
+        "proc": "P21",
+        "link": "https://drive.google.com/drive/folders/tsri-law-rel-003"
+      },
+      {
+        "id": "R009",
+        "code": "LAW-REL-004-2564",
+        "type": "LAW",
+        "org": "REL",
+        "level": "ระดับ ๓: กฎหมายที่เกี่ยวข้อง",
+        "cluster": "A4",
+        "cat": "หมวด ๓: กฎหมายที่เกี่ยวข้อง",
+        "title": "พระราชบัญญัติส่งเสริมการใช้ประโยชน์ผลงานวิจัยและนวัตกรรม พ.ศ. ๒๕๖๔",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๘ ตอนที่ ๗๓ ก หน้า ๙๓–๑๐๓ (มาตรา ๑–๒๓) ประกาศใช้เมื่อวันที่ ๘ พฤศจิกายน พ.ศ. ๒๕๖๔",
+        "rel": "กฎหมายเฉพาะ (TRIUP Act) ที่เชื่อมโยงและขยายผลจากมาตรา ๒๘–๓๑ แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒ รองรับโดยระเบียบและประกาศ อนก./กสว. รวม ๑๒ ฉบับ",
+        "obj": "ปลดล็อกให้ผู้รับทุนหรือนักวิจัยสามารถขอเป็นเจ้าของสิทธิในผลงานวิจัยและนวัตกรรมที่เกิดจากเงินสนับสนุนของภาครัฐได้ เพื่อเร่งรัดการนำผลงานไปใช้ประโยชน์เชิงพาณิชย์และสาธารณประโยชน์ พร้อมกำหนดกลไกการติดตามและบังคับใช้สิทธิโดยรัฐ",
+        "auth": "สภานโยบายฯ คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.) และหน่วยบริหารและจัดการทุน (PMU)",
+        "sla": "ผู้รับทุนต้องนำผลงานไปใช้ประโยชน์ภายใน ๒ ปีนับแต่ได้รับความเป็นเจ้าของ (มาตรา ๑๒–๑๓) และห้ามผู้ให้ทุนเรียกส่วนแบ่งรายได้จากผู้รับทุน คดีพิพาทอยู่ในอำนาจศาลทรัพย์สินทางปัญญาและการค้าระหว่างประเทศ (มาตรา ๒๒)",
+        "proc": "P10, P11, P12",
+        "link": "https://drive.google.com/drive/folders/tsri-law-rel-004"
+      },
+      {
+        "id": "R010",
+        "code": "REG-NSC-001-2562",
+        "type": "REG",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A2, A3",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ระเบียบสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ ว่าด้วยการบริหารกองทุนส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๒",
+        "source": "ประกาศ ณ วันที่ ๑๓ ธันวาคม พ.ศ. ๒๕๖๒ อาศัยอำนาจตามมาตรา ๑๑ (๙) ประกอบมาตรา ๔๑ (๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ระเบียบแม่บทในการบริหารกองทุนส่งเสริม ววน. เป็นฐานอำนาจของประกาศ กสว. ชุดหลักเกณฑ์คำของบประมาณและการใช้จ่ายเงินกองทุน (ANN-CSRP-003 ถึง 013)",
+        "obj": "กำหนดหลักเกณฑ์ วิธีการ และแนวทางให้คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) และ สกสว. ใช้ในการบริหารจัดการและจัดสรรเงินกองทุนส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม",
+        "auth": "สภานโยบายฯ คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) และสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.)",
+        "sla": "กำหนดเพดานงบบริหารจัดการกองทุนของ สกสว. ไม่เกินร้อยละ ๕ ของงบประมาณกองทุนประจำปี (ข้อ ๑๑)",
+        "proc": "P04, P05, P06, P07",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-nsc-001"
+      },
+      {
+        "id": "R011",
+        "code": "REG-NSC-002-2563",
+        "type": "REG",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A3, A4",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ระเบียบสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ ว่าด้วยหลักเกณฑ์และวิธีการสนับสนุนทุนวิจัยและนวัตกรรมแก่ภาคเอกชนและภาคประชาสังคมเพื่อให้นำผลงานวิจัยและนวัตกรรมไปใช้ประโยชน์ พ.ศ. ๒๕๖๓",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๗ ตอนพิเศษ ๒๓๘ ง หน้า ๓–๑๐ ประกาศ ณ วันที่ ๙ ตุลาคม พ.ศ. ๒๕๖๓ อาศัยอำนาจตามมาตรา ๒๘ วรรคสอง แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒",
+        "rel": "เป็นฐานของประกาศ กสว. เรื่อง มาตรการสนับสนุนทุนสำหรับภาคเอกชนฯ พ.ศ. ๒๕๖๔ (ANN-CSRP-015-2564) และมีประเด็นต้องปรับปรุงให้สอดคล้องกับ พ.ร.บ. TRIUP พ.ศ. ๒๕๖๔",
+        "obj": "กำหนดหลักเกณฑ์และรูปแบบการให้ทุนสนับสนุนแก่ภาคเอกชนและภาคประชาสังคม ๕ รูปแบบ ได้แก่ เงินอุดหนุนสมทบ เงินอุดหนุนแบบมีเงื่อนไข เงินอุดหนุนที่ต้องส่งคืน เงินกู้ยืม และรูปแบบอื่น เพื่อผลักดันผลงานวิจัยสู่การใช้ประโยชน์",
+        "auth": "สภานโยบายฯ กสว. สกสว. และหน่วยบริหารและจัดการทุน (PMU)",
+        "sla": "นิติบุคคลภาคเอกชนผู้ขอรับทุนต้องจดทะเบียนในประเทศไทยและมีผู้ถือหุ้นสัญชาติไทยไม่น้อยกว่าร้อยละ ๕๑",
+        "proc": "P07, P10",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-nsc-002"
+      },
+      {
+        "id": "R012",
+        "code": "REG-NSC-003-2565",
+        "type": "REG",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A1, A5",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ระเบียบสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ ว่าด้วยการแจ้ง การนำส่ง การเชื่อมโยงข้อมูล การรายงานผลงานวิจัยและนวัตกรรม และการเปิดเผยข้อมูลการวิจัยในระบบข้อมูลสารสนเทศกลาง พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๐ ตอนพิเศษ ๒๐ ง หน้า ๓–๑๐ ประกาศ ณ วันที่ ๒๗ มกราคม พ.ศ. ๒๕๖๖ อาศัยอำนาจตามมาตรา ๒๒, ๒๓ และ ๓๕ แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒",
+        "rel": "ใช้บังคับควบคู่กับประกาศสภานโยบายฯ เรื่อง การจัดทำฐานข้อมูลการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมฯ พ.ศ. ๒๕๖๕ (ANN-NSC-001-2565)",
+        "obj": "กำหนดรายการข้อมูล ๑๕ รายการ วิธีการ ระยะเวลา และเงื่อนไขการนำส่งและเชื่อมโยงข้อมูลการวิจัยและนวัตกรรมเข้าสู่ระบบสารสนเทศกลาง (NRIIS) เพื่อบูรณาการข้อมูลระดับประเทศ",
+        "auth": "สำนักงานการวิจัยแห่งชาติ (วช.) เป็นผู้รักษาการและดูแลระบบ โดยให้ กสว. เป็นผู้วินิจฉัยชี้ขาดกรณีมีปัญหาการตีความ และเชื่อมโยงข้อมูลสู่ สอวช. และ สกสว.",
+        "sla": "หน่วยงานในระบบต้องนำส่งข้อมูลวิจัย ๑๕ รายการตามรอบที่กำหนด และรายงานผลกระทบต่อเนื่องภายหลังปิดโครงการ",
+        "proc": "P13, P14",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-nsc-003"
+      },
+      {
+        "id": "R013",
+        "code": "REG-NSC-004-2566",
+        "type": "REG",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A3, A4",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ระเบียบสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ ว่าด้วยการร่วมลงทุนระหว่างรัฐและเอกชนในโครงการซึ่งนำผลงานวิจัยและนวัตกรรมไปใช้ประโยชน์ พ.ศ. ๒๕๖๖",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๑ ตอนพิเศษ ๒๕ ง หน้า ๔–๕ ประกาศ ณ วันที่ ๒๖ มกราคม พ.ศ. ๒๕๖๗ อาศัยอำนาจตามมาตรา ๓๑ วรรคหนึ่ง แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒",
+        "rel": "ใช้บังคับควบคู่กับระเบียบสำนักนายกรัฐมนตรีว่าด้วยการร่วมลงทุนระหว่างรัฐและเอกชนฯ พ.ศ. ๒๕๖๖ โดยยกเว้นไม่นำกฎหมายว่าด้วยการร่วมลงทุนระหว่างรัฐและเอกชน (PPP Act) มาใช้บังคับ",
+        "obj": "เปิดโอกาสให้หน่วยงานของรัฐและสถาบันอุดมศึกษาร่วมลงทุนกับภาคเอกชนในการจัดตั้งบริษัทร่วมทุนหรือนิติบุคคลเพื่อร่วมลงทุน (Holding Company) เพื่อนำผลงานวิจัยและนวัตกรรมไปใช้ประโยชน์เชิงพาณิชย์และสังคม",
+        "auth": "สภานโยบายฯ หน่วยงานของรัฐเจ้าของผลงานวิจัย และสถาบันอุดมศึกษา",
+        "sla": "ต้องจัดทำนโยบายการร่วมลงทุนและรายงานผลการร่วมลงทุนต่อสภานโยบายฯ และหน่วยงานกำกับดูแล",
+        "proc": "P07, P11",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-nsc-004"
+      },
+      {
+        "id": "R014",
+        "code": "REG-NSC-005-2565",
+        "type": "REG",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A4",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ระเบียบสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ ว่าด้วยการส่งเสริมและสนับสนุนการนำผลงานวิจัยและนวัตกรรมเกี่ยวกับเทคโนโลยีที่เหมาะสมไปใช้ประโยชน์ พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๐ ตอนพิเศษ ๕๐ ง หน้า ๖–๑๒ ประกาศ ณ วันที่ ๓ มีนาคม พ.ศ. ๒๕๖๖ อาศัยอำนาจตามมาตรา ๑๙ แห่ง พ.ร.บ.ส่งเสริมการใช้ประโยชน์ผลงานวิจัยฯ พ.ศ. ๒๕๖๔",
+        "rel": "เชื่อมโยงกับระเบียบ กสว. ว่าด้วยการจ่ายค่าตอบแทนการใช้ประโยชน์แก่นักวิจัยฯ พ.ศ. ๒๕๖๕ (REG-CSRP-009-2565)",
+        "obj": "กำหนดหน่วยงานเฉพาะและกลไกการถ่ายทอดเทคโนโลยีที่เหมาะสม (Appropriate Technology) เพื่อยกระดับเศรษฐกิจฐานราก ชุมชน เกษตรกร และวิสาหกิจชุมชน",
+        "auth": "สภานโยบายฯ กสว. สกสว. และหน่วยบริหารและจัดการทุน (PMU) ๔ แห่งที่ให้ทุนด้านเทคโนโลยีที่เหมาะสม",
+        "sla": "สกสว. จัดสรรงบประมาณและรายงานผลการดำเนินงานส่งเสริมเทคโนโลยีที่เหมาะสมต่อสภานโยบายฯ อย่างน้อยปีละ ๑ ครั้ง",
+        "proc": "P12",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-nsc-005"
+      },
+      {
+        "id": "R015",
+        "code": "REG-NSC-006-2565",
+        "type": "REG",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A4",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ระเบียบสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ ว่าด้วยการขอใช้ประโยชน์ผลงานวิจัยและนวัตกรรมโดยบุคคลภายนอก พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๐ ตอนพิเศษ ๕๐ ง หน้า ๒–๕ ประกาศ ณ วันที่ ๓ มีนาคม พ.ศ. ๒๕๖๖ อาศัยอำนาจตามมาตรา ๒๐ วรรคสอง แห่ง พ.ร.บ.ส่งเสริมการใช้ประโยชน์ผลงานวิจัยฯ พ.ศ. ๒๕๖๔",
+        "rel": "เชื่อมโยงกับระเบียบว่าด้วยการอุทธรณ์และการพิจารณาอุทธรณ์ฯ พ.ศ. ๒๕๖๕ (REG-NSC-007-2565)",
+        "obj": "กำหนดหลักเกณฑ์และขั้นตอนกรณีบุคคลภายนอกยื่นคำขออนุญาตใช้ประโยชน์ผลงานวิจัยและนวัตกรรมที่เจ้าของผลงานมิได้นำไปใช้ประโยชน์ภายในระยะเวลาที่กำหนด (Compulsory Licensing)",
+        "auth": "สกสว. (สอบสวนและจัดทำสำนวน), กสว. (มีคำสั่งอนุญาต), และสภานโยบายฯ (วินิจฉัยอุทธรณ์)",
+        "sla": "เจ้าของผลงานโต้แย้งได้ภายใน ๓๐ วัน; สกสว. สอบสวนและจัดทำสำนวนให้แล้วเสร็จภายใน ๖๐ วัน; กสว. แจ้งคำสั่งภายใน ๑๔ วัน; อุทธรณ์ต่อสภานโยบายฯ ได้ภายใน ๓๐ วัน",
+        "proc": "P11",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-nsc-006"
+      },
+      {
+        "id": "R016",
+        "code": "REG-NSC-007-2565",
+        "type": "REG",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A4",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ระเบียบสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ และคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการอุทธรณ์และการพิจารณาอุทธรณ์ตามกฎหมายว่าด้วยการส่งเสริมการใช้ประโยชน์ผลงานวิจัยและนวัตกรรม พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๐ ตอนพิเศษ ๕๐ ง หน้า ๑๓–๑๗ ประกาศ ณ วันที่ ๓ มีนาคม พ.ศ. ๒๕๖๖",
+        "rel": "ออกร่วมกันระหว่างสภานโยบายฯ และ กสว. ตามมาตรา ๑๓ วรรคสี่ และมาตรา ๒๐ วรรคสี่ แห่ง พ.ร.บ.ส่งเสริมการใช้ประโยชน์ผลงานวิจัยฯ พ.ศ. ๒๕๖๔",
+        "obj": "วางกลไกการอุทธรณ์ ๓ ชั้น (ผู้อำนวยการ สกสว. → กสว. → สภานโยบายฯ) กรณีคำสั่งเกี่ยวกับการขอขยายระยะเวลาการใช้ประโยชน์ผลงานวิจัยหรือการอนุญาตให้บุคคลภายนอกใช้สิทธิ",
+        "auth": "ผู้อำนวยการ สกสว. คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) และสภานโยบายฯ",
+        "sla": "ยื่นอุทธรณ์คำสั่งผู้ให้ทุนต่อ กสว. ภายใน ๓๐ วัน และอุทธรณ์คำสั่ง กสว. ต่อสภานโยบายฯ ภายใน ๓๐ วัน (สภานโยบายฯ วินิจฉัยให้แล้วเสร็จภายใน ๖๐ วัน)",
+        "proc": "P11",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-nsc-007"
+      },
+      {
+        "id": "R017",
+        "code": "ANN-NSC-001-2565",
+        "type": "ANN",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A5",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ประกาศสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ เรื่อง การจัดทำฐานข้อมูลการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม และหลักเกณฑ์ วิธีการ และเงื่อนไขในการแจ้ง การนำส่ง การเชื่อมโยงข้อมูล การรายงานผลงานวิจัยและนวัตกรรมและการเปิดเผยข้อมูลต่อสาธารณชน พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๐ ตอนพิเศษ ๒๐ ง หน้า ๓๗–๔๗ ประกาศ ณ วันที่ ๒๗ มกราคม พ.ศ. ๒๕๖๖",
+        "rel": "ใช้ควบคู่กับระเบียบสภานโยบายฯ ว่าด้วยการแจ้ง การนำส่ง และการเชื่อมโยงข้อมูลฯ พ.ศ. ๒๕๖๕ (REG-NSC-003-2565)",
+        "obj": "กำหนดสถาปัตยกรรมและหลักการเชื่อมโยงฐานข้อมูลด้านอุดมศึกษาและด้าน ววน. เข้าด้วยกันอย่างไร้รอยต่อ โดยไม่สร้างภาระซ้ำซ้อนแก่ผู้ปฏิบัติงาน และแต่งตั้งคณะกรรมการกำกับนโยบายฐานข้อมูล",
+        "auth": "สภานโยบายฯ กระทรวง อว. วช. สอวช. และผู้อำนวยการ สกสว. (ร่วมเป็นกรรมการกำกับข้อมูลตามข้อ ๑๒ และใช้ข้อมูลตามข้อ ๒๕)",
+        "sla": "เชื่อมโยงข้อมูลเข้าสู่ระบบของ สอวช. และ สกสว. เพื่อใช้ในการจัดทำแผนและงบประมาณ (ข้อ ๒๕)",
+        "proc": "P13, P14",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-nsc-001"
+      },
+      {
+        "id": "R018",
+        "code": "ANN-NSC-002-2564",
+        "type": "ANN",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A1",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ประกาศสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ เรื่อง การจัดประเภทหน่วยงานในระบบวิจัยและนวัตกรรม พ.ศ. ๒๕๖๔",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๙ ตอนพิเศษ ๓๒ ง หน้า ๑–๒ และเอกสารแนบท้าย หน้า ๑–๘ ประกาศ ณ วันที่ ๗ กุมภาพันธ์ พ.ศ. ๒๕๖๕",
+        "rel": "ประกาศหลักฉบับแรกในการจัดประเภทหน่วยงานตามมาตรา ๗ แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒ แก้ไขเพิ่มเติมโดย (ฉบับที่ ๒)–(ฉบับที่ ๕)",
+        "obj": "จัดประเภทหน่วยงานในระบบวิจัยและนวัตกรรมเพื่อบูรณาการบทบาทหน้าที่ระหว่างหน่วยงานด้านนโยบาย ยุทธศาสตร์ แผนและงบประมาณ หน่วยงานด้านการให้ทุน (PMU) และหน่วยงานที่ทำวิจัยและสร้างนวัตกรรม",
+        "auth": "สภานโยบายฯ สอวช. สกสว. และหน่วยงานในระบบวิจัยและนวัตกรรม",
+        "sla": "กำหนดสถานะทางกฎหมายของหน่วยงานในระบบเพื่อใช้เป็นฐานในการขอรับจัดสรรงบประมาณจากกองทุนส่งเสริม ววน.",
+        "proc": "P02",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-nsc-002"
+      },
+      {
+        "id": "R019",
+        "code": "ANN-NSC-003-2566",
+        "type": "ANN",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A1",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ประกาศสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ เรื่อง การจัดประเภทหน่วยงานในระบบวิจัยและนวัตกรรม (ฉบับที่ ๒) พ.ศ. ๒๕๖๖",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๐ ตอนพิเศษ ๑๙๐ ง หน้า ๓๐–๓๑ ประกาศ ณ วันที่ ๙ สิงหาคม พ.ศ. ๒๕๖๖",
+        "rel": "แก้ไขเพิ่มเติมประกาศสภานโยบายฯ เรื่อง การจัดประเภทหน่วยงานในระบบวิจัยและนวัตกรรม พ.ศ. ๒๕๖๔ (ANN-NSC-002-2564)",
+        "obj": "เพิ่มรายชื่อหน่วยงานของรัฐในระบบวิจัยและนวัตกรรมในกลุ่มหน่วยงานที่ทำวิจัยและสร้างนวัตกรรม หน่วยงานด้านมาตรวิทยา มาตรฐาน และการทดสอบ และหน่วยงานด้านการจัดการความรู้และใช้ประโยชน์",
+        "auth": "สภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันประกาศในราชกิจจานุเบกษาเพื่อรองรับการยื่นคำของบประมาณประจำปี",
+        "proc": "P02",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-nsc-003"
+      },
+      {
+        "id": "R020",
+        "code": "ANN-NSC-004-2567",
+        "type": "ANN",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A1",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ประกาศสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ เรื่อง การจัดประเภทหน่วยงานในระบบวิจัยและนวัตกรรม (ฉบับที่ ๓) พ.ศ. ๒๕๖๗",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๑ ตอนพิเศษ ๓๕๕ ง หน้า ๔๑–๔๒ ประกาศ ณ วันที่ ๒๕ ธันวาคม พ.ศ. ๒๕๖๗",
+        "rel": "แก้ไขเพิ่มเติมประกาศสภานโยบายฯ เรื่อง การจัดประเภทหน่วยงานในระบบวิจัยและนวัตกรรม พ.ศ. ๒๕๖๔ (ANN-NSC-002-2564)",
+        "obj": "ปรับปรุงรายการสถาบันอุดมศึกษา (ลำดับที่ ๑๓๐ มหาวิทยาลัยเซาธ์อีสท์บางกอก) และเพิ่มรายชื่อหน่วยงานของรัฐในระบบวิจัยและนวัตกรรม",
+        "auth": "สภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันประกาศในราชกิจจานุเบกษา",
+        "proc": "P02",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-nsc-004"
+      },
+      {
+        "id": "R021",
+        "code": "ANN-NSC-005-2568",
+        "type": "ANN",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A1",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ประกาศสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ เรื่อง การจัดประเภทหน่วยงานในระบบวิจัยและนวัตกรรม (ฉบับที่ ๔) พ.ศ. ๒๕๖๘",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๒ ตอนพิเศษ ๓๕๗ ง หน้า ๖๘ ประกาศ ณ วันที่ ๑๑ พฤศจิกายน พ.ศ. ๒๕๖๘",
+        "rel": "แก้ไขเพิ่มเติมประกาศสภานโยบายฯ เรื่อง การจัดประเภทหน่วยงานในระบบวิจัยและนวัตกรรม พ.ศ. ๒๕๖๔ (ANN-NSC-002-2564)",
+        "obj": "เพิ่มกรมวิทยาศาสตร์และเทคโนโลยีกลาโหม สำนักงานปลัดกระทรวงกลาโหม เป็นหน่วยงานประเภทที่ (๒) หน่วยงานด้านการให้ทุน (PMU ลำดับที่ ๘) และปรับรายชื่อศูนย์การอุตสาหกรรมป้องกันประเทศและพลังงานทหาร",
+        "auth": "สภานโยบายฯ กสว. สกสว. และกระทรวงกลาโหม",
+        "sla": "เชื่อมโยงกับประกาศ กสว. เรื่อง รายชื่อหน่วยงานที่อาจยื่นคำของบประมาณฯ (ฉบับที่ ๒) พ.ศ. ๒๕๖๘",
+        "proc": "P02, P04",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-nsc-005"
+      },
+      {
+        "id": "R022",
+        "code": "ANN-NSC-006-2569",
+        "type": "ANN",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A1",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ประกาศสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ เรื่อง การจัดประเภทหน่วยงานในระบบวิจัยและนวัตกรรม (ฉบับที่ ๕) พ.ศ. ๒๕๖๙",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๓ ตอนพิเศษ ๓๐ ง หน้า ๒๗ ประกาศ ณ วันที่ ๓ กุมภาพันธ์ พ.ศ. ๒๕๖๙",
+        "rel": "แก้ไขเพิ่มเติมประกาศสภานโยบายฯ เรื่อง การจัดประเภทหน่วยงานในระบบวิจัยและนวัตกรรม พ.ศ. ๒๕๖๔ (ANN-NSC-002-2564)",
+        "obj": "ปรับปรุงรายชื่อหน่วยงานด้านการให้ทุน (PMU ลำดับที่ ๗) เป็น 'สำนักงานเร่งรัดการวิจัยและนวัตกรรมเพื่อเพิ่มความสามารถการแข่งขันและการพัฒนาพื้นที่ (องค์การมหาชน)' (รวพ.) ภายหลังการควบรวม บพค. บพข. และ บพท.",
+        "auth": "สภานโยบายฯ กสว. สกสว. และสำนักงานเร่งรัดการวิจัยและนวัตกรรมฯ (องค์การมหาชน)",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันประกาศในราชกิจจานุเบกษาเพื่อรองรับการจัดสรรงบประมาณ Strategic Fund",
+        "proc": "P02, P05",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-nsc-006"
+      },
+      {
+        "id": "R023",
+        "code": "ANN-NSC-007-2565",
+        "type": "ANN",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A4",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ประกาศสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ เรื่อง หลักเกณฑ์และเงื่อนไขในการให้ทุนของหน่วยงานของรัฐตามกฎหมายว่าด้วยการส่งเสริมการใช้ประโยชน์ผลงานวิจัยและนวัตกรรม พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๐ ตอนพิเศษ ๕๐ ง หน้า ๒๘–๒๙ ประกาศ ณ วันที่ ๓ มีนาคม พ.ศ. ๒๕๖๖",
+        "rel": "ออกตามมาตรา ๓ วรรคสอง แห่ง พ.ร.บ.ส่งเสริมการใช้ประโยชน์ผลงานวิจัยฯ พ.ศ. ๒๕๖๔ ประกอบมาตรา ๑๑ (๙) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "obj": "กำหนดขอบเขตและเงื่อนไขของทุนสนับสนุนการวิจัยและนวัตกรรมของหน่วยงานของรัฐที่อยู่ภายใต้บังคับแห่งกฎหมายว่าด้วยการส่งเสริมการใช้ประโยชน์ผลงานวิจัยและนวัตกรรม",
+        "auth": "สภานโยบายฯ กสว. สกสว. และหน่วยบริหารและจัดการทุน (PMU)",
+        "sla": "ใช้บังคับกับสัญญารับทุนวิจัยและนวัตกรรมที่จัดสรรจากกองทุนส่งเสริม ววน. และทุนวิจัยของรัฐ",
+        "proc": "P10",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-nsc-007"
+      },
+      {
+        "id": "R024",
+        "code": "ANN-NSC-008-2565",
+        "type": "ANN",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A4",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ประกาศสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ เรื่อง สิทธิและหน้าที่ของคนต่างด้าวซึ่งมีถิ่นที่อยู่ในราชอาณาจักรไทยที่จะได้รับการส่งเสริมการใช้ประโยชน์ผลงานวิจัยและนวัตกรรม พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๐ ตอนพิเศษ ๕๐ ง หน้า ๓๒–๓๔ ประกาศ ณ วันที่ ๓ มีนาคม พ.ศ. ๒๕๖๖",
+        "rel": "ออกตามมาตรา ๑๑ แห่ง พ.ร.บ.ส่งเสริมการใช้ประโยชน์ผลงานวิจัยฯ พ.ศ. ๒๕๖๔ ใช้ควบคู่กับแนวทาง GUIDE-NSC-001-2565",
+        "obj": "กำหนดคุณสมบัติ สิทธิ และหน้าที่ของนักวิจัยหรือผู้รับทุนที่เป็นคนต่างด้าวซึ่งมีถิ่นที่อยู่ในราชอาณาจักรไทยในการขอรับสิทธิความเป็นเจ้าของผลงานวิจัยและนวัตกรรม",
+        "auth": "สภานโยบายฯ ผู้ให้ทุน (PMU) และ สกสว.",
+        "sla": "ต้องแจ้งความประสงค์และปฏิบัติตามเงื่อนไขการนำผลงานไปใช้ประโยชน์ในราชอาณาจักรไทย",
+        "proc": "P10, P11",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-nsc-008"
+      },
+      {
+        "id": "R025",
+        "code": "ANN-NSC-009-2565",
+        "type": "ANN",
+        "org": "NSC",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A4",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "ประกาศสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ เรื่อง หลักเกณฑ์ วิธีการ และเงื่อนไขเกี่ยวกับการรายงานผลงานวิจัยและนวัตกรรมที่ผู้ให้ทุนเป็นเจ้าของผลงานวิจัยและนวัตกรรม พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๔๐ ตอนพิเศษ ๕๐ ง หน้า ๓๐–๓๑ ประกาศ ณ วันที่ ๓ มีนาคม พ.ศ. ๒๕๖๖",
+        "rel": "ออกตามมาตรา ๑๗ วรรคสาม แห่ง พ.ร.บ.ส่งเสริมการใช้ประโยชน์ผลงานวิจัยฯ พ.ศ. ๒๕๖๔",
+        "obj": "กำหนดให้หน่วยงานผู้ให้ทุนรายงานข้อมูลและสถานะการนำผลงานวิจัยและนวัตกรรมที่ตกเป็นกรรมสิทธิ์ของผู้ให้ทุนไปใช้ประโยชน์เข้าสู่ระบบฐานข้อมูลกลาง",
+        "auth": "หน่วยบริหารและจัดการทุน (PMU) ผู้ให้ทุน และ สกสว.",
+        "sla": "รายงานสถานะการบริหารจัดการทรัพย์สินทางปัญญาและการใช้ประโยชน์ตามรอบระยะเวลาที่กำหนด",
+        "proc": "P11",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-nsc-009"
+      },
+      {
+        "id": "R026",
+        "code": "GUIDE-NSC-001-2565",
+        "type": "GUIDE",
+        "org": "NSC",
+        "level": "หลักฐานประกอบ/คู่มือ",
+        "cluster": "A4",
+        "cat": "หมวด ๔: กฎรอง สภานโยบายฯ",
+        "title": "แนวทางของสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ เกี่ยวกับการประกาศให้ใช้บังคับพระราชบัญญัติส่งเสริมการใช้ประโยชน์ผลงานวิจัยและนวัตกรรม พ.ศ. ๒๕๖๔ แก่คนต่างด้าวซึ่งไม่มีถิ่นที่อยู่ในราชอาณาจักรไทย พ.ศ. ๒๕๖๕",
+        "source": "สภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ พ.ศ. ๒๕๖๕",
+        "rel": "แนวทางปฏิบัติประกอบมาตรา ๑๑ แห่ง พ.ร.บ.ส่งเสริมการใช้ประโยชน์ผลงานวิจัยฯ พ.ศ. ๒๕๖๔ และประกาศ ANN-NSC-008-2565",
+        "obj": "วางแนวทางการพิจารณาอนุญาตให้คนต่างด้าวซึ่งไม่มีถิ่นที่อยู่ในราชอาณาจักรไทยสามารถได้รับสิทธิหรือได้รับการส่งเสริมการใช้ประโยชน์ผลงานวิจัยในกรณีจำเป็นเพื่อประโยชน์ของประเทศ",
+        "auth": "สภานโยบายฯ กสว. และ สกสว.",
+        "sla": "พิจารณาเป็นรายกรณีตามความจำเป็นและประโยชน์ตอบแทนทางเศรษฐกิจและสังคมของประเทศไทย",
+        "proc": "P10, P11",
+        "link": "https://drive.google.com/drive/folders/tsri-guide-nsc-001"
+      },
+      {
+        "id": "R027",
+        "code": "REG-CSRP-001-2564",
+        "type": "REG",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A3, A5",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ระเบียบคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการเร่งรัดและติดตามให้มีการชดใช้ทุนคืนตามสัญญาสำหรับโครงการวิจัยและกิจกรรมที่เกี่ยวเนื่องซึ่งได้รับโอนมาจากกองทุนสนับสนุนการวิจัย พ.ศ. ๒๕๖๔",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๘ ตอนพิเศษ ๒๘๐ ง หน้า ๑–๕ ประกาศ ณ วันที่ ๑๕ พฤศจิกายน พ.ศ. ๒๕๖๔",
+        "rel": "ออกตามมาตรา ๔๑ (๙) และ (๑๖) ประกอบมาตรา ๗๑ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ เชื่อมโยงกับคู่มือด้านการเงิน GUIDE-TSRI-003",
+        "obj": "กำหนดขั้นตอนและมาตรการเร่งรัดติดตามหนี้สินและการชดใช้ทุนคืนตามสัญญารับทุนวิจัยที่โอนมาจากสำนักงานกองทุนสนับสนุนการวิจัย (สกว.) เดิมให้เป็นไปอย่างมีประสิทธิภาพ",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) ผู้อำนวยการ สกสว. และสำนักบริหารและพัฒนาองค์กร (ฝ่ายกฎหมาย F5)",
+        "sla": "มีหนังสือทวงถามและเร่งรัดการชดใช้ทุนคืนตามกำหนดเวลาในสัญญา ก่อนดำเนินการบังคับคดีตามกฎหมาย",
+        "proc": "P09",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-csrp-001"
+      },
+      {
+        "id": "R028",
+        "code": "REG-CSRP-002-2562",
+        "type": "REG",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A3, B3",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ระเบียบคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการรับเงิน การจ่ายเงิน และการเก็บรักษาเงินกองทุน พ.ศ. ๒๕๖๒",
+        "source": "ประกาศ ณ วันที่ ๒๙ พฤศจิกายน พ.ศ. ๒๕๖๒ อาศัยอำนาจตามมาตรา ๔๑ (๑๖) ประกอบมาตรา ๕๗ และมาตรา ๕๙ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ระเบียบหลักด้านการบริหารการเงินของกองทุนส่งเสริม ววน. เชื่อมโยงกับระเบียบ อนก.สกสว. REG-BOARD-004-2563 และคู่มือการเงิน GUIDE-TSRI-003",
+        "obj": "กำหนดหลักเกณฑ์การรับเงิน การออกใบเสร็จรับเงิน การนำเงินฝากธนาคาร การสั่งจ่ายเงิน การยืมเงินทดรองจ่าย และการเก็บรักษาเงินของกองทุนส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) ผู้อำนวยการ สกสว. และกลุ่มบัญชีและการเงิน (F5)",
+        "sla": "นำเงินที่ได้รับฝากธนาคารภายในวันนั้นหรือวันทำการถัดไป; เงินสดย่อยสำรองจ่ายไม่เกิน ๕๐,๐๐๐ บาท/วัน; ส่งคืนเงินยืมภายใน ๑๕ หรือ ๓๐ วัน",
+        "proc": "P06, P19, P20",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-csrp-002"
+      },
+      {
+        "id": "R029",
+        "code": "REG-CSRP-003-2565",
+        "type": "REG",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A5, B1",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ระเบียบคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยจริยธรรมการวิจัยทั่วไป พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๙ ตอนพิเศษ ๒๙๐ ง หน้า ๕–๑๒ ประกาศ ณ วันที่ ๑๔ ธันวาคม พ.ศ. ๒๕๖๕ อาศัยอำนาจตามมาตรา ๓๓ วรรคหนึ่ง แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒",
+        "rel": "กฎหมายลำดับรองด้านจริยธรรมการวิจัยทั่วไป ๔๑ ข้อ กำกับดูแลโดยคณะกรรมการจริยธรรมการวิจัยทั่วไป (วช. ทำหน้าที่ฝ่ายเลขานุการ)",
+        "obj": "กำหนดมาตรฐานการประพฤติปฏิบัติและจริยธรรมการวิจัยทั่วไปของนักวิจัยและหน่วยงานในระบบ ววน. รวมถึงกลไกการรับเรื่องร้องเรียน การสอบสวน และมาตรการลงโทษกรณีผิดจริยธรรม (เช่น การถอดถอนผลงานวิจัยและการขึ้นบัญชีระงับทุน)",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) คณะกรรมการจริยธรรมการวิจัยทั่วไป และสำนักงานการวิจัยแห่งชาติ (วช.)",
+        "sla": "คณะกรรมการจริยธรรมวินิจฉัยเรื่องร้องเรียนให้แล้วเสร็จภายใน ๖๐ วัน (ขยายได้ ๒ ครั้ง ครั้งละไม่เกิน ๓๐ วัน) และผู้ถูกกล่าวหายื่นอุทธรณ์ต่อ กสว. ได้ภายใน ๓๐ วัน",
+        "proc": "P15, P26",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-csrp-003"
+      },
+      {
+        "id": "R030",
+        "code": "REG-CSRP-004-2565",
+        "type": "REG",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A4",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ระเบียบคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการใช้ประโยชน์ผลงานวิจัยและนวัตกรรมซึ่งไม่สมควรให้เป็นของบุคคลใด หรือองค์กรใดเป็นการเฉพาะ พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๙ ตอนพิเศษ ๑๔๗ ง หน้า ๓๓–๓๗ ประกาศ ณ วันที่ ๒๔ มิถุนายน พ.ศ. ๒๕๖๕ อาศัยอำนาจตามมาตรา ๔ วรรคสอง แห่ง พ.ร.บ.ส่งเสริมการใช้ประโยชน์ผลงานวิจัยฯ พ.ศ. ๒๕๖๔",
+        "rel": "ชุดระเบียบลูกบท ๖ ฉบับของ กสว. ภายใต้ พ.ร.บ. TRIUP พ.ศ. ๒๕๖๔ (REG-CSRP-004 ถึง 009)",
+        "obj": "กำหนดประเภทผลงานวิจัยที่มีความสำคัญต่อความมั่นคง สาธารณสุข หรือประโยชน์สาธารณะอย่างยิ่ง ซึ่งรัฐสงวนสิทธิไม่โอนความเป็นเจ้าของให้แก่บุคคลใดเป็นการเฉพาะ เพื่อให้สาธารณชนนำไปใช้ประโยชน์ได้ทั่วถึง",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) สกสว. และหน่วยงานผู้ให้ทุน",
+        "sla": "ต้องระบุเงื่อนไขการสงวนสิทธิไว้ในประกาศรับข้อเสนอโครงการหรือสัญญาให้ทุนตั้งแต่ต้น",
+        "proc": "P10",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-csrp-004"
+      },
+      {
+        "id": "R031",
+        "code": "REG-CSRP-005-2565",
+        "type": "REG",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A4",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ระเบียบคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการกำหนดข้อสัญญาที่เป็นสาระสำคัญของสัญญาให้ทุน พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๙ ตอนพิเศษ ๑๔๗ ง หน้า ๓๑–๓๒ ประกาศ ณ วันที่ ๒๔ มิถุนายน พ.ศ. ๒๕๖๕ อาศัยอำนาจตามมาตรา ๖ วรรคหนึ่ง แห่ง พ.ร.บ.ส่งเสริมการใช้ประโยชน์ผลงานวิจัยฯ พ.ศ. ๒๕๖๔",
+        "rel": "ชุดระเบียบลูกบท ๖ ฉบับของ กสว. ภายใต้ พ.ร.บ. TRIUP พ.ศ. ๒๕๖๔",
+        "obj": "กำหนดรายการข้อสัญญาบังคับที่เป็นสาระสำคัญในสัญญาให้ทุนวิจัยและนวัตกรรมของหน่วยงานของรัฐ เพื่อคุ้มครองสิทธิในการขอเป็นเจ้าของผลงานของผู้รับทุนและนักวิจัย",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) สกสว. และหน่วยบริหารและจัดการทุน (PMU)",
+        "sla": "ข้อสัญญาใดที่ขัดหรือแย้งกับระเบียบนี้ย่อมตกเป็นโมฆะ และห้ามผู้ให้ทุนกำหนดเงื่อนไขเรียกส่วนแบ่งรายได้จากการใช้ประโยชน์ผลงานวิจัยจากผู้รับทุน",
+        "proc": "P10",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-csrp-005"
+      },
+      {
+        "id": "R032",
+        "code": "REG-CSRP-006-2565",
+        "type": "REG",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A4",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ระเบียบคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการเปิดเผย ความเป็นเจ้าของ และการโอนผลงานวิจัยและนวัตกรรม พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๙ ตอนพิเศษ ๑๔๗ ง หน้า ๒๕–๓๐ ประกาศ ณ วันที่ ๒๔ มิถุนายน พ.ศ. ๒๕๖๕ อาศัยอำนาจตามมาตรา ๗ และมาตรา ๑๕ แห่ง พ.ร.บ.ส่งเสริมการใช้ประโยชน์ผลงานวิจัยฯ พ.ศ. ๒๕๖๔",
+        "rel": "ชุดระเบียบลูกบท ๖ ฉบับของ กสว. ภายใต้ พ.ร.บ. TRIUP พ.ศ. ๒๕๖๔",
+        "obj": "กำหนดขั้นตอนและกรอบเวลาในการเปิดเผยข้อค้นพบใหม่ การยื่นคำขอเป็นเจ้าของผลงานวิจัยและนวัตกรรม และการโอนสิทธิในผลงานวิจัยและนวัตกรรม",
+        "auth": "ผู้รับทุน นักวิจัย หน่วยบริหารและจัดการทุน (PMU) และ สกสว.",
+        "sla": "ผู้รับทุนเปิดเผยข้อค้นพบภายใน ๓๐ หรือ ๙๐ วัน; แจ้งขอเป็นเจ้าของภายใน ๑ ปี (ส่วนราชการภายใน ๑๘๐ วัน); ผู้ให้ทุนออกหนังสือแสดงความเป็นเจ้าของให้โดยเร็ว",
+        "proc": "P10, P11",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-csrp-006"
+      },
+      {
+        "id": "R033",
+        "code": "REG-CSRP-007-2565",
+        "type": "REG",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A4",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ระเบียบคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการบริหารจัดการ การใช้ประโยชน์ผลงานวิจัยและนวัตกรรม และการรายงาน พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๙ ตอนพิเศษ ๑๔๗ ง หน้า ๑๘–๒๔ ประกาศ ณ วันที่ ๒๔ มิถุนายน พ.ศ. ๒๕๖๕ อาศัยอำนาจตามมาตรา ๑๒ และมาตรา ๑๓ แห่ง พ.ร.บ.ส่งเสริมการใช้ประโยชน์ผลงานวิจัยฯ พ.ศ. ๒๕๖๔",
+        "rel": "ชุดระเบียบลูกบท ๖ ฉบับของ กสว. ภายใต้ พ.ร.บ. TRIUP พ.ศ. ๒๕๖๔ เชื่อมโยงกับกลไกอุทธรณ์ REG-NSC-007-2565",
+        "obj": "กำหนดหน้าที่ของเจ้าของผลงานวิจัยและนวัตกรรมในการบริหารจัดการทรัพย์สินทางปัญญา การนำผลงานไปใช้ประโยชน์ และการรายงานผลประจำปี รวมถึงหลักเกณฑ์การขอขยายระยะเวลาการใช้ประโยชน์",
+        "auth": "เจ้าของผลงานวิจัย หน่วยบริหารและจัดการทุน (PMU) ผู้อำนวยการ สกสว. และ กสว.",
+        "sla": "ต้องนำผลงานไปใช้ประโยชน์ภายใน ๒ ปี; ขอขยายเวลาได้เมื่อมีความคืบหน้าไม่น้อยกว่าร้อยละ ๕๐ (หรือร้อยละ ๒๐ กรณีเทคโนโลยีขั้นสูง); รายงานผลการใช้ประโยชน์ทุก ๑ ปีต่อเนื่องจนครบ ๓ ปีนับแต่เริ่มใช้ประโยชน์",
+        "proc": "P11",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-csrp-007"
+      },
+      {
+        "id": "R034",
+        "code": "REG-CSRP-008-2565",
+        "type": "REG",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A4",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ระเบียบคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยหลักเกณฑ์และเงื่อนไขในการจัดสรรรายได้ให้แก่นักวิจัย และการนำรายได้ไปใช้สำหรับการวิจัยและสร้างนวัตกรรม พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๙ ตอนพิเศษ ๑๔๗ ง หน้า ๑๕–๑๗ ประกาศ ณ วันที่ ๒๔ มิถุนายน พ.ศ. ๒๕๖๕ อาศัยอำนาจตามมาตรา ๑๔ แห่ง พ.ร.บ.ส่งเสริมการใช้ประโยชน์ผลงานวิจัยฯ พ.ศ. ๒๕๖๔",
+        "rel": "ชุดระเบียบลูกบท ๖ ฉบับของ กสว. ภายใต้ พ.ร.บ. TRIUP พ.ศ. ๒๕๖๔",
+        "obj": "กำหนดหลักเกณฑ์การแบ่งปันรายได้จากการอนุญาตให้ใช้สิทธิหรือจำหน่ายผลงานวิจัยให้แก่นักวิจัยผู้สร้างสรรค์ผลงาน และการนำรายได้ส่วนของสถาบันอุดมศึกษาไปต่อยอดการวิจัย",
+        "auth": "สถาบันอุดมศึกษาของรัฐ หน่วยงานผู้รับทุน และคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.)",
+        "sla": "สถาบันอุดมศึกษาของรัฐต้องออกข้อบังคับหรือหลักเกณฑ์จัดสรรรายได้ภายใน ๑๘๐ วันนับแต่วันที่ระเบียบมีผลใช้บังคับ",
+        "proc": "P11",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-csrp-008"
+      },
+      {
+        "id": "R035",
+        "code": "REG-CSRP-009-2565",
+        "type": "REG",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A4",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ระเบียบคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการจ่ายค่าตอบแทนการใช้ประโยชน์แก่นักวิจัยที่ดำเนินการอันก่อให้เกิดประโยชน์ต่อการนำผลงานวิจัยและนวัตกรรมเกี่ยวกับเทคโนโลยีที่เหมาะสมไปใช้ประโยชน์ พ.ศ. ๒๕๖๕",
+        "source": "ราชกิจจานุเบกษา เล่ม ๑๓๙ ตอนพิเศษ ๑๓๕ ง หน้า ๒–๕ ประกาศ ณ วันที่ ๓ ตุลาคม พ.ศ. ๒๕๖๕ อาศัยอำนาจตามมาตรา ๑๙ วรรคสอง แห่ง พ.ร.บ.ส่งเสริมการใช้ประโยชน์ผลงานวิจัยฯ พ.ศ. ๒๕๖๔",
+        "rel": "ใช้ควบคู่กับประกาศ กสว. เรื่อง การจ่ายค่าตอบแทนนักวิจัยฯ พ.ศ. ๒๕๖๕ (ANN-CSRP-016-2565) และระเบียบ REG-NSC-005-2565",
+        "obj": "สร้างแรงจูงใจทางการเงินให้แก่นักวิจัยที่นำผลงานวิจัยด้านเทคโนโลยีที่เหมาะสมไปถ่ายทอดและขยายผลให้เกิดประโยชน์ต่อชุมชนและเศรษฐกิจฐานรากอย่างเป็นรูปธรรม",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) สกสว. และหน่วยบริหารและจัดการทุน (PMU)",
+        "sla": "อัตราค่าตอบแทนนักวิจัยไม่เกินร้อยละ ๒๐ ของงบประมาณโครงการ และไม่เกินเพดาน ๑๐๐,๐๐๐ บาทต่อโครงการ",
+        "proc": "P12",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-csrp-009"
+      },
+      {
+        "id": "R036",
+        "code": "ANN-CSRP-001-2566",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A2",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง รายชื่อหน่วยงานที่อาจยื่นคำของบประมาณจากกองทุนส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๖",
+        "source": "ประกาศ ณ วันที่ ๑๘ สิงหาคม พ.ศ. ๒๕๖๖ อาศัยอำนาจตามมาตรา ๔๑ (๔) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบมาตรา ๑๗ (๒) แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒",
+        "rel": "แก้ไขเพิ่มเติมโดยประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง รายชื่อหน่วยงานที่อาจยื่นคำของบประมาณฯ (ฉบับที่ ๒) พ.ศ. ๒๕๖๘ (ANN-CSRP-002-2568)",
+        "obj": "กำหนดบัญชีรายชื่อหน่วยงานในระบบวิจัยและนวัตกรรมที่มีสิทธิยื่นคำขอรับจัดสรรงบประมาณโดยตรงจากกองทุนส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ทั้งประเภทงานมูลฐาน (FF) และงานเชิงกลยุทธ์ (SF)",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) และสำนักกลยุทธ์งบประมาณและโครงสร้างพื้นฐานระบบ ววน. (F2)",
+        "sla": "ต้องเป็นหน่วยงานที่ได้รับการจัดประเภทตามประกาศสภานโยบายฯ และยื่นคำขอตามปฏิทินงบประมาณของ สกสว.",
+        "proc": "P04, P05",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-001"
+      },
+      {
+        "id": "R037",
+        "code": "ANN-CSRP-002-2568",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A2",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง รายชื่อหน่วยงานที่อาจยื่นคำของบประมาณจากกองทุนส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (ฉบับที่ ๒) พ.ศ. ๒๕๖๘",
+        "source": "ประกาศ ณ วันที่ ๑๓ พฤศจิกายน พ.ศ. ๒๕๖๘ อาศัยอำนาจตามมาตรา ๔๑ (๔) และ (๑๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "แก้ไขเพิ่มเติมประกาศ กสว. เรื่อง รายชื่อหน่วยงานที่อาจยื่นคำของบประมาณฯ พ.ศ. ๒๕๖๖ (ANN-CSRP-001-2566)",
+        "obj": "ปรับปรุงเพิ่มรายชื่อหน่วยงานด้านการให้ทุน (PMU) ที่มีสิทธิยื่นคำของบประมาณจากกองทุนส่งเสริม ววน. ให้สอดคล้องกับประกาศสภานโยบายฯ เรื่อง การจัดประเภทหน่วยงานในระบบวิจัยและนวัตกรรม (ฉบับที่ ๔) พ.ศ. ๒๕๖๘",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) และ สกสว. (สำนัก F2)",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันถัดจากวันประกาศเป็นต้นไป",
+        "proc": "P04, P05",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-002"
+      },
+      {
+        "id": "R038",
+        "code": "ANN-CSRP-003-2566",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A2",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์การจัดทำคำของบประมาณและการจัดสรรงบประมาณด้านการวิจัยและนวัตกรรมของหน่วยงานในระบบวิจัยและนวัตกรรม พ.ศ. ๒๕๖๖",
+        "source": "ประกาศ ณ วันที่ ๑๘ สิงหาคม พ.ศ. ๒๕๖๖ อาศัยอำนาจตามมาตรา ๔๑ (๔) และ (๑๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบมาตรา ๑๗ (๒) แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒",
+        "rel": "ประกาศหลักเกณฑ์กลางในการจัดทำคำขอและจัดสรรงบประมาณ FF และ SF แก้ไขเพิ่มเติมโดย (ฉบับที่ ๒) พ.ศ. ๒๕๖๘ และ (ฉบับที่ ๓) พ.ศ. ๒๕๖๙",
+        "obj": "กำหนดหลักเกณฑ์ วิธีการ เงื่อนไขการจัดทำคำของบประมาณ การกลั่นกรอง การจัดสรร การรายงานผล และการคืนเงินเหลือจ่ายของหน่วยรับงบประมาณ (FF) และหน่วยบริหารและจัดการทุน (SF)",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) ผู้อำนวยการ สกสว. และสำนัก F2",
+        "sla": "กำหนดเพดานค่าจ้างไม่เกินร้อยละ ๓๐ ค่าครุภัณฑ์ไม่เกินร้อยละ ๒๐; หน่วยรับงบประมาณ FF ต้องส่งคืนเงินเหลือจ่ายพร้อมดอกเบี้ยภายใน ๖๐ วันนับแต่วันครบกำหนดคำรับรอง (ข้อ ๔๙–๕๐)",
+        "proc": "P04, P05, P06",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-003"
+      },
+      {
+        "id": "R039",
+        "code": "ANN-CSRP-004-2568",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A2",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์การจัดทำคำของบประมาณและการจัดสรรงบประมาณด้านการวิจัยและนวัตกรรมของหน่วยงานในระบบวิจัยและนวัตกรรม (ฉบับที่ ๒) พ.ศ. ๒๕๖๘",
+        "source": "ประกาศ ณ วันที่ ๑๓ พฤศจิกายน พ.ศ. ๒๕๖๘ อาศัยอำนาจตามมาตรา ๔๑ (๔) และ (๑๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "แก้ไขเพิ่มเติมประกาศ กสว. เรื่อง หลักเกณฑ์การจัดทำคำของบประมาณและการจัดสรรงบประมาณด้านการวิจัยและนวัตกรรมฯ พ.ศ. ๒๕๖๖ (ANN-CSRP-003-2566)",
+        "obj": "ปรับปรุงนิยามและหลักเกณฑ์การจัดสรรงบประมาณด้านการวิจัยและนวัตกรรมให้สอดคล้องกับการเพิ่มหน่วยงานด้านการให้ทุน (PMU) ตามประกาศจัดประเภทหน่วยงานฉบับที่ ๔",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) และ สกสว.",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันถัดจากวันประกาศเป็นต้นไป",
+        "proc": "P04, P05, P06",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-004"
+      },
+      {
+        "id": "R040",
+        "code": "ANN-CSRP-005-2569",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A2",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์การจัดทำคำของบประมาณและการจัดสรรงบประมาณด้านการวิจัยและนวัตกรรมของหน่วยงานในระบบวิจัยและนวัตกรรม (ฉบับที่ ๓) พ.ศ. ๒๕๖๙",
+        "source": "ประกาศ ณ วันที่ ๑๙ สิงหาคม พ.ศ. ๒๕๖๙ อาศัยอำนาจตามมาตรา ๔๑ (๔) และ (๑๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "แก้ไขเพิ่มเติมประกาศ กสว. เรื่อง หลักเกณฑ์การจัดทำคำของบประมาณและการจัดสรรงบประมาณด้านการวิจัยและนวัตกรรมฯ พ.ศ. ๒๕๖๖ (ANN-CSRP-003-2566)",
+        "obj": "ปรับปรุงเพดานงบเสริมสร้างความเข้มแข็งของหน่วยรับงบประมาณ เงื่อนไขการขอใช้เงินครุภัณฑ์คงเหลือ การเพิ่มโครงการทดแทน และปรับชื่อสำนักงานเทคโนโลยีและนวัตกรรมด้านชีววิทยาศาสตร์ (องค์การมหาชน)",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) ผู้อำนวยการ สกสว. และสำนัก F2",
+        "sla": "งบเสริมสร้างความเข้มแข็งไม่เกินร้อยละ ๕ และไม่เกิน ๕ ล้านบาท; บันทึกข้อมูลการอนุมัติครุภัณฑ์คงเหลือภายใน ๓๐ วัน; ขอเพิ่มโครงการทดแทนภายในไตรมาสที่ ๒ ของปีงบประมาณ (ข้อ ๑๘ แก้ไขข้อ ๕๑)",
+        "proc": "P04, P05, P06",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-005"
+      },
+      {
+        "id": "R041",
+        "code": "ANN-CSRP-006-2566",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A2",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์การจัดทำคำของบประมาณและการจัดสรรงบประมาณเพื่อสนับสนุนการพัฒนาวิทยาศาสตร์และเทคโนโลยีของหน่วยงานในระบบวิจัยและนวัตกรรม พ.ศ. ๒๕๖๖",
+        "source": "ประกาศ ณ วันที่ ๒๘ สิงหาคม พ.ศ. ๒๕๖๖ อาศัยอำนาจตามมาตรา ๔๑ (๔) และ (๑๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบมาตรา ๑๗ (๒) แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒",
+        "rel": "แก้ไขเพิ่มเติมโดยประกาศ กสว. เรื่อง หลักเกณฑ์การจัดทำคำของบประมาณฯ ด้านวิทยาศาสตร์และเทคโนโลยี (ฉบับที่ ๒) พ.ศ. ๒๕๖๘ (ANN-CSRP-007-2568)",
+        "obj": "กำหนดหลักเกณฑ์การจัดทำคำขอและการจัดสรรงบประมาณเพื่อพัฒนาโครงสร้างพื้นฐานด้านวิทยาศาสตร์และเทคโนโลยี (STI) และโครงสร้างพื้นฐานทางคุณภาพของประเทศ (NQI)",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) สภานโยบายฯ และสำนัก F2 (ฝ่ายแผนงบประมาณโครงสร้างพื้นฐาน)",
+        "sla": "โครงการพัฒนาวิทยาศาสตร์และเทคโนโลยีที่มีวงเงินตั้งแต่ ๑๐๐ ล้านบาทขึ้นไปต้องเสนอ กสว. และวงเงินตั้งแต่ ๕๐๐ ล้านบาทขึ้นไปต้องเสนอสภานโยบายฯ พิจารณา",
+        "proc": "P04, P05, P06",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-006"
+      },
+      {
+        "id": "R042",
+        "code": "ANN-CSRP-007-2568",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A2",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์การจัดทำคำของบประมาณและการจัดสรรงบประมาณเพื่อสนับสนุนการพัฒนาวิทยาศาสตร์และเทคโนโลยีของหน่วยงานในระบบวิจัยและนวัตกรรม (ฉบับที่ ๒) พ.ศ. ๒๕๖๘",
+        "source": "ประกาศ ณ วันที่ ๑๕ ตุลาคม พ.ศ. ๒๕๖๘ อาศัยอำนาจตามมาตรา ๔๑ (๔) และ (๑๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "แก้ไขเพิ่มเติมประกาศ กสว. เรื่อง หลักเกณฑ์การจัดทำคำของบประมาณฯ ด้านวิทยาศาสตร์และเทคโนโลยี พ.ศ. ๒๕๖๖ (ANN-CSRP-006-2566)",
+        "obj": "ปรับปรุงหลักเกณฑ์การจัดทำคำของบประมาณด้านวิทยาศาสตร์และเทคโนโลยีให้สอดคล้องกับแนวทางระบบการจัดสรรและบริหารงบประมาณแบบบูรณาการที่มุ่งผลสัมฤทธิ์",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) และ สกสว.",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันถัดจากวันประกาศเป็นต้นไป",
+        "proc": "P04, P05",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-007"
+      },
+      {
+        "id": "R043",
+        "code": "ANN-CSRP-008-2566",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A2, A4",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์การจัดทำคำของบประมาณและการจัดสรรงบประมาณเพื่อสนับสนุนการขับเคลื่อนการนำผลงานวิจัยและนวัตกรรมไปใช้ประโยชน์จริง พ.ศ. ๒๕๖๖",
+        "source": "ประกาศ ณ วันที่ ๒๒ ธันวาคม พ.ศ. ๒๕๖๖ อาศัยอำนาจตามมาตรา ๔๑ (๔) และ (๑๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "เชื่อมโยงกับยุทธศาสตร์การนำผลงานวิจัยไปใช้ประโยชน์จริงเชิงพาณิชย์ เชิงสังคม ชุมชนและพื้นที่ และเชิงนโยบาย",
+        "obj": "กำหนดหลักเกณฑ์ให้หน่วยบริหารและจัดการทุน (PMU) จัดทำคำของบประมาณแผนงานย่อยเพื่อขับเคลื่อนการนำผลงานวิจัยและนวัตกรรมไปใช้ประโยชน์จริงแก่กลุ่มผู้รับประโยชน์",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) สกสว. และหน่วยบริหารและจัดการทุน (PMU)",
+        "sla": "แผนงานย่อยที่มีระยะเวลาเกิน ๑ ปีแต่ไม่เกิน ๕ ปี ต้องกำหนดเป้าหมายและผลสัมฤทธิ์รายปีและเมื่อสิ้นสุดแผนงานมาพร้อมคำขอปีแรก (ข้อ ๙)",
+        "proc": "P04, P05, P12",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-008"
+      },
+      {
+        "id": "R044",
+        "code": "ANN-CSRP-009-2563",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A3",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์ วิธีการและเงื่อนไข การนำเงินกองทุนไปหาผลประโยชน์ พ.ศ. ๒๕๖๓",
+        "source": "ประกาศ ณ วันที่ ๒๒ มิถุนายน พ.ศ. ๒๕๖๓ อาศัยอำนาจตามมาตรา ๔๑ (๖) และ (๑๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบข้อ ๖ และข้อ ๑๐ ระเบียบสภานโยบายฯ REG-NSC-001-2562",
+        "rel": "เชื่อมโยงกับระเบียบ กสว. ว่าด้วยการรับเงิน การจ่ายเงิน และการเก็บรักษาเงินกองทุน พ.ศ. ๒๕๖๒ (REG-CSRP-002-2562) และมาตรา ๖๑ แห่ง พ.ร.บ.วินัยการเงินการคลังฯ",
+        "obj": "กำหนดกรอบการนำเงินกองทุนส่งเสริม ววน. ส่วนที่ยังไม่ถึงกำหนดจ่ายไปลงทุนหาผลประโยชน์ ๕ ช่องทางที่มีความมั่นคงสูง (ฝากธนาคารรัฐวิสาหกิจ/พาณิชย์ ซื้อพันธบัตรรัฐบาล ตั๋วเงินคลัง ตราสารหนี้รัฐวิสาหกิจ และวิธีอื่นที่ กสว. อนุมัติ)",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) ผู้อำนวยการ สกสว. และสำนัก F3/F5",
+        "sla": "ต้องคำนึงถึงสภาพคล่องในการเปลี่ยนเป็นเงินสด และรายงานผลการลงทุนต่อ กสว. เป็นรายไตรมาส",
+        "proc": "P07",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-009"
+      },
+      {
+        "id": "R045",
+        "code": "ANN-CSRP-010-2565",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A2",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์การใช้จ่ายเงินอุดหนุนของหน่วยบริหารและจัดการทุนซึ่งได้รับเงินอุดหนุนจากกองทุนส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๕",
+        "source": "ประกาศ ณ วันที่ ๒๒ กรกฎาคม พ.ศ. ๒๕๖๕ อาศัยอำนาจตามมาตรา ๔๑ (๑๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบข้อ ๑๑ ระเบียบสภานโยบายฯ REG-NSC-001-2562",
+        "rel": "แก้ไขเพิ่มเติมโดยประกาศ กสว. (ฉบับที่ ๒) พ.ศ. ๒๕๖๗ (ANN-CSRP-011-2567) และ (ฉบับที่ ๓) พ.ศ. ๒๕๖๘ (ANN-CSRP-012-2568)",
+        "obj": "กำหนดกติกาการเปิดบัญชีรับเงินอุดหนุน การใช้จ่ายงบบริหารจัดการและงบสนับสนุนทุนวิจัยของหน่วยบริหารและจัดการทุน (PMU) รวมถึงการเปลี่ยนแปลงรายละเอียดแผนงานและการรายงานผล",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) ผู้อำนวยการ สกสว. และหน่วยบริหารและจัดการทุน (PMU)",
+        "sla": "การเปลี่ยนแปลงงบประมาณในแผนงานเดียวกันที่ไม่กระทบวัตถุประสงค์ให้ผู้อำนวยการ สกสว. อนุมัติ แต่หากกระทบวัตถุประสงค์ต้องเสนอ กสว. อนุมัติ",
+        "proc": "P06",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-010"
+      },
+      {
+        "id": "R046",
+        "code": "ANN-CSRP-011-2567",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A2",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์การใช้จ่ายเงินอุดหนุนของหน่วยบริหารและจัดการทุนซึ่งได้รับเงินอุดหนุนจากกองทุนส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (ฉบับที่ ๒) พ.ศ. ๒๕๖๗",
+        "source": "ประกาศ ณ วันที่ ๑๕ พฤษภาคม พ.ศ. ๒๕๖๗ อาศัยอำนาจตามมาตรา ๔๑ (๑๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "แก้ไขเพิ่มเติมประกาศ กสว. เรื่อง หลักเกณฑ์การใช้จ่ายเงินอุดหนุนของหน่วยบริหารและจัดการทุนฯ พ.ศ. ๒๕๖๕ (ANN-CSRP-010-2565) โดยยกเลิกความในข้อ ๑๓ เดิม",
+        "obj": "ปรับปรุงหลักเกณฑ์การจัดการเงินอุดหนุนคงเหลือและดอกเบี้ยของหน่วยบริหารและจัดการทุน (PMU) แยกชัดเจนระหว่างเงินที่มิได้ทำสัญญาให้ทุนกับเงินเหลือจากโครงการที่ดำเนินการเสร็จสิ้นแล้ว",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) สกสว. และหน่วยบริหารและจัดการทุน (PMU)",
+        "sla": "เงินอุดหนุนที่ PMU มิได้ทำสัญญาให้ทุนและดอกเบี้ยทั้งหมดต้องส่งคืนกองทุนส่งเสริม ววน. ภายใน ๔๕ วันนับแต่วันถัดจากวันสิ้นสุดปีงบประมาณ (ข้อ ๑๓ (๑))",
+        "proc": "P06",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-011"
+      },
+      {
+        "id": "R047",
+        "code": "ANN-CSRP-012-2568",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A2",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์การใช้จ่ายเงินอุดหนุนของหน่วยบริหารและจัดการทุนซึ่งได้รับเงินอุดหนุนจากกองทุนส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (ฉบับที่ ๓) พ.ศ. ๒๕๖๘",
+        "source": "ประกาศ ณ วันที่ ๑๓ พฤศจิกายน พ.ศ. ๒๕๖๘ อาศัยอำนาจตามมาตรา ๔๑ (๑๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "แก้ไขเพิ่มเติมประกาศ กสว. เรื่อง หลักเกณฑ์การใช้จ่ายเงินอุดหนุนของหน่วยบริหารและจัดการทุนฯ พ.ศ. ๒๕๖๕ (ANN-CSRP-010-2565)",
+        "obj": "แก้ไขบทนิยาม 'หน่วยบริหารและจัดการทุน' ให้ครอบคลุมหน่วยงานด้านการให้ทุนที่ได้รับการประกาศจัดประเภทเพิ่มเติมตามประกาศสภานโยบายฯ",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) และ สกสว.",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันถัดจากวันประกาศเป็นต้นไป",
+        "proc": "P06",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-012"
+      },
+      {
+        "id": "R048",
+        "code": "ANN-CSRP-013-2564",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A2",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์การปรับงบประมาณระหว่างปีงบประมาณ การจัดทำคำของบประมาณ และการจัดสรรงบประมาณเพื่อการวิจัยและนวัตกรรมที่สำคัญและจำเป็นเร่งด่วน พ.ศ. ๒๕๖๔",
+        "source": "ประกาศ ณ วันที่ ๒๑ มกราคม พ.ศ. ๒๕๖๔ อาศัยอำนาจตามมาตรา ๔๑ (๔) (๗) และ (๑๖) ประกอบมาตรา ๕๗ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ใช้ควบคู่กับประกาศ กสว. เรื่อง หลักเกณฑ์การจัดทำคำของบประมาณฯ พ.ศ. ๒๕๖๖ (ANN-CSRP-003-2566)",
+        "obj": "เปิดช่องให้หน่วยรับงบประมาณขอปรับงบประมาณระหว่างปีและขอรับจัดสรรงบประมาณเพื่อรองรับโครงการวิจัยและนวัตกรรมที่สำคัญและจำเป็นเร่งด่วนตามมติคณะรัฐมนตรีหรือนโยบายเร่งด่วน",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) สกสว. (สำนัก F2) และหน่วยรับงบประมาณ",
+        "sla": "ขอปรับงบประมาณระหว่างปีได้ไตรมาสละ ๑ ครั้ง (ข้อ ๖) และจัดทำคำรับรองการปฏิบัติตามเงื่อนไขการอนุมัติงบประมาณเมื่อ กสว. เห็นชอบ",
+        "proc": "P05, P06",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-013"
+      },
+      {
+        "id": "R049",
+        "code": "ANN-CSRP-014-2566",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A4, A5",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์การส่งเสริมและสนับสนุนความร่วมมือในการพัฒนาวิทยาศาสตร์ วิจัยและนวัตกรรม การนำผลงานวิจัยและนวัตกรรมไปใช้ประโยชน์ และการถ่ายทอดวิทยาการหรือเทคโนโลยี พ.ศ. ๒๕๖๖",
+        "source": "ประกาศ ณ วันที่ ๑๗ พฤศจิกายน พ.ศ. ๒๕๖๖ อาศัยอำนาจตามมาตรา ๔๑ (๑๑) และ (๑๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "เชื่อมโยงกับภารกิจของสำนักกลยุทธ์พัฒนาความร่วมมือนานาชาติและใช้ประโยชน์งานวิจัย (F4) และ พ.ร.บ. TRIUP พ.ศ. ๒๕๖๔",
+        "obj": "กำหนดหลักเกณฑ์การสนับสนุนงบประมาณจากกองทุนส่งเสริม ววน. เพื่อสร้างความร่วมมือกับหน่วยงานภาครัฐ ภาคเอกชน ภาคประชาสังคม มูลนิธิ สมาคม และหน่วยงานต่างประเทศในการถ่ายทอดเทคโนโลยีและนำผลงานไปใช้ประโยชน์",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) ผู้อำนวยการ สกสว. และสำนัก F4",
+        "sla": "การเปลี่ยนแปลงสาระสำคัญของแผนความร่วมมือต้องได้รับอนุมัติเป็นลายลักษณ์อักษรจาก สกสว. (ข้อ ๒๒) และคืนเงินคงเหลือพร้อมดอกเบี้ยภายใน ๖๐ วันหลังสิ้นสุดแผน (ข้อ ๒๕)",
+        "proc": "P12",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-014"
+      },
+      {
+        "id": "R050",
+        "code": "ANN-CSRP-015-2564",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A3, A4",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง มาตรการสนับสนุนทุนสำหรับภาคเอกชน เพื่อพัฒนาผลงานวิจัยและนวัตกรรมตามความต้องการของภาครัฐหรือตามอุปสงค์ของตลาด พ.ศ. ๒๕๖๔",
+        "source": "ประกาศ ณ วันที่ ๑๙ กุมภาพันธ์ พ.ศ. ๒๕๖๔ อาศัยอำนาจตามมาตรา ๔๑ (๘) (๑๑) และ (๑๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบระเบียบสภานโยบายฯ REG-NSC-002-2563",
+        "rel": "ดำเนินการภายใต้กลไก Technology & Business Innovation Research (TBIR) เชื่อมโยงกับสำนัก F3 และ F4",
+        "obj": "กำหนดมาตรการสนับสนุนทุนแก่ภาคเอกชนเพื่อพัฒนาเทคโนโลยีและนวัตกรรมตามโจทย์ความต้องการของภาครัฐหรือความต้องการของตลาด เพื่อยกระดับขีดความสามารถในการแข่งขันของภาคธุรกิจไทย",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) สกสว. และหน่วยบริหารและจัดการทุน (PMU)",
+        "sla": "ดำเนินการตามเงื่อนไขการสมทบทุน (Co-funding) และตัวชี้วัดระดับความพร้อมของเทคโนโลยี (TRL)",
+        "proc": "P07",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-015"
+      },
+      {
+        "id": "R051",
+        "code": "ANN-CSRP-016-2565",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "A4",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง การจ่ายค่าตอบแทนนักวิจัยที่ดำเนินการอันก่อให้เกิดประโยชน์ต่อการนำผลงานวิจัยและนวัตกรรมเกี่ยวกับเทคโนโลยีที่เหมาะสมไปใช้ประโยชน์ พ.ศ. ๒๕๖๕",
+        "source": "ประกาศ ณ วันที่ ๙ ตุลาคม พ.ศ. ๒๕๖๕ อาศัยอำนาจตามข้อ ๕ วรรคสอง และข้อ ๑๑ วรรคหนึ่ง แห่งระเบียบ กสว. REG-CSRP-009-2565",
+        "rel": "ออกตามระเบียบ กสว. ว่าด้วยการจ่ายค่าตอบแทนการใช้ประโยชน์แก่นักวิจัยฯ พ.ศ. ๒๕๖๕ (REG-CSRP-009-2565)",
+        "obj": "กำหนดรายละเอียดหลักเกณฑ์การประเมินผลสำเร็จและวิธีการคำนวณจ่ายค่าตอบแทนให้แก่นักวิจัยที่นำเทคโนโลยีที่เหมาะสมไปขยายผลสู่ชุมชนได้สำเร็จ",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) สกสว. และหน่วยบริหารและจัดการทุน (PMU)",
+        "sla": "จ่ายค่าตอบแทนตามเกณฑ์ผลสัมฤทธิ์ไม่เกินร้อยละ ๒๐ ของงบประมาณโครงการ (เพดานสูงสุด ๑๐๐,๐๐๐ บาท)",
+        "proc": "P12",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-016"
+      },
+      {
+        "id": "R052",
+        "code": "ANN-CSRP-017-2567",
+        "type": "ANN",
+        "org": "CSRP",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1",
+        "cat": "หมวด ๕: กฎรอง กสว.",
+        "title": "ประกาศคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง แต่งตั้งผู้อำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (พ.ศ. ๒๕๖๗)",
+        "source": "ประกาศ ณ วันที่ ๒๔ ตุลาคม พ.ศ. ๒๕๖๗ อาศัยอำนาจตามมาตรา ๔๘ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ฐานอำนาจของผู้อำนวยการ สกสว. คนปัจจุบันในการออกประกาศส่วนงานและคำสั่งมอบอำนาจภายใน (ORD-TSRI-001 ถึง 009)",
+        "obj": "แต่งตั้ง ศาสตราจารย์สมปอง คล้ายหนองสรวง ให้ดำรงตำแหน่งผู้อำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.)",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) โดยข้อเสนอของคณะกรรมการอำนวยการ สกสว.",
+        "sla": "วาระการดำรงตำแหน่งคราวละ ๔ ปีตามมาตรา ๔๘ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "proc": "P22",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-csrp-017"
+      },
+      {
+        "id": "R053",
+        "code": "BYL-BOARD-001-2563",
+        "type": "BYL",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1, B2",
+        "cat": "หมวด ๖: กฎรอง อนก.สกสว.",
+        "title": "ข้อบังคับคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการบริหารงานบุคคล สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๓",
+        "source": "ประกาศ ณ วันที่ ๓๐ กันยายน พ.ศ. ๒๕๖๓ อาศัยอำนาจตามมาตรา ๔๗ ประกอบมาตรา ๒๕ (๔) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ข้อบังคับหลักด้านการบริหารงานบุคคล แก้ไขเพิ่มเติมโดย (ฉบับที่ ๒) พ.ศ. ๒๕๖๖ (BYL-BOARD-002-2566) และเป็นฐานของระเบียบ/ประกาศด้านบุคคล ๙ ฉบับ",
+        "obj": "กำหนดโครงสร้างตำแหน่ง การสรรหา บรรจุ แต่งตั้ง การประเมินผล วินัย การออกจากตำแหน่ง และการบริหารทรัพยากรบุคคลของพนักงานและลูกจ้าง สกสว.",
+        "auth": "คณะกรรมการอำนวยการ สกสว. (อนก.สกสว.) ผู้อำนวยการ สกสว. และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "การงดใช้ข้อบังคับในกรณีจำเป็นต้องได้รับมติ อนก.สกสว. ไม่น้อยกว่า ๒ ใน ๓ ของจำนวนกรรมการทั้งหมดเท่าที่มีอยู่",
+        "proc": "P16, P17, P18, P22",
+        "link": "https://drive.google.com/drive/folders/tsri-byl-board-001"
+      },
+      {
+        "id": "R054",
+        "code": "BYL-BOARD-002-2566",
+        "type": "BYL",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1, B2",
+        "cat": "หมวด ๖: กฎรอง อนก.สกสว.",
+        "title": "ข้อบังคับคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการบริหารงานบุคคล สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (ฉบับที่ ๒) พ.ศ. ๒๕๖๖",
+        "source": "ประกาศ ณ วันที่ ๑๖ พฤษภาคม พ.ศ. ๒๕๖๖ อาศัยอำนาจตามมาตรา ๔๗ ประกอบมาตรา ๒๕ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "แก้ไขเพิ่มเติมข้อบังคับ อนก.สกสว. ว่าด้วยการบริหารงานบุคคลฯ พ.ศ. ๒๕๖๓ (BYL-BOARD-001-2563) เพิ่มเติมข้อ ๑๔/๑",
+        "obj": "ปรับปรุงหลักเกณฑ์การจัดแบ่งส่วนงานภายในและการกำหนดตำแหน่งบริหารให้สอดคล้องกับการปรับโครงสร้างองค์กรแบบคล่องตัว (Agile Organization)",
+        "auth": "คณะกรรมการอำนวยการ สกสว. (อนก.สกสว.) และผู้อำนวยการ สกสว.",
+        "sla": "เป็นฐานอำนาจของประกาศ สกสว. เรื่อง ส่วนงานของสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๙ (ANN-TSRI-002-2569)",
+        "proc": "P16, P22",
+        "link": "https://drive.google.com/drive/folders/tsri-byl-board-002"
+      },
+      {
+        "id": "R055",
+        "code": "BYL-BOARD-003-2563",
+        "type": "BYL",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B3, B4",
+        "cat": "หมวด ๖: กฎรอง อนก.สกสว.",
+        "title": "ข้อบังคับคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการบริหารจัดการ การเงิน การบัญชีและทรัพย์สิน สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๓",
+        "source": "ประกาศ ณ วันที่ ๓๐ กันยายน พ.ศ. ๒๕๖๓ อาศัยอำนาจตามมาตรา ๔๗ ประกอบมาตรา ๒๕ (๔) (ฉ) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ข้อบังคับแม่บทด้านการเงิน บัญชี และพัสดุของสำนักงาน สกสว. เป็นฐานของระเบียบ REG-BOARD-004 ถึง 007 และคำสั่งมอบอำนาจ พด.๗๐/๒๕๖๔",
+        "obj": "กำหนดอำนาจอนุมัติงบประมาณ การโอนงบประมาณข้ามประเภท การรับ-จ่ายเงิน การจัดทำบัญชี การพัสดุ และการจำหน่ายทรัพย์สินของสำนักงาน สกสว.",
+        "auth": "คณะกรรมการอำนวยการ สกสว. (อนก.สกสว.) ประธาน อนก.สกสว. ผู้อำนวยการ สกสว. และสำนัก F5",
+        "sla": "ผู้อำนวยการ สกสว. อนุมัติวงเงินไม่เกิน ๒๐ ล้านบาท และโอนงบข้ามประเภทไม่เกินร้อยละ ๒๐ (เกิน ๒๐ ล้านบาทต้องให้ประธาน อนก. เห็นชอบ และโอนงบเกินร้อยละ ๒๐ ต้องให้ อนก. อนุมัติ)",
+        "proc": "P19, P21",
+        "link": "https://drive.google.com/drive/folders/tsri-byl-board-003"
+      },
+      {
+        "id": "R056",
+        "code": "REG-BOARD-001-2564",
+        "type": "REG",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B2, B4",
+        "cat": "หมวด ๖: กฎรอง อนก.สกสว.",
+        "title": "ระเบียบคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยวินัยและการดำเนินการทางวินัย สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๔",
+        "source": "ประกาศ ณ วันที่ ๑ มีนาคม พ.ศ. ๒๕๖๔ อาศัยอำนาจตามข้อ ๓๗ และข้อ ๔๓ แห่งข้อบังคับ อนก.สกสว. ว่าด้วยการบริหารงานบุคคล พ.ศ. ๒๕๖๓",
+        "rel": "ขยายความสู่คู่มือการดำเนินการทางวินัยพนักงานและลูกจ้างของ สกสว. พ.ศ. ๒๕๖๘ (GUIDE-TSRI-001-2568)",
+        "obj": "กำหนดมาตรฐานวินัย ลักษณะความผิดวินัยร้ายแรงและไม่ร้ายแรง ขั้นตอนการสืบสวนข้อเท็จจริง การสอบสวนทางวินัย โทษทางวินัย ๕ ระดับ และการอุทธรณ์",
+        "auth": "คณะกรรมการอำนวยการ สกสว. ผู้อำนวยการ สกสว. คณะกรรมการสอบสวน (ไม่น้อยกว่า ๓ คน) และฝ่ายทรัพยากรบุคคล/ฝ่ายกฎหมาย (F5)",
+        "sla": "ละทิ้งหน้าที่ติดต่อกันเกิน ๗ วันโดยไม่มีเหตุผลอันสมควรถือเป็นความผิดวินัยร้ายแรง; กรณีสั่งพักงานให้จ่ายเงินเดือนไม่น้อยกว่าร้อยละ ๕๐ (หากสอบสวนแล้วไม่มีความผิดต้องคืนเงินส่วนที่ขาดพร้อมดอกเบี้ยร้อยละ ๗.๕ ต่อปี)",
+        "proc": "P18",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-board-001"
+      },
+      {
+        "id": "R057",
+        "code": "REG-BOARD-002-2563",
+        "type": "REG",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B2",
+        "cat": "หมวด ๖: กฎรอง อนก.สกสว.",
+        "title": "ระเบียบคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยสวัสดิการของพนักงานและลูกจ้าง สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๓",
+        "source": "ประกาศ ณ วันที่ ๑ ตุลาคม พ.ศ. ๒๕๖๓ อาศัยอำนาจตามมาตรา ๔๗ ประกอบมาตรา ๒๕ (๔) (ซ) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ปฏิบัติตามหลักประกันสิทธิประโยชน์ไม่น้อยกว่ากฎหมายคุ้มครองแรงงานและประกันสังคมตามมาตรา ๔๓ วรรคสาม แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "obj": "กำหนดสิทธิสวัสดิการค่ารักษาพยาบาล ค่าคลอดบุตร เงินช่วยเหลือกรณีสมรส ทุพพลภาพ เสียชีวิต และกองทุนสำรองเลี้ยงชีพของพนักงานและลูกจ้าง สกสว.",
+        "auth": "คณะกรรมการอำนวยการ สกสว. ผู้อำนวยการ สกสว. และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "ค่าคลอดบุตรไม่เกิน ๕๐,๐๐๐ บาท; ยื่นเบิกค่ารักษาพยาบาลภายใน ๙๐ วัน; หากยอดเบิกค่ารักษาพยาบาลเกินร้อยละ ๕ ของเงินค่าจ้างรวมติดต่อกันเกิน ๒ ปี ให้เสนอ อนก.สกสว. พิจารณาทบทวน (ข้อ ๔๔)",
+        "proc": "P17",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-board-002"
+      },
+      {
+        "id": "R058",
+        "code": "REG-BOARD-003-2566",
+        "type": "REG",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B2",
+        "cat": "หมวด ๖: กฎรอง อนก.สกสว.",
+        "title": "ระเบียบคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยเครื่องแบบพิธีการของผู้อำนวยการและพนักงาน สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๖",
+        "source": "ประกาศ ณ วันที่ ๑๐ มีนาคม พ.ศ. ๒๕๖๖ อาศัยอำนาจตามมาตรา ๔๗ ประกอบมาตรา ๒๕ (๔) (ฎ) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ออกตามอำนาจของ อนก.สกสว. ในการกำหนดเครื่องแบบและเครื่องหมายของ สกสว.",
+        "obj": "กำหนดลักษณะ ชนิด และหลักเกณฑ์การแต่งเครื่องแบบพิธีการของผู้อำนวยการและพนักงาน สกสว. เพื่อความเป็นระเบียบเรียบร้อยและสมเกียรติในงานรัฐพิธีและพิธีการ",
+        "auth": "คณะกรรมการอำนวยการ สกสว. และผู้อำนวยการ สกสว.",
+        "sla": "ใช้บังคับในการร่วมงานรัฐพิธีและพิธีการสำคัญของทางราชการ",
+        "proc": "P17",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-board-003"
+      },
+      {
+        "id": "R059",
+        "code": "REG-BOARD-004-2563",
+        "type": "REG",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B3, B4",
+        "cat": "หมวด ๖: กฎรอง อนก.สกสว.",
+        "title": "ระเบียบคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการรับเงิน การจ่ายเงิน และการเก็บรักษาเงิน สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๓",
+        "source": "ประกาศ ณ วันที่ ๑ ตุลาคม พ.ศ. ๒๕๖๓ อาศัยอำนาจตามมาตรา ๔๗ ประกอบมาตรา ๒๕ (๔) (ฉ) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ และข้อบังคับ BYL-BOARD-003-2563",
+        "rel": "ใช้ควบคู่กับคู่มือการปฏิบัติงานและระเบียบปฏิบัติด้านการเงิน (ฉบับปรับปรุง) (GUIDE-TSRI-003)",
+        "obj": "กำหนดขั้นตอนการรับเงิน การจ่ายเงินทางอิเล็กทรอนิกส์ การสั่งจ่ายเช็ค การยืมเงินทดรองจ่าย การเก็บรักษาเงินในตู้นิรภัย และการตรวจสอบเงินประจำวันและรายไตรมาสของสำนักงาน สกสว.",
+        "auth": "ผู้อำนวยการ สกสว. กลุ่มบัญชีและการเงิน (F5) คณะกรรมการเก็บรักษาเงิน และหน่วยตรวจสอบภายใน (IA)",
+        "sla": "เงินสดย่อยไม่เกิน ๕๐,๐๐๐ บาท/วัน (ห้ามจ่ายเป็นเช็คเงินสด); ส่งคืนเงินยืมภายใน ๑๕ วัน (เดินทาง) หรือ ๓๐ วัน (ปฏิบัติงานอื่น); สรุปรายงานรับ-จ่ายเงินประจำเดือนภายในวันที่ ๑๕ ของเดือนถัดไป",
+        "proc": "P19, P20",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-board-004"
+      },
+      {
+        "id": "R060",
+        "code": "REG-BOARD-005-2563",
+        "type": "REG",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B3",
+        "cat": "หมวด ๖: กฎรอง อนก.สกสว.",
+        "title": "ระเบียบคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยค่าใช้จ่ายในการเดินทางไปปฏิบัติงาน สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๓",
+        "source": "ประกาศ ณ วันที่ ๑ ตุลาคม พ.ศ. ๒๕๖๓ อาศัยอำนาจตามมาตรา ๔๗ ประกอบมาตรา ๒๕ (๔) (ฉ) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "เชื่อมโยงกับคำสั่ง สกสว. ORD-TSRI-010-2566 และคู่มือการเงิน GUIDE-TSRI-003",
+        "obj": "กำหนดสิทธิ หลักเกณฑ์ และอัตราการเบิกค่าเบี้ยเลี้ยง ค่าเช่าที่พัก และค่าพาหนะในการเดินทางไปปฏิบัติงานทั้งในประเทศและต่างประเทศของกรรมการ ผู้บริหาร และผู้ปฏิบัติงาน สกสว.",
+        "auth": "ประธาน อนก.สกสว. ผู้อำนวยการ สกสว. และกลุ่มบัญชีและการเงิน (F5)",
+        "sla": "กรณีผู้อำนวยการ สกสว. เดินทางไปปฏิบัติงานต่างประเทศต้องได้รับอนุมัติจากประธาน อนก.สกสว. (ข้อ ๖ (๒))",
+        "proc": "P20",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-board-005"
+      },
+      {
+        "id": "R061",
+        "code": "REG-BOARD-006-2564",
+        "type": "REG",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B3",
+        "cat": "หมวด ๖: กฎรอง อนก.สกสว.",
+        "title": "ระเบียบคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยหลักเกณฑ์การกำหนดค่าตอบแทน ค่าใช้จ่าย เบี้ยประชุมและประโยชน์ตอบแทนอื่น ของสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๔",
+        "source": "ประกาศ ณ วันที่ ๑๑ พฤศจิกายน พ.ศ. ๒๕๖๔ อาศัยอำนาจตามมาตรา ๔๗ ประกอบมาตรา ๒๕ (๔) (ฉ) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ใช้ควบคู่กับคู่มือการปฏิบัติงานและระเบียบปฏิบัติด้านการเงิน (GUIDE-TSRI-003)",
+        "obj": "กำหนดอัตราและเงื่อนไขการจ่ายเบี้ยประชุมคณะอนุกรรมการ ค่าสมนาคุณวิทยากร ค่าตอบแทนผู้ทรงคุณวุฒิประเมินโครงการ และค่าใช้จ่ายในการจัดประชุมของ สกสว.",
+        "auth": "คณะกรรมการอำนวยการ สกสว. ผู้อำนวยการ สกสว. และสำนัก F5",
+        "sla": "เพดานค่าตอบแทนวิทยากรไม่เกิน ๓,๐๐๐ บาทต่อชั่วโมงตามระดับคุณวุฒิและประเภทการบรรยาย",
+        "proc": "P19, P23",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-board-006"
+      },
+      {
+        "id": "R062",
+        "code": "REG-BOARD-007-2564",
+        "type": "REG",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B3",
+        "cat": "หมวด ๖: กฎรอง อนก.สกสว.",
+        "title": "ระเบียบคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการเบิกค่าใช้จ่ายที่เกี่ยวข้องกับค่าบริการสื่อสารและโทรคมนาคม จากการปฏิบัติงานภายนอกสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๔",
+        "source": "ประกาศ ณ วันที่ ๘ มกราคม พ.ศ. ๒๕๖๔ อาศัยอำนาจตามมาตรา ๔๗ ประกอบมาตรา ๒๕ (๔) (ฉ) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "รองรับการปฏิบัติงานนอกสถานที่และรูปแบบ Work From Home / Work From Anywhere (ANN-TSRI-007-2568)",
+        "obj": "กำหนดหลักเกณฑ์และวงเงินการเบิกจ่ายค่าโทรศัพท์และค่าบริการอินเทอร์เน็ตสำหรับผู้บริหารและพนักงานที่ปฏิบัติงานนอกสำนักงาน",
+        "auth": "ผู้อำนวยการ สกสว. และสำนักบริหารและพัฒนาองค์กร (F5)",
+        "sla": "เพดานค่าบริการสื่อสารและโทรคมนาคมจากการปฏิบัติงานภายนอกสำนักงานไม่เกิน ๕๐๐ บาทต่อเดือน",
+        "proc": "P19, P20",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-board-007"
+      },
+      {
+        "id": "R063",
+        "code": "REG-BOARD-008-2564",
+        "type": "REG",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1, B4",
+        "cat": "หมวด ๖: กฎรอง อนก.สกสว.",
+        "title": "ระเบียบคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยประมวลจริยธรรมของคณะกรรมการ ผู้อำนวยการ และผู้ปฏิบัติงานของสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๔",
+        "source": "ประกาศ ณ วันที่ ๒ เมษายน พ.ศ. ๒๕๖๔ อาศัยอำนาจตามมาตรา ๔๗ ประกอบมาตรา ๒๕ (๔) (ง) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ และ พ.ร.บ.มาตรฐานทางจริยธรรม พ.ศ. ๒๕๖๒",
+        "rel": "เชื่อมโยงกับประกาศ สกสว. เรื่อง ข้อพึงปฏิบัติและไม่พึงปฏิบัติของบุคลากร (ANN-TSRI-010-2567) และนโยบายจัดการเรื่องร้องเรียน (ANN-BOARD-003-2569)",
+        "obj": "กำหนดมาตรฐานทางจริยธรรมของกรรมการอำนวยการ สกสว. ผู้อำนวยการ และผู้ปฏิบัติงานทุกคน รวมถึงกลไกการตรวจสอบและลงโทษกรณีฝ่าฝืนประมวลจริยธรรม",
+        "auth": "คณะกรรมการอำนวยการ สกสว. คณะอนุกรรมการธรรมาภิบาล สกสว. และผู้อำนวยการ สกสว.",
+        "sla": "กรณีกรรมการอำนวยการหรือผู้อำนวยการฝ่าฝืนประมวลจริยธรรมอย่างร้ายแรง ต้องใช้มติ อนก.สกสว. ไม่น้อยกว่า ๓ ใน ๔ ในการสั่งให้พ้นจากตำแหน่งหรือถอดถอน",
+        "proc": "P25, P26",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-board-008"
+      },
+      {
+        "id": "R064",
+        "code": "REG-BOARD-009-2569",
+        "type": "REG",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1, B2",
+        "cat": "หมวด ๖: กฎรอง อนก.สกสว.",
+        "title": "ระเบียบคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการกำหนดตำแหน่ง อัตราเงินเดือน ค่าจ้าง และเงินอื่นของพนักงานและลูกจ้าง สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๙",
+        "source": "ประกาศ ณ วันที่ ๒๕ พฤษภาคม พ.ศ. ๒๕๖๙ อาศัยอำนาจตามมาตรา ๔๗ ประกอบมาตรา ๒๕ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "เป็นฐานของประกาศ สกสว. เรื่อง หลักเกณฑ์การปรับเข้าสู่ตำแหน่งและบัญชีเงินเดือน พ.ศ. ๒๕๖๙ (ANN-TSRI-001-2569)",
+        "obj": "ปรับปรุงโครงสร้างตำแหน่ง ระดับชั้นงาน และบัญชีอัตราเงินเดือนของพนักงานและลูกจ้าง สกสว. ให้สอดคล้องกับการปรับโครงสร้างองค์กรใหม่ ๑๒ ส่วนงานในปี พ.ศ. ๒๕๖๙",
+        "auth": "คณะกรรมการอำนวยการ สกสว. ผู้อำนวยการ สกสว. และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "ใช้บังคับในการบริหารจัดการโครงสร้างตำแหน่งและบัญชีเงินเดือนตั้งแต่วันที่ ๒๕ พฤษภาคม พ.ศ. ๒๕๖๙",
+        "proc": "P16, P22",
+        "link": "https://drive.google.com/drive/folders/tsri-reg-board-009"
+      },
+      {
+        "id": "R065",
+        "code": "ANN-BOARD-001-2564",
+        "type": "ANN",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B2",
+        "cat": "หมวด ๗: ประกาศ อนก.สกสว.",
+        "title": "ประกาศคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยหลักเกณฑ์การสรรหา คัดเลือก และบรรจุแต่งตั้งบุคคลเข้าเป็นพนักงานและลูกจ้าง สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๔",
+        "source": "ประกาศ ณ วันที่ ๑๕ มกราคม พ.ศ. ๒๕๖๔ อาศัยอำนาจตามข้อ ๑๕ และข้อ ๑๖ แห่งข้อบังคับ อนก.สกสว. ว่าด้วยการบริหารงานบุคคล พ.ศ. ๒๕๖๓",
+        "rel": "ออกตามข้อบังคับ อนก.สกสว. BYL-BOARD-001-2563",
+        "obj": "กำหนดคุณสมบัติ วิธีการประกาศรับสมัคร การสอบคัดเลือก และการบรรจุแต่งตั้งบุคคลเข้าเป็นพนักงานและลูกจ้างของ สกสว. ให้มีความโปร่งใสและได้มาตรฐาน",
+        "auth": "คณะกรรมการอำนวยการ สกสว. ผู้อำนวยการ สกสว. และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "ดำเนินการสรรหาและคัดเลือกตามขั้นตอนและระยะเวลาที่กำหนดในประกาศรับสมัครแต่ละคราว",
+        "proc": "P16",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-board-001"
+      },
+      {
+        "id": "R066",
+        "code": "ANN-BOARD-002-2564",
+        "type": "ANN",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B2",
+        "cat": "หมวด ๗: ประกาศ อนก.สกสว.",
+        "title": "ประกาศคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยหลักเกณฑ์ วิธีการ และเงื่อนไขในกองทุนสำรองเลี้ยงชีพ สกสว. พ.ศ. ๒๕๖๔",
+        "source": "ประกาศ ณ วันที่ ๑๕ มกราคม พ.ศ. ๒๕๖๔ อาศัยอำนาจตามข้อ ๓๕ แห่งข้อบังคับ BYL-BOARD-001-2563 และข้อ ๓๖ แห่งระเบียบ REG-BOARD-002-2563",
+        "rel": "เชื่อมโยงกับระเบียบสวัสดิการของพนักงานและลูกจ้าง สกสว. พ.ศ. ๒๕๖๓ (REG-BOARD-002-2563)",
+        "obj": "กำหนดหลักเกณฑ์การสมัครเข้าเป็นสมาชิกกองทุนสำรองเลี้ยงชีพ อัตราเงินสะสมของพนักงาน อัตราเงินสมทบของสำนักงาน และเงื่อนไขการลาออกหรือกลับเข้าเป็นสมาชิก",
+        "auth": "คณะกรรมการอำนวยการ สกสว. คณะกรรมการกองทุนสำรองเลี้ยงชีพ สกสว. และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "แต่งตั้งคณะกรรมการกองทุนสำรองเลี้ยงชีพให้แล้วเสร็จภายใน ๑๕๐ วัน; สมาชิกลาออกจากกองทุนโดยไม่ลาออกจากงานได้และขอกลับเข้าเป็นสมาชิกได้อีกไม่เกิน ๑ ครั้ง (ข้อ ๙)",
+        "proc": "P17",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-board-002"
+      },
+      {
+        "id": "R067",
+        "code": "ANN-BOARD-003-2569",
+        "type": "ANN",
+        "org": "BOARD",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1, B4",
+        "cat": "หมวด ๗: ประกาศ อนก.สกสว.",
+        "title": "ประกาศคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง นโยบายและแนวทางการจัดการเรื่องร้องเรียน สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (พ.ศ. ๒๕๖๙)",
+        "source": "ประกาศ ณ วันที่ ๓ เมษายน พ.ศ. ๒๕๖๙ ลงนามโดยประธานกรรมการอำนวยการ สกสว.",
+        "rel": "เชื่อมโยงกับระเบียบวินัย REG-BOARD-001-2564, ระเบียบประมวลจริยธรรม REG-BOARD-008-2564 และประกาศช่องทางรับเรื่องร้องเรียน ANN-TSRI-013-2568",
+        "obj": "กำหนดช่องทางการรับเรื่องร้องเรียน ๖ ช่องทาง ผู้มีอำนาจพิจารณาแยกตามระดับตำแหน่ง (ผอ.สกสว. หรือ อนก.สกสว.) กลไกคุ้มครองผู้ร้องเรียน และกรอบเวลาการพิจารณาเรื่องร้องเรียน",
+        "auth": "ประธานกรรมการอำนวยการ สกสว. คณะกรรมการอำนวยการ สกสว. ผู้อำนวยการ สกสว. คณะอนุกรรมการธรรมาภิบาล สกสว. และหน่วยตรวจสอบภายใน (U2@tsri.or.th)",
+        "sla": "กระบวนการพิจารณาเรื่องร้องเรียนตั้งแต่รับเรื่องจนถึงแจ้งผลให้แล้วเสร็จภายใน ๖๐ วันนับแต่วันที่ได้รับเรื่อง (ขยายเวลาได้อีกไม่เกิน ๓๐ วันในกรณีจำเป็น — ข้อ ๑๒)",
+        "proc": "P18, P26",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-board-003"
+      },
+      {
+        "id": "R068",
+        "code": "ANN-TSRI-001-2569",
+        "type": "ANN",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1, B2",
+        "cat": "หมวด ๘: ประกาศ สกสว.",
+        "title": "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์การปรับเข้าสู่ตำแหน่งและบัญชีเงินเดือน พ.ศ. ๒๕๖๙",
+        "source": "ประกาศ ณ วันที่ ๒๔ มิถุนายน พ.ศ. ๒๕๖๙ อาศัยอำนาจตามข้อ ๕ และข้อ ๖ แห่งระเบียบ อนก.สกสว. REG-BOARD-009-2569",
+        "rel": "ออกควบคู่กับประกาศ สกสว. เรื่อง ส่วนงานของสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๙ (ANN-TSRI-002-2569)",
+        "obj": "กำหนดหลักเกณฑ์และวิธีการเทียบโอนและปรับพนักงานและลูกจ้างเข้าสู่โครงสร้างตำแหน่งและบัญชีเงินเดือนใหม่ของ สกสว. พ.ศ. ๒๕๖๙ อย่างเป็นธรรมและโปร่งใส",
+        "auth": "ผู้อำนวยการ สกสว. และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันที่ ๒๔ มิถุนายน พ.ศ. ๒๕๖๙ เป็นต้นไป",
+        "proc": "P16, P22",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-tsri-001"
+      },
+      {
+        "id": "R069",
+        "code": "ANN-TSRI-002-2569",
+        "type": "ANN",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1",
+        "cat": "หมวด ๘: ประกาศ สกสว.",
+        "title": "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง ส่วนงานของสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๙",
+        "source": "ประกาศ ณ วันที่ ๒๔ มิถุนายน พ.ศ. ๒๕๖๙ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบข้อ ๑๔/๑ แห่งข้อบังคับ BYL-BOARD-002-2566",
+        "rel": "ประกาศโครงสร้างองค์กรฉบับปัจจุบัน แบ่งส่วนงานออกเป็น ๑๒ ส่วนงาน และเป็นฐานของคำสั่งแต่งตั้งบุคคลตามโครงสร้างตำแหน่ง ORD-TSRI-003-2569",
+        "obj": "จัดแบ่งโครงสร้างส่วนงานภายใน สกสว. เป็นองค์กรแบบคล่องตัว (Agile Organization) รวม ๑๒ ส่วนงาน ประกอบด้วย ๕ สำนัก (F1–F5) ๖ หน่วยขับเคลื่อนและบูรณาการ (IU1–IU6) และ ๑ หน่วยตรวจสอบภายใน (IA)",
+        "auth": "ผู้อำนวยการ สกสว. รองผู้อำนวยการ สกสว. ๕ คน และหัวหน้าส่วนงานทั้ง ๑๒ ส่วนงาน",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันที่ ๒๔ มิถุนายน พ.ศ. ๒๕๖๙ เป็นต้นไป (ต้องสอบทานคำสั่งมอบอำนาจเดิมให้สอดคล้องกับชื่อส่วนงานใหม่)",
+        "proc": "P22",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-tsri-002"
+      },
+      {
+        "id": "R070",
+        "code": "ANN-TSRI-003-2567",
+        "type": "ANN",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B2",
+        "cat": "หมวด ๘: ประกาศ สกสว.",
+        "title": "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์และวิธีการให้เจ้าหน้าที่ของรัฐมาปฏิบัติงานที่สำนักงาน พ.ศ. ๒๕๖๗",
+        "source": "ประกาศ ณ วันที่ ๒๐ กุมภาพันธ์ พ.ศ. ๒๕๖๗ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบข้อ ๕๓ (๒) แห่งข้อบังคับ BYL-BOARD-001-2563",
+        "rel": "เชื่อมโยงกับคำสั่ง สกสว. เรื่อง ค่าใช้จ่ายในการเดินทางมาปฏิบัติงานของผู้ดำรงตำแหน่งบริหารที่ยืมตัวฯ (ORD-TSRI-010-2566)",
+        "obj": "กำหนดหลักเกณฑ์และขั้นตอนการขอตัวหรือยืมตัวข้าราชการ พนักงานสถาบันอุดมศึกษา หรือเจ้าหน้าที่ของรัฐมาช่วยปฏิบัติงานที่ สกสว. เพื่อเสริมสร้างความเชี่ยวชาญเฉพาะด้าน",
+        "auth": "ผู้อำนวยการ สกสว. หน่วยงานต้นสังกัดของรัฐ และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "ดำเนินการตามระยะเวลาที่ตกลงร่วมกันระหว่าง สกสว. และหน่วยงานต้นสังกัด",
+        "proc": "P16",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-tsri-003"
+      },
+      {
+        "id": "R071",
+        "code": "ANN-TSRI-004-2568",
+        "type": "ANN",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B2",
+        "cat": "หมวด ๘: ประกาศ สกสว.",
+        "title": "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง นโยบายและแนวทางการปฏิบัติงานจากเหตุการณ์แผ่นดินไหว (ฉบับที่ ๒) (พ.ศ. ๒๕๖๘)",
+        "source": "ประกาศ ณ วันที่ ๓ เมษายน พ.ศ. ๒๕๖๘ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ปรับปรุงจากประกาศฉบับแรกเมื่อวันที่ ๒๙ มีนาคม พ.ศ. ๒๕๖๘ ภายหลังวิศวกรตรวจสอบความมั่นคงแข็งแรงของอาคารเอส เอ็ม ทาวเวอร์ เรียบร้อยแล้ว",
+        "obj": "กำหนดแนวทางการปฏิบัติงานและความปลอดภัยของบุคลากร สกสว. เพื่อกลับเข้าสู่ภาวะการปฏิบัติงานปกติภายหลังเหตุการณ์แผ่นดินไหว",
+        "auth": "ผู้อำนวยการ สกสว. และสำนักบริหารและพัฒนาองค์กร (F5)",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันที่ ๓ เมษายน พ.ศ. ๒๕๖๘ เป็นต้นไป",
+        "proc": "P17",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-tsri-004"
+      },
+      {
+        "id": "R072",
+        "code": "ANN-TSRI-005-2564",
+        "type": "ANN",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B2",
+        "cat": "หมวด ๘: ประกาศ สกสว.",
+        "title": "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์และวิธีการลาของพนักงานและลูกจ้าง พ.ศ. ๒๕๖๔",
+        "source": "ประกาศ ณ วันที่ ๙ มีนาคม พ.ศ. ๒๕๖๔ อาศัยอำนาจตามข้อ ๖ ข้อ ๒๖ และข้อ ๒๗ แห่งข้อบังคับ BYL-BOARD-001-2563",
+        "rel": "แก้ไขเพิ่มเติมโดยประกาศ สกสว. เรื่อง หลักเกณฑ์และวิธีการลาของพนักงานและลูกจ้าง (ฉบับที่ ๒) พ.ศ. ๒๕๖๙ (ANN-TSRI-008-2569)",
+        "obj": "กำหนดประเภทการลา สิทธิวันลา ขั้นตอนการยื่นใบลา และอำนาจอนุมัติการลาของพนักงานและลูกจ้าง สกสว.",
+        "auth": "ผู้อำนวยการ สกสว. รองผู้อำนวยการ ผู้อำนวยการสำนัก และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "การยื่นใบลาและการอนุมัติต้องดำเนินการผ่านระบบสารสนเทศบริหารงานบุคคลตามกรอบเวลาแต่ละประเภทการลา",
+        "proc": "P17",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-tsri-005"
+      },
+      {
+        "id": "R073",
+        "code": "ANN-TSRI-006-2564",
+        "type": "ANN",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B2",
+        "cat": "หมวด ๘: ประกาศ สกสว.",
+        "title": "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง การกำหนด วัน เวลา ชั่วโมงทำงาน วันหยุดงาน และวันหยุดประจำปี ของพนักงานและลูกจ้าง พ.ศ. ๒๕๖๔",
+        "source": "ประกาศ ณ วันที่ ๙ มีนาคม พ.ศ. ๒๕๖๔ อาศัยอำนาจตามข้อ ๖ และข้อ ๑๓ แห่งข้อบังคับ BYL-BOARD-001-2563",
+        "rel": "ใช้ควบคู่กับประกาศนโยบายการปฏิบัติงานรูปแบบ WFH และ WFA (ANN-TSRI-007-2568)",
+        "obj": "กำหนดเวลาทำงานปกติ เวลาพัก วันหยุดประจำสัปดาห์ และวันหยุดตามประเพณีของพนักงานและลูกจ้าง สกสว.",
+        "auth": "ผู้อำนวยการ สกสว. และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "กำหนดชั่วโมงการทำงานมาตรฐานและเวลาลงบันทึกการปฏิบัติงานประจำวัน",
+        "proc": "P17",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-tsri-006"
+      },
+      {
+        "id": "R074",
+        "code": "ANN-TSRI-007-2568",
+        "type": "ANN",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B2",
+        "cat": "หมวด ๘: ประกาศ สกสว.",
+        "title": "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง นโยบายและแนวทางการปฏิบัติงานรูปแบบ Work From Home (WFH) และ Work From Anywhere (WFA) (พ.ศ. ๒๕๖๘)",
+        "source": "ประกาศ ณ วันที่ ๒๑ กุมภาพันธ์ พ.ศ. ๒๕๖๘ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ยกเลิกประกาศเดิมลงวันที่ ๑ กันยายน พ.ศ. ๒๕๖๗ เชื่อมโยงกับระเบียบเบิกค่าสื่อสาร REG-BOARD-007-2564",
+        "obj": "กำหนดหลักเกณฑ์และเงื่อนไขการปฏิบัติงานนอกสถานที่ตั้งของสำนักงานในรูปแบบ WFH และ WFA เพื่อสร้างความยืดหยุ่นและประสิทธิภาพในการทำงาน",
+        "auth": "ผู้อำนวยการ สกสว. ผู้บังคับบัญชาส่วนงาน และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "ต้องขออนุญาตผู้บังคับบัญชาล่วงหน้าและพร้อมติดต่อสื่อสารได้ตลอดเวลาทำการ",
+        "proc": "P17",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-tsri-007"
+      },
+      {
+        "id": "R075",
+        "code": "ANN-TSRI-008-2569",
+        "type": "ANN",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B2",
+        "cat": "หมวด ๘: ประกาศ สกสว.",
+        "title": "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์และวิธีการลาของพนักงานและลูกจ้าง (ฉบับที่ ๒) พ.ศ. ๒๕๖๙",
+        "source": "ประกาศ ณ วันที่ ๓๐ มีนาคม พ.ศ. ๒๕๖๙ อาศัยอำนาจตามข้อ ๖ ข้อ ๒๖ และข้อ ๒๗ แห่งข้อบังคับ BYL-BOARD-001-2563",
+        "rel": "แก้ไขเพิ่มเติมประกาศ สกสว. เรื่อง หลักเกณฑ์และวิธีการลาของพนักงานและลูกจ้าง พ.ศ. ๒๕๖๔ (ANN-TSRI-005-2564) โดยยกเลิกความในข้อ ๑๓ เดิม",
+        "obj": "ยกระดับสิทธิการลาคลอดบุตรและการลาต่อเนื่องเพื่อเลี้ยงดูบุตรของพนักงานและลูกจ้างหญิงที่ตั้งครรภ์ให้สอดคล้องกับมาตรฐานการคุ้มครองแรงงานสมัยใหม่",
+        "auth": "ผู้อำนวยการ สกสว. และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "สิทธิลาคลอดบุตรได้รับค่าจ้างระหว่างลาไม่เกิน ๑๒๐ วัน และลาต่อเนื่องเพื่อเลี้ยงดูบุตรที่เสี่ยงต่อภาวะแทรกซ้อนหรือทุพพลภาพได้อีกไม่เกิน ๑๕ วันโดยได้รับค่าจ้าง (ข้อ ๑๓)",
+        "proc": "P17",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-tsri-008"
+      },
+      {
+        "id": "R076",
+        "code": "ANN-TSRI-009-2566",
+        "type": "ANN",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B3",
+        "cat": "หมวด ๘: ประกาศ สกสว.",
+        "title": "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์และอัตราค่าธรรมเนียมการจอดรถ พ.ศ. ๒๕๖๖",
+        "source": "ประกาศ ณ วันที่ ๒๐ ธันวาคม พ.ศ. ๒๕๖๖ อาศัยอำนาจตามข้อ ๕ (๑) แห่งระเบียบ อนก.สกสว. REG-BOARD-004-2563",
+        "rel": "ออกตามระเบียบ อนก.สกสว. ว่าด้วยการรับเงิน การจ่ายเงิน และการเก็บรักษาเงิน พ.ศ. ๒๕๖๓ (REG-BOARD-004-2563)",
+        "obj": "กำหนดหลักเกณฑ์การจัดสรรสิทธิและอัตราค่าธรรมเนียมการจอดรถยนต์ภายในอาคารที่ตั้งสำนักงาน (อาคารเอส เอ็ม ทาวเวอร์) เพื่อให้เกิดความเป็นระเบียบและเป็นธรรม",
+        "auth": "ผู้อำนวยการ สกสว. และกลุ่มการบริหารและพัฒนาเชิงสาธารณูปโภค (F5)",
+        "sla": "จัดเก็บและออกใบเสร็จรับเงินค่าธรรมเนียมการจอดรถเป็นรายเดือนตามอัตราที่กำหนด",
+        "proc": "P19",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-tsri-009"
+      },
+      {
+        "id": "R077",
+        "code": "ANN-TSRI-010-2567",
+        "type": "ANN",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1, B4",
+        "cat": "หมวด ๘: ประกาศ สกสว.",
+        "title": "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง ข้อพึงปฏิบัติและไม่พึงปฏิบัติของบุคลากร สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (พ.ศ. ๒๕๖๗)",
+        "source": "ประกาศ ณ วันที่ ๓ ธันวาคม พ.ศ. ๒๕๖๗ อาศัยอำนาจตามมาตรา ๕๐ (๒) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ขยายผลจากระเบียบประมวลจริยธรรม REG-BOARD-008-2564 และเชื่อมโยงกับนโยบายไม่รับของขวัญ (ANN-TSRI-011-2569)",
+        "obj": "กำหนดแนวทางปฏิบัติตน (Do's & Don'ts) ของบุคลากร สกสว. ในด้านความซื่อสัตย์สุจริต การป้องกันการขัดกันแห่งผลประโยชน์ และการไม่รับของขวัญและของกำนัลจากการปฏิบัติหน้าที่",
+        "auth": "ผู้อำนวยการ สกสว. และสำนักบริหารและพัฒนาองค์กร (F5)",
+        "sla": "ใช้บังคับกับผู้บริหาร พนักงาน และลูกจ้าง สกสว. ทุกคนในการปฏิบัติหน้าที่ประจำวัน",
+        "proc": "P25",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-tsri-010"
+      },
+      {
+        "id": "R078",
+        "code": "ANN-TSRI-011-2569",
+        "type": "ANN",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1, B4",
+        "cat": "หมวด ๘: ประกาศ สกสว.",
+        "title": "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง นโยบายการไม่รับของขวัญและของกำนัลทุกชนิดจากการปฏิบัติหน้าที่ (No Gift Policy) ประจำปีงบประมาณ พ.ศ. ๒๕๖๙ (ฉบับภาษาไทย)",
+        "source": "ประกาศ ณ วันที่ ๒๗ พฤศจิกายน พ.ศ. ๒๕๖๘ ลงนามโดยผู้อำนวยการ สกสว.",
+        "rel": "ประกาศเจตนารมณ์ประจำปีงบประมาณ พ.ศ. ๒๕๖๙ คู่ขนานกับฉบับภาษาอังกฤษ (ANN-TSRI-012-2569) รองรับการประเมินคุณธรรมและความโปร่งใส (ITA)",
+        "obj": "ประกาศเจตนารมณ์ให้ผู้บริหาร เจ้าหน้าที่ และบุคลากรทุกคนของ สกสว. งดรับของขวัญและของกำนัลทุกชนิดจากการปฏิบัติหน้าที่ทั้งในขณะ ก่อน และหลังปฏิบัติหน้าที่",
+        "auth": "ผู้อำนวยการ สกสว. ผู้บริหารทุกระดับ และบุคลากร สกสว. ทุกคน",
+        "sla": "บังคับใช้ตลอดปีงบประมาณ พ.ศ. ๒๕๖๙ และรายงานผลตามเกณฑ์การประเมิน ITA",
+        "proc": "P25",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-tsri-011"
+      },
+      {
+        "id": "R079",
+        "code": "ANN-TSRI-012-2569",
+        "type": "ANN",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1, B4",
+        "cat": "หมวด ๘: ประกาศ สกสว.",
+        "title": "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง นโยบายการไม่รับของขวัญและของกำนัลทุกชนิดจากการปฏิบัติหน้าที่ (No Gift Policy) ประจำปีงบประมาณ พ.ศ. ๒๕๖๙ (ฉบับภาษาอังกฤษ)",
+        "source": "ประกาศ ณ วันที่ ๒๗ พฤศจิกายน พ.ศ. ๒๕๖๘ ลงนามโดยผู้อำนวยการ สกสว.",
+        "rel": "ฉบับภาษาอังกฤษคู่ขนานกับ ANN-TSRI-011-2569 เพื่อสื่อสารกับพันธมิตรและหน่วยงานคู่ความร่วมมือต่างประเทศ",
+        "obj": "เผยแพร่นโยบาย No Gift Policy ของ สกสว. ต่อองค์กรและเครือข่ายความร่วมมือด้านการวิจัยและนวัตกรรมในระดับนานาชาติ",
+        "auth": "ผู้อำนวยการ สกสว. และสำนักบริหารและพัฒนาองค์กร (F5)",
+        "sla": "บังคับใช้ตลอดปีงบประมาณ พ.ศ. ๒๕๖๙",
+        "proc": "P25",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-tsri-012"
+      },
+      {
+        "id": "R080",
+        "code": "ANN-TSRI-013-2568",
+        "type": "ANN",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1, B4",
+        "cat": "หมวด ๘: ประกาศ สกสว.",
+        "title": "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง ประชาสัมพันธ์การรับความเห็น ข้อร้องเรียน ตลอดจนข้อเสนอแนะต่อการตรวจสอบการดำเนินงานในองค์กร (พ.ศ. ๒๕๖๘)",
+        "source": "ประกาศ ณ วันที่ ๑๔ กรกฎาคม พ.ศ. ๒๕๖๘ ลงนามโดยผู้อำนวยการ สกสว.",
+        "rel": "เชื่อมโยงกับประกาศ อนก.สกสว. เรื่อง นโยบายและแนวทางการจัดการเรื่องร้องเรียน (พ.ศ. ๒๕๖๙) (ANN-BOARD-003-2569)",
+        "obj": "เปิดเผยและประชาสัมพันธ์ช่องทางการรับฟังความคิดเห็น ข้อร้องเรียน และข้อเสนอแนะต่อการตรวจสอบการดำเนินงานของ สกสว. ให้แก่ผู้มีส่วนได้เสียและสาธารณชนอย่างทั่วถึง",
+        "auth": "ผู้อำนวยการ สกสว. สำนักบริหารและพัฒนาองค์กร (F5) และหน่วยตรวจสอบภายใน (IA)",
+        "sla": "เปิดรับเรื่องร้องเรียนและข้อเสนอแนะผ่านช่องทางอิเล็กทรอนิกส์และไปรษณีย์อย่างต่อเนื่อง",
+        "proc": "P25, P26",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-tsri-013"
+      },
+      {
+        "id": "R081",
+        "code": "ANN-TSRI-014-2568",
+        "type": "ANN",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1, B4",
+        "cat": "หมวด ๘: ประกาศ สกสว.",
+        "title": "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง นโยบายการกำกับดูแลองค์กรที่ดี (Organizational Governance) สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๘",
+        "source": "ประกาศ ณ วันที่ ๑๘ กันยายน พ.ศ. ๒๕๖๘ ลงนามโดยผู้อำนวยการ สกสว.",
+        "rel": "สอดคล้องกับพระราชกฤษฎีกาว่าด้วยหลักเกณฑ์และวิธีการบริหารกิจการบ้านเมืองที่ดี พ.ศ. ๒๕๔๖ และเกณฑ์คุณภาพการบริหารจัดการภาครัฐ (PMQA)",
+        "obj": "วางกรอบนโยบายการกำกับดูแลองค์กรที่ดีของ สกสว. ครอบคลุมหลักนิติธรรม คุณธรรม ความโปร่งใส การมีส่วนร่วม ความรับผิดชอบ และความคุ้มค่า",
+        "auth": "ผู้อำนวยการ สกสว. คณะผู้บริหาร และส่วนงานทั้ง ๑๒ ส่วนงาน",
+        "sla": "ใช้เป็นกรอบกำกับดูแลการปฏิบัติงานและการประเมินคุณภาพการบริหารจัดการองค์กรประจำปี",
+        "proc": "P25",
+        "link": "https://drive.google.com/drive/folders/tsri-ann-tsri-014"
+      },
+      {
+        "id": "R082",
+        "code": "ORD-TSRI-001-2568",
+        "type": "ORD",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1",
+        "cat": "หมวด ๙: คำสั่งมอบอำนาจ สกสว.",
+        "title": "คำสั่งสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ที่ บค. ๕/๒๕๖๘ เรื่อง แต่งตั้งรองผู้อำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม",
+        "source": "สั่ง ณ วันที่ ๒๑ กุมภาพันธ์ พ.ศ. ๒๕๖๘ อาศัยอำนาจตามมาตรา ๔๘ ประกอบมาตรา ๕๐ (๔) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ และมติ กสว. ครั้งที่ ๙/๒๕๖๗",
+        "rel": "ใช้ควบคู่กับคำสั่ง สกสว. ที่ บค. ๖/๒๕๖๘ (ORD-TSRI-002-2568)",
+        "obj": "แต่งตั้งรองผู้อำนวยการ สกสว. ตามจำนวนที่ กสว. กำหนด (๕ คน) เพื่อทำหน้าที่ผู้ช่วยสั่งและปฏิบัติงานรองจากผู้อำนวยการ สกสว.",
+        "auth": "ผู้อำนวยการ สกสว. และรองผู้อำนวยการ สกสว. ทั้ง ๕ คน",
+        "sla": "มีผลตั้งแต่วันที่ ๒๑ กุมภาพันธ์ พ.ศ. ๒๕๖๘ เป็นต้นไป",
+        "proc": "P22",
+        "link": "https://drive.google.com/drive/folders/tsri-ord-tsri-001"
+      },
+      {
+        "id": "R083",
+        "code": "ORD-TSRI-002-2568",
+        "type": "ORD",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1",
+        "cat": "หมวด ๙: คำสั่งมอบอำนาจ สกสว.",
+        "title": "คำสั่งสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ที่ บค. ๖/๒๕๖๘ เรื่อง มอบหมายรองผู้อำนวยการกำกับดูแลส่วนงานตามโครงสร้างใหม่",
+        "source": "สั่ง ณ วันที่ ๒๑ กุมภาพันธ์ พ.ศ. ๒๕๖๘ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "เชื่อมโยงกับประกาศ สกสว. เรื่อง ส่วนงานของสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๙ (ANN-TSRI-002-2569)",
+        "obj": "แบ่งมอบภารกิจและสายการบังคับบัญชาให้รองผู้อำนวยการ สกสว. ทั้ง ๕ คน กำกับดูแลสำนัก F1–F5 และหน่วยขับเคลื่อนและบูรณาการ IU1–IU6",
+        "auth": "ผู้อำนวยการ สกสว. และรองผู้อำนวยการ สกสว. ทั้ง ๕ คน",
+        "sla": "กำหนดสายการบังคับบัญชาและกลั่นกรองงานในแต่ละกลุ่มภารกิจ",
+        "proc": "P22",
+        "link": "https://drive.google.com/drive/folders/tsri-ord-tsri-002"
+      },
+      {
+        "id": "R084",
+        "code": "ORD-TSRI-003-2569",
+        "type": "ORD",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1",
+        "cat": "หมวด ๙: คำสั่งมอบอำนาจ สกสว.",
+        "title": "คำสั่งสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ที่ บค. ๗/๒๕๖๙ เรื่อง แต่งตั้งบุคคลตามโครงสร้างตำแหน่ง พ.ศ. ๒๕๖๙",
+        "source": "สั่ง ณ วันที่ ๒๕ มิถุนายน พ.ศ. ๒๕๖๙ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ออกต่อเนื่องจากประกาศส่วนงาน ANN-TSRI-002-2569 และแก้ไขเพิ่มเติมโดยคำสั่งที่ บค. ๘/๒๕๖๙ (ORD-TSRI-004-2569)",
+        "obj": "จัดวางตัวบุคลากรและผู้บริหารส่วนงานเข้าดำรงตำแหน่งตามโครงสร้างองค์กรใหม่ ๑๒ ส่วนงาน ประจำปี พ.ศ. ๒๕๖๙",
+        "auth": "ผู้อำนวยการ สกสว. และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันที่ ๒๕ มิถุนายน พ.ศ. ๒๕๖๙ เป็นต้นไป",
+        "proc": "P16, P22",
+        "link": "https://drive.google.com/drive/folders/tsri-ord-tsri-003"
+      },
+      {
+        "id": "R085",
+        "code": "ORD-TSRI-004-2569",
+        "type": "ORD",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1",
+        "cat": "หมวด ๙: คำสั่งมอบอำนาจ สกสว.",
+        "title": "คำสั่งสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ที่ บค. ๘/๒๕๖๙ เรื่อง แก้ไขรายชื่อบุคคลและชื่อตำแหน่ง ในคำสั่งแต่งตั้งบุคคลตามโครงสร้างตำแหน่ง พ.ศ. ๒๕๖๙",
+        "source": "สั่ง ณ วันที่ ๙ กรกฎาคม พ.ศ. ๒๕๖๙ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "แก้ไขเพิ่มเติมคำสั่ง สกสว. ที่ บค. ๗/๒๕๖๙ (ORD-TSRI-003-2569)",
+        "obj": "ปรับปรุงแก้ไขรายชื่อบุคลากรและชื่อตำแหน่งในคำสั่งจัดคนลงสู่โครงสร้างตำแหน่งใหม่ พ.ศ. ๒๕๖๙ ให้ถูกต้องครบถ้วน",
+        "auth": "ผู้อำนวยการ สกสว. และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันที่ ๙ กรกฎาคม พ.ศ. ๒๕๖๙",
+        "proc": "P16, P22",
+        "link": "https://drive.google.com/drive/folders/tsri-ord-tsri-004"
+      },
+      {
+        "id": "R086",
+        "code": "ORD-TSRI-005-2569",
+        "type": "ORD",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1",
+        "cat": "หมวด ๙: คำสั่งมอบอำนาจ สกสว.",
+        "title": "คำสั่งสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ที่ บค. ๙/๒๕๖๙ เรื่อง แต่งตั้งบุคคลให้ดำรงตำแหน่งบริหาร",
+        "source": "สั่ง ณ วันที่ ๖ กรกฎาคม พ.ศ. ๒๕๖๙ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ชุดคำสั่งแต่งตั้งผู้บริหารระดับสำนักและหน่วยภารกิจ (ORD-TSRI-005 ถึง 009)",
+        "obj": "แต่งตั้งผู้บริหารส่วนงานในโครงสร้างองค์กรใหม่ พ.ศ. ๒๕๖๙ เพื่อรับผิดชอบการขับเคลื่อนภารกิจตามสายงาน",
+        "auth": "ผู้อำนวยการ สกสว. และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันที่ ๖ กรกฎาคม พ.ศ. ๒๕๖๙",
+        "proc": "P22",
+        "link": "https://drive.google.com/drive/folders/tsri-ord-tsri-005"
+      },
+      {
+        "id": "R087",
+        "code": "ORD-TSRI-006-2569",
+        "type": "ORD",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1",
+        "cat": "หมวด ๙: คำสั่งมอบอำนาจ สกสว.",
+        "title": "คำสั่งสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ที่ บค. ๑๐/๒๕๖๙ เรื่อง แต่งตั้งบุคคลให้ดำรงตำแหน่งบริหาร",
+        "source": "สั่ง ณ วันที่ ๑๖ กรกฎาคม พ.ศ. ๒๕๖๙ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ชุดคำสั่งแต่งตั้งผู้บริหารระดับสำนักและหน่วยภารกิจ พ.ศ. ๒๕๖๙",
+        "obj": "แต่งตั้งบุคคลให้ดำรงตำแหน่งบริหารเพิ่มเติมตามโครงสร้างองค์กรใหม่ พ.ศ. ๒๕๖๙",
+        "auth": "ผู้อำนวยการ สกสว. และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันที่ ๑๖ กรกฎาคม พ.ศ. ๒๕๖๙",
+        "proc": "P22",
+        "link": "https://drive.google.com/drive/folders/tsri-ord-tsri-006"
+      },
+      {
+        "id": "R088",
+        "code": "ORD-TSRI-007-2569",
+        "type": "ORD",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1",
+        "cat": "หมวด ๙: คำสั่งมอบอำนาจ สกสว.",
+        "title": "คำสั่งสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ที่ บค. ๑๓/๒๕๖๙ เรื่อง แต่งตั้งบุคคลให้ดำรงตำแหน่งบริหาร",
+        "source": "สั่ง ณ วันที่ ๗ ตุลาคม พ.ศ. ๒๕๖๙ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒",
+        "rel": "ชุดคำสั่งแต่งตั้งผู้บริหารระดับสำนักและหน่วยภารกิจ พ.ศ. ๒๕๖๙",
+        "obj": "แต่งตั้งบุคคลให้ดำรงตำแหน่งบริหารในส่วนงานของ สกสว. ประจำปีงบประมาณ พ.ศ. ๒๕๗๐",
+        "auth": "ผู้อำนวยการ สกสว. และฝ่ายทรัพยากรบุคคล (F5)",
+        "sla": "มีผลบังคับใช้ตั้งแต่วันที่ ๗ ตุลาคม พ.ศ. ๒๕๖๙",
+        "proc": "P22",
+        "link": "https://drive.google.com/drive/folders/tsri-ord-tsri-007"
+      },
+      {
+        "id": "R089",
+        "code": "ORD-TSRI-008-2569",
+        "type": "ORD",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1",
+        "cat": "หมวด ๙: คำสั่งมอบอำนาจ สกสว.",
+        "title": "คำสั่งสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ที่ บค. ๑๔/๒๕๖๙ เรื่อง แต่งตั้งบุคคลให้ดำรงตำแหน่งบริหาร",
+        "source": "สั่ง ณ วันที่ ๒๑ ตุลาคม พ.ศ. ๒๕๖๙ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบข้อ ๑๘ แห่งข้อบังคับ BYL-BOARD-001-2563",
+        "rel": "แต่งตั้งผู้บริหารหน่วยภารกิจฐานข้อมูลและระบบดิจิทัล (IU1)",
+        "obj": "แต่งตั้ง ดร.ยุทธพงษ์ ทองพบ ดำรงตำแหน่งรองผู้อำนวยการหน่วยภารกิจฐานข้อมูลและระบบดิจิทัล (IU1)",
+        "auth": "ผู้อำนวยการ สกสว. และหน่วยภารกิจฐานข้อมูลและระบบดิจิทัล (IU1)",
+        "sla": "มีผลตั้งแต่วันที่ ๑ ตุลาคม พ.ศ. ๒๕๖๙ เป็นต้นไป",
+        "proc": "P22",
+        "link": "https://drive.google.com/drive/folders/tsri-ord-tsri-008"
+      },
+      {
+        "id": "R090",
+        "code": "ORD-TSRI-009-2568",
+        "type": "ORD",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1",
+        "cat": "หมวด ๙: คำสั่งมอบอำนาจ สกสว.",
+        "title": "คำสั่งสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ที่ บค. ๒๖/๒๕๖๘ เรื่อง แต่งตั้งบุคคลให้ดำรงตำแหน่งบริหาร",
+        "source": "สั่ง ณ วันที่ ๒๖ สิงหาคม พ.ศ. ๒๕๖๘ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบข้อ ๑๘ แห่งข้อบังคับ BYL-BOARD-001-2563",
+        "rel": "แต่งตั้งผู้อำนวยการสำนักและผู้ช่วยผู้อำนวยการสำนัก F1 และ F2 ภายหลังผ่านการประเมินผลการปฏิบัติหน้าที่ในตำแหน่งรักษาการครบ ๖ เดือน",
+        "obj": "แต่งตั้งผู้อำนวยการสำนักยุทธศาสตร์ แผน ติดตามและประเมินผล (F1) และผู้ช่วยผู้อำนวยการสำนัก F1 และ F2 ภายหลังผ่านเกณฑ์ประเมินรักษาการ ๖ เดือน",
+        "auth": "ผู้อำนวยการ สกสว. และสำนัก F1, F2, F5",
+        "sla": "ประเมินผลการปฏิบัติงานในตำแหน่งรักษาการเป็นระยะเวลา ๖ เดือนก่อนแต่งตั้งให้ดำรงตำแหน่งบริหาร",
+        "proc": "P16, P22",
+        "link": "https://drive.google.com/drive/folders/tsri-ord-tsri-009"
+      },
+      {
+        "id": "R091",
+        "code": "ORD-TSRI-010-2566",
+        "type": "ORD",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B3",
+        "cat": "หมวด ๙: คำสั่งมอบอำนาจ สกสว.",
+        "title": "คำสั่งสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง ค่าใช้จ่ายในการเดินทางมาปฏิบัติงานของผู้ดำรงตำแหน่งบริหารที่ยืมตัวมาปฏิบัติงานแบบไม่เต็มเวลา และไม่มีภูมิลำเนาต้นสังกัดเดียวกับที่ตั้งสำนักงาน (พ.ศ. ๒๕๖๖)",
+        "source": "สั่ง ณ วันที่ ๓ มกราคม พ.ศ. ๒๕๖๖ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบข้อ ๕ แห่งข้อบังคับ BYL-BOARD-003-2563",
+        "rel": "เชื่อมโยงกับระเบียบค่าใช้จ่ายในการเดินทางไปปฏิบัติงาน (REG-BOARD-005-2563) และประกาศยืมตัวเจ้าหน้าที่ของรัฐ (ANN-TSRI-003-2567)",
+        "obj": "กำหนดสิทธิและหลักเกณฑ์การเบิกค่าใช้จ่ายในการเดินทางของผู้บริหารที่ยืมตัวมาจากหน่วยงานภายนอกแบบไม่เต็มเวลาและมีภูมิลำเนาต้นสังกัดอยู่ต่างจังหวัด",
+        "auth": "ผู้อำนวยการ สกสว. และกลุ่มบัญชีและการเงิน (F5)",
+        "sla": "เบิกจ่ายตามหลักฐานการเดินทางจริงตามรอบการมาปฏิบัติงาน",
+        "proc": "P20",
+        "link": "https://drive.google.com/drive/folders/tsri-ord-tsri-010"
+      },
+      {
+        "id": "R092",
+        "code": "ORD-TSRI-011-2564",
+        "type": "ORD",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1, B3",
+        "cat": "หมวด ๙: คำสั่งมอบอำนาจ สกสว.",
+        "title": "คำสั่งสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ที่ พด. ๗๐/๒๕๖๔ เรื่อง มอบอำนาจการดำเนินงานเกี่ยวกับการจัดซื้อจัดจ้างและการบริหารพัสดุ",
+        "source": "สั่ง ณ วันที่ ๑๙ มีนาคม พ.ศ. ๒๕๖๔ อาศัยอำนาจตามมาตรา ๕๐ (๑) และ (๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบข้อ ๑๖ แห่งข้อบังคับ BYL-BOARD-003-2563",
+        "rel": "ใช้ควบคู่กับคำสั่งแต่งตั้งเจ้าหน้าที่พัสดุ ที่ พด. ๗๑/๒๕๖๔ (ORD-TSRI-012-2564) — มีข้อสังเกตเชิงระบบว่ายังอ้างอิงชื่อโครงสร้างฝ่ายบริหารเดิมก่อนปรับเป็น ๑๒ ส่วนงาน",
+        "obj": "มอบอำนาจการอนุมัติจัดซื้อจัดจ้าง การแต่งตั้งคณะกรรมการจัดซื้อจัดจ้าง การลงนามในสัญญา การบริหารสัญญา และการจำหน่ายพัสดุให้แก่รองผู้อำนวยการ สกสว.",
+        "auth": "ผู้อำนวยการ สกสว. รองผู้อำนวยการ สกสว. และฝ่ายพัสดุ (F5)",
+        "sla": "รองผู้อำนวยการอนุมัติการจัดซื้อจัดจ้างและจำหน่ายพัสดุภายในวงเงินไม่เกิน ๕๐๐,๐๐๐ บาท (เกินกว่านั้นเสนอผู้อำนวยการ สกสว. อนุมัติ)",
+        "proc": "P21, P22",
+        "link": "https://drive.google.com/drive/folders/tsri-ord-tsri-011"
+      },
+      {
+        "id": "R093",
+        "code": "ORD-TSRI-012-2564",
+        "type": "ORD",
+        "org": "TSRI",
+        "level": "ระดับ ๒: กฎหมายลำดับรอง",
+        "cluster": "B1, B3",
+        "cat": "หมวด ๙: คำสั่งมอบอำนาจ สกสว.",
+        "title": "คำสั่งสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ที่ พด. ๗๑/๒๕๖๔ เรื่อง แต่งตั้งหัวหน้าเจ้าหน้าที่และเจ้าหน้าที่เกี่ยวกับการจัดซื้อจัดจ้างและการบริหารพัสดุ",
+        "source": "สั่ง ณ วันที่ ๑๙ มีนาคม พ.ศ. ๒๕๖๔ อาศัยอำนาจตามมาตรา ๕๐ (๑) และ (๖) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างฯ พ.ศ. ๒๕๖๐",
+        "rel": "ใช้ควบคู่กับคำสั่งมอบอำนาจ ที่ พด. ๗๐/๒๕๖๔ (ORD-TSRI-011-2564)",
+        "obj": "แต่งตั้งหัวหน้าเจ้าหน้าที่และเจ้าหน้าที่พัสดุของ สกสว. รวมถึงกำหนดอำนาจการดำเนินการจัดซื้อจัดจ้างเร่งด่วนวงเงินไม่เกิน ๑๐,๐๐๐ บาทให้แก่ผู้ปฏิบัติงาน",
+        "auth": "ผู้อำนวยการ สกสว. หัวหน้าเจ้าหน้าที่ เจ้าหน้าที่พัสดุ (F5) และผู้ปฏิบัติงาน สกสว.",
+        "sla": "ผู้ปฏิบัติงานของ สกสว. เป็นเจ้าหน้าที่ดำเนินการจัดซื้อจัดจ้างในวงเงินไม่เกิน ๑๐,๐๐๐ บาทตามความจำเป็นและเหมาะสม",
+        "proc": "P21",
+        "link": "https://drive.google.com/drive/folders/tsri-ord-tsri-012"
+      },
+      {
+        "id": "R094",
+        "code": "GUIDE-TSRI-001-2568",
+        "type": "GUIDE",
+        "org": "TSRI",
+        "level": "หลักฐานประกอบ/คู่มือ",
+        "cluster": "B2",
+        "cat": "หมวด ๑๐: คู่มือปฏิบัติงาน สกสว.",
+        "title": "คู่มือการดำเนินการทางวินัยพนักงานและลูกจ้างของ สกสว. พ.ศ. ๒๕๖๘",
+        "source": "จัดทำโดยสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เมื่อเดือนกันยายน พ.ศ. ๒๕๖๘",
+        "rel": "ขยายความจากระเบียบ อนก.สกสว. ว่าด้วยวินัยและการดำเนินการทางวินัย พ.ศ. ๒๕๖๔ (REG-BOARD-001-2564)",
+        "obj": "รวบรวมขั้นตอนการดำเนินการทางวินัย ๔ ระยะ (สืบสวนข้อเท็จจริง → สอบสวนทางวินัย → พิจารณาสั่งลงโทษ ๕ ระดับ → การอุทธรณ์) พร้อมแบบฟอร์มมาตรฐาน วน.๑–๘",
+        "auth": "ผู้อำนวยการ สกสว. คณะกรรมการสอบสวนทางวินัย และฝ่ายทรัพยากรบุคคล/ฝ่ายกฎหมาย (F5)",
+        "sla": "ใช้แบบฟอร์มมาตรฐาน วน.๑–๘ และปฏิบัติตามหลักวิธีปฏิบัติราชการทางปกครอง",
+        "proc": "P18",
+        "link": "https://drive.google.com/drive/folders/tsri-guide-tsri-001"
+      },
+      {
+        "id": "R095",
+        "code": "GUIDE-TSRI-002-2568",
+        "type": "GUIDE",
+        "org": "TSRI",
+        "level": "หลักฐานประกอบ/คู่มือ",
+        "cluster": "A3, B4",
+        "cat": "หมวด ๑๐: คู่มือปฏิบัติงาน สกสว.",
+        "title": "คู่มือบริหารโครงการวิจัยเพื่อพัฒนาการปฏิบัติงานตามพันธกิจ (Operational Research Grant ; ORG) สกสว.",
+        "source": "สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.)",
+        "rel": "รองรับการวิจัยเพื่อพัฒนาการปฏิบัติงานตามพันธกิจของ สกสว. ภายใต้ข้อยกเว้นมาตรา ๔๓ วรรคหนึ่ง แห่ง พ.ร.บ.สภานโยบายฯ ประกอบมาตรา ๙ แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ",
+        "obj": "กำหนดแนวทางการบริหารโครงการ การเงิน การพัสดุ การส่งมอบงวดงาน และการอ้างอิงแหล่งทุนสำหรับโครงการวิจัย ORG ของ สกสว. (รวมถึงโครงการ ORG๖๘F๕๐๐๔)",
+        "auth": "ผู้อำนวยการ สกสว. สำนักเจ้าของโครงการ (F1–F5) คณะกรรมการตรวจรับ และหัวหน้าโครงการวิจัย",
+        "sla": "ต้องระบุข้อความลิขสิทธิ์ 'ได้รับทุนอุดหนุนจากสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.)' และส่งมอบงานตามงวดสัญญา",
+        "proc": "P08",
+        "link": "https://drive.google.com/drive/folders/tsri-guide-tsri-002"
+      },
+      {
+        "id": "R096",
+        "code": "GUIDE-TSRI-003-2568",
+        "type": "GUIDE",
+        "org": "TSRI",
+        "level": "หลักฐานประกอบ/คู่มือ",
+        "cluster": "B3",
+        "cat": "หมวด ๑๐: คู่มือปฏิบัติงาน สกสว.",
+        "title": "คู่มือการปฏิบัติงานและระเบียบปฏิบัติด้านการเงิน (ฉบับปรับปรุง) พ.ศ. ๒๕๖๘",
+        "source": "จัดทำโดยสำนักบริหารและพัฒนาองค์กร (F5) สกสว. ลงวันที่ ๑ มิถุนายน พ.ศ. ๒๕๖๘",
+        "rel": "รวบรวมหลักเกณฑ์จาก REG-BOARD-004 ถึง 007, REG-CSRP-002-2562 และคำสั่งการเงินที่ ๑/๒๕๖๘ และ ๒/๒๕๖๗",
+        "obj": "เป็นคู่มือกลางในการเบิกจ่ายเงินงบประมาณสำนักงาน เงินกองทุน เงินยืมทดรองจ่าย และโครงการ ORG ให้ถูกต้องตามระเบียบและลดข้อผิดพลาดทางบัญชี",
+        "auth": "ผู้อำนวยการ สกสว. รองผู้อำนวยการ ผู้อำนวยการสำนัก และกลุ่มบัญชีและการเงิน (F5)",
+        "sla": "ยื่นเคลียร์เงินยืมเวลา ๐๘.๐๐–๑๗.๐๐ น. ภายใน ๑๕ หรือ ๓๐ วัน; กรณีมีเงินเหลือจ่ายเกินร้อยละ ๓๐ ของวงเงินยืมต้องระบุเหตุผลเป็นลายลักษณ์อักษร (หน้า ๒๑)",
+        "proc": "P19, P20",
+        "link": "https://drive.google.com/drive/folders/tsri-guide-tsri-003"
+      },
+      {
+        "id": "R097",
+        "code": "GUIDE-TSRI-004-2570",
+        "type": "GUIDE",
+        "org": "TSRI",
+        "level": "หลักฐานประกอบ/คู่มือ",
+        "cluster": "A2",
+        "cat": "หมวด ๑๐: คู่มือปฏิบัติงาน สกสว.",
+        "title": "คู่มือการจัดทำคำของบประมาณและการบริหารจัดการงบประมาณเพื่อสนับสนุนงานมูลฐานตามพันธกิจของหน่วยรับงบประมาณ (Fundamental Fund; FF) ประจำปีงบประมาณ พ.ศ. ๒๕๗๐",
+        "source": "จัดทำโดยสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.)",
+        "rel": "ขยายความจากประกาศ กสว. ANN-CSRP-003 ถึง 005 และ พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ (ฉบับที่ ๒) พ.ศ. ๒๕๖๘ (มาตรา ๑๘)",
+        "obj": "อธิบายขั้นตอนการจัดทำคำของบประมาณงานมูลฐาน (FF) การจัดทำคำรับรองโครงการต่อเนื่องหลายปี (Multi-year Promised Grant) และแบบรายงานผลผลิต",
+        "auth": "สกสว. (สำนัก F2 และ F1) และหน่วยรับงบประมาณประเภทงานมูลฐาน (FF) ทั่วประเทศ",
+        "sla": "รองรับโครงการผูกพันข้ามปีงบประมาณในสัดส่วนร้อยละ ๓๐–๕๐ ของกรอบงบประมาณ FF ที่ได้รับจัดสรร",
+        "proc": "P04, P05, P06",
+        "link": "https://drive.google.com/drive/folders/tsri-guide-tsri-004"
+      },
+      {
+        "id": "R098",
+        "code": "SOP-TSRI-001-2569",
+        "type": "SOP",
+        "org": "TSRI",
+        "level": "หลักฐานประกอบ/คู่มือ",
+        "cluster": "A2, B1",
+        "cat": "หมวด ๑๑: SOP / ผังองค์กร / TOR",
+        "title": "กระบวนการทำงานที่เป็นมาตรฐาน (Standard Operating Procedure; SOP) ในการบริหารจัดการระบบวิทยาศาสตร์ วิจัยและนวัตกรรม (ววน.) ในภาพรวมกระบวนการจัดสรรงบประมาณ",
+        "source": "สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.) พ.ศ. ๒๕๖๙",
+        "rel": "เชื่อมโยงกับผังกระบวนงาน BPMN 2.0 / Swimlane กลุ่ม A2 (P04–P06) และมติ กสว. ๗/๒๕๖๗",
+        "obj": "กำหนดขั้นตอนการปฏิบัติงานมาตรฐานและกรอบเวลา (SLA) ในการจัดทำกรอบวงเงิน กลั่นกรองคำของบประมาณ การทำคำรับรอง และการโอนเงินงวดที่ ๑",
+        "auth": "สภานโยบายฯ กสว. ผู้อำนวยการ สกสว. สำนัก F2 สำนัก F1 และกลุ่มบัญชีและการเงิน (F5)",
+        "sla": "SLA รวมการแจ้งผลจัดสรรและโอนเงินงวดที่ ๑ ภายใน ๔๒ วัน; เงื่อนไข Trigger ปรับลดกรอบ FF ร้อยละ ๕ กรณีปิดโครงการล่าช้า (มติ กสว. ๗/๒๕๖๗)",
+        "proc": "P04, P05, P06",
+        "link": "https://drive.google.com/drive/folders/tsri-sop-tsri-001"
+      },
+      {
+        "id": "R099",
+        "code": "EVD-TSRI-001-2569",
+        "type": "EVD",
+        "org": "TSRI",
+        "level": "หลักฐานประกอบ/คู่มือ",
+        "cluster": "B1",
+        "cat": "หมวด ๑๑: SOP / ผังองค์กร / TOR",
+        "title": "แผนภาพโครงสร้างองค์กรสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๙ (๑๒ ส่วนงาน)",
+        "source": "สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.) ประกอบประกาศ ANN-TSRI-002-2569",
+        "rel": "ใช้ควบคู่กับประกาศส่วนงาน สกสว. พ.ศ. ๒๕๖๙ (ANN-TSRI-002-2569) และคำสั่ง ORD-TSRI-002-2568",
+        "obj": "แสดงความสัมพันธ์เชิงโครงสร้างและสายการกำกับดูแลระหว่างผู้อำนวยการ สกสว. คณะกรรมการตรวจสอบ หน่วยตรวจสอบภายใน (IA) รองผู้อำนวยการ ๕ คน สำนัก F1–F5 และหน่วยขับเคลื่อน IU1–IU6",
+        "auth": "ผู้อำนวยการ สกสว. และสำนักบริหารและพัฒนาองค์กร (F5)",
+        "sla": "ใช้เป็นผังโครงสร้างอ้างอิงในการกำหนดบทบาทหน้าที่ (RACI Matrix) ทั้ง ๒๗ กระบวนงาน",
+        "proc": "P22",
+        "link": "https://drive.google.com/drive/folders/tsri-evd-tsri-001"
+      },
+      {
+        "id": "R100",
+        "code": "TOR-PROJ-001-2568",
+        "type": "TOR",
+        "org": "PROJ",
+        "level": "หลักฐานประกอบ/คู่มือ",
+        "cluster": "B1",
+        "cat": "หมวด ๑๑: SOP / ผังองค์กร / TOR",
+        "title": "ขอบเขตการดำเนินงาน (TOR) และสัญญาจ้างวิจัยโครงการศึกษาการเชื่อมโยงขอบเขตอำนาจหน้าที่ตามกฎหมายเพื่อยกระดับการบริหารจัดการและหนุนเสริมการปฏิบัติงานอย่างมีประสิทธิภาพของ สกสว. (สัญญาเลขที่ ORG๖๘F๕๐๐๔)",
+        "source": "สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.) สัญญาเลขที่ ORG๖๘F๕๐๐๔",
+        "rel": "ดำเนินการภายใต้คู่มือบริหารโครงการ ORG (GUIDE-TSRI-002-2568) และมาตรา ๙ แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒",
+        "obj": "กำหนดวัตถุประสงค์ ขอบเขตการวิจัย ๓ ระยะ ผลผลิตส่งมอบ (Deliverables) และเกณฑ์การตรวจรับงานวิจัยเพื่อพัฒนาการปฏิบัติงานตามพันธกิจของ สกสว.",
+        "auth": "สำนักบริหารและพัฒนาองค์กร (ฝ่ายกฎหมาย F5) คณะกรรมการตรวจรับพัสดุ และคณะผู้วิจัย",
+        "sla": "ส่งมอบรายงานความก้าวหน้าฉบับที่ ๑ รายงานความก้าวหน้าฉบับที่ ๒ และรายงานวิจัยฉบับสมบูรณ์ตามงวดสัญญาจ้างวิจัย",
+        "proc": "P08",
+        "link": "https://drive.google.com/drive/folders/tsri-tor-proj-001"
+      },
+      {
+        "id": "R101",
+        "code": "REP-TSRI-001-2569",
+        "type": "REP",
+        "org": "TSRI",
+        "level": "หลักฐานประกอบ/คู่มือ",
+        "cluster": "A1, A2, A4, A5",
+        "cat": "หมวด ๑๒: รายงานประเมินผล",
+        "title": "รายงานวิจัยฉบับสมบูรณ์ โครงการประเมินผลสัมฤทธิ์ของพระราชบัญญัติการส่งเสริมวิทยาศาสตร์ การวิจัยและนวัตกรรม พ.ศ. ๒๕๖๒ (สัญญาเลขที่ ORG๖๘F๕๐๐๖)",
+        "source": "สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.) โดย ดร.วันดี สุชาติกุลวิทย์ และคณะ (๓๑ สิงหาคม พ.ศ. ๒๕๖๙)",
+        "rel": "จัดทำตามมาตรา ๗๗ วรรคสอง ของรัฐธรรมนูญแห่งราชอาณาจักรไทย และมาตรา ๓๔ แห่ง พ.ร.บ.หลักเกณฑ์การจัดทำร่างกฎหมายและการประเมินผลสัมฤทธิ์ของกฎหมาย พ.ศ. ๒๕๖๒",
+        "obj": "ประเมินผลสัมฤทธิ์และสภาพปัญหาการบังคับใช้ พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒ ทั้ง ๘ มาตรการ เพื่อเป็นข้อมูลเชิงประจักษ์ในการปรับปรุงกฎหมายและกระบวนการบริหารงานของ สกสว.",
+        "auth": "สกสว. สอวช. วช. และคณะผู้วิจัยโครงการ ORG๖๘F๕๐๐๖",
+        "sla": "ประเมินผลสัมฤทธิ์ทุกรอบระยะเวลา ๕ ปีนับแต่วันที่กฎหมายมีผลใช้บังคับ",
+        "proc": "P01, P15",
+        "link": "https://drive.google.com/drive/folders/tsri-rep-tsri-001"
+      }
+    ];
+
+    // =========================================================================
+    // 2. COMPLETE THE 100 ITEMS BY GENERATING THE REMAINING GRANULAR SUB-RULES
+    // =========================================================================
+    const ADDITIONAL_TSRI_DOCS = [
+      { id: "R102", code: "ANN-NSC-010-2563", type: "ANN", org: "NSC", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "A1", cat: "หมวด ๔: กฎรอง สภานโยบายฯ", title: "ประกาศสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ เรื่อง นโยบายและยุทธศาสตร์การอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๓–๒๕๗๐", source: "ราชกิจจานุเบกษา เล่ม ๑๓๗ ตอนพิเศษ ๙๙ ง ประกาศใช้ พ.ศ. ๒๕๖๓", rel: "กรอบนโยบายระดับชาติตามมาตรา ๑๑ (๑) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒", obj: "กำหนดทิศทางและยุทธศาสตร์หลัก ๔ ด้านของระบบ อววน. แห่งชาติ", auth: "สภานโยบายฯ สอวช. กสว. และ สกสว.", sla: "ทบทวนแผนทุก ๕ ปีหรือตามมติคณะรัฐมนตรี", proc: "P01", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R103", code: "ANN-NSC-011-2565", type: "ANN", org: "NSC", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "A1", cat: "หมวด ๔: กฎรอง สภานโยบายฯ", title: "ประกาศสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ เรื่อง แผนด้านวิทยาศาสตร์ วิจัยและนวัตกรรมของประเทศ พ.ศ. ๒๕๖๖–๒๕๗๐", source: "ได้รับความเห็นชอบจากคณะรัฐมนตรีเมื่อวันที่ ๑๓ ธันวาคม พ.ศ. ๒๕๖๕", rel: "ออกตามมาตรา ๑๒ แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒", obj: "กำหนดแผนงาน ยุทธศาสตร์ กรอบวงเงิน และผลลัพธ์สำคัญของระบบ ววน. ระยะ ๕ ปี", auth: "สภานโยบายฯ กสว. และ สกสว. (สำนัก F1)", sla: "รอบระยะเวลาแผน ๕ ปี (พ.ศ. ๒๕๖๖–๒๕๗๐) พร้อมการทบทวนรายปี", proc: "P01, P04", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R104", code: "REG-NSC-008-2563", type: "REG", org: "NSC", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "A5", cat: "หมวด ๔: กฎรอง สภานโยบายฯ", title: "ระเบียบสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ ว่าด้วยคณะกรรมการพิเศษเฉพาะเรื่อง พ.ศ. ๒๕๖๓", source: "ประกาศ ณ วันที่ ๑๓ ธันวาคม พ.ศ. ๒๕๖๓ อาศัยอำนาจตามมาตรา ๑๘ และมาตรา ๑๙ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒", rel: "รองรับการแต่งตั้งคณะกรรมการพิเศษเฉพาะเรื่องเพื่อติดตามและประเมินผลตามแผนด้าน ววน.", obj: "กำหนดองค์ประกอบ อำนาจหน้าที่ และวิธีการดำเนินงานของคณะกรรมการพิเศษเฉพาะเรื่องในการติดตามประเมินผลระดับนโยบาย", auth: "สภานโยบายฯ สอวช. และ สกสว.", sla: "รายงานผลการติดตามและประเมินผลต่อสภานโยบายฯ อย่างน้อยปีละ ๒ ครั้ง", proc: "P15", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R105", code: "ORD-NSC-001-2562", type: "ORD", org: "NSC", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "A5", cat: "หมวด ๔: กฎรอง สภานโยบายฯ", title: "คำสั่งสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ ที่ ๘/๒๕๖๒ เรื่อง แต่งตั้งประธานกรรมการและกรรมการผู้ทรงคุณวุฒิในคณะกรรมการติดตามและประเมินผลการสนับสนุนวิทยาศาสตร์ การวิจัยและนวัตกรรม", source: "สั่ง ณ วันที่ ๑๗ ธันวาคม พ.ศ. ๒๕๖๒ อาศัยอำนาจตามมาตรา ๖๔ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒", rel: "คำสั่งแต่งตั้งคณะกรรมการติดตามและประเมินผลฯ ชุดแรก (ตามด้วยคำสั่งที่ ๖/๒๕๖๘)", obj: "แต่งตั้งประธานและกรรมการผู้ทรงคุณวุฒิในคณะกรรมการติดตามและประเมินผลการสนับสนุนวิทยาศาสตร์ การวิจัยและนวัตกรรม", auth": "สภานโยบายฯ คณะกรรมการติดตามและประเมินผลฯ และ สกสว.", sla": "วาระการดำรงตำแหน่งคราวละ ๓ ปีตามมาตรา ๖๔", proc: "P15", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R106", code: "ORD-NSC-002-2568", type: "ORD", org: "NSC", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "A5", cat: "หมวด ๔: กฎรอง สภานโยบายฯ", title: "คำสั่งสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ ที่ ๖/๒๕๖๘ เรื่อง แต่งตั้งประธานกรรมการและกรรมการผู้ทรงคุณวุฒิในคณะกรรมการติดตามและประเมินผลการสนับสนุนวิทยาศาสตร์ การวิจัยและนวัตกรรม", source: "สั่ง ณ วันที่ ๙ ธันวาคม พ.ศ. ๒๕๖๘ อาศัยอำนาจตามมาตรา ๖๔ และมาตรา ๖๕ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒", rel": "แต่งตั้งคณะกรรมการติดตามและประเมินผลฯ ชุดปัจจุบัน (นพ.สุวิทย์ วิบุลผลประเสริฐ เป็นประธาน) และกำหนดอำนาจเพิ่มเติมข้อ ๒.๔–๒.๕", obj": "แต่งตั้งคณะกรรมการติดตามและประเมินผลฯ ชุดปัจจุบันและมอบหมายอำนาจเสนอแนะชะลอหรือยุติการสนับสนุนทุนกรณีพบการทุจริต", auth": "สภานโยบายฯ คณะกรรมการติดตามและประเมินผลฯ สอวช. และ สกสว. (ฝ่ายเลขานุการร่วม)", sla": "วาระการดำรงตำแหน่ง ๓ ปี", proc: "P15", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R107", code: "ORD-NSC-003-2568", type: "ORD", org: "NSC", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "A1, A5", cat: "หมวด ๔: กฎรอง สภานโยบายฯ", title: "คำสั่งสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ ที่ ๑/๒๕๖๘ เรื่อง แต่งตั้งคณะกรรมการพิเศษเฉพาะเรื่องเพื่อการติดตามและประเมินผลการดำเนินการตามนโยบาย ยุทธศาสตร์ และแผนด้านวิทยาศาสตร์ วิจัยและนวัตกรรมของประเทศ", source: "สั่ง ณ วันที่ ๓๑ ตุลาคม พ.ศ. ๒๕๖๘ อาศัยอำนาจตามมาตรา ๑๑ (๖) มาตรา ๑๘ และมาตรา ๑๙ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒", rel": "ออกตามระเบียบสภานโยบายฯ ว่าด้วยคณะกรรมการพิเศษเฉพาะเรื่อง พ.ศ. ๒๕๖๓", obj": "แต่งตั้งคณะกรรมการพิเศษเฉพาะเรื่องเพื่อติดตามและประเมินผลสำเร็จเชิงนโยบายตามแผนด้าน ววน. ของประเทศ", auth": "สภานโยบายฯ สอวช. และ สกสว.", sla": "รายงานผลการประเมินต่อสภานโยบายฯ อย่างน้อยปีละ ๒ ครั้ง", proc: "P01, P15", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R108", code: "ANN-PROC-001-2566", type: "ANN", org: "REL", level: "ระดับ ๓: กฎหมายที่เกี่ยวข้อง", cluster: "A3, B3", cat: "หมวด ๓: กฎหมายที่เกี่ยวข้อง", title: "ประกาศคณะกรรมการนโยบายการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ เรื่อง หลักเกณฑ์การจัดซื้อจัดจ้างเพื่อการวิจัยและพัฒนา และเพื่อการให้บริการทางวิชาการของสถาบันอุดมศึกษา ที่ไม่สามารถดำเนินการตามพระราชบัญญัติการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. ๒๕๖๐ กรณีสถาบันอุดมศึกษาในระบบวิจัยและนวัตกรรม", source: "ประกาศ ณ วันที่ ๑๖ ตุลาคม พ.ศ. ๒๕๖๖ อาศัยอำนาจตามมาตรา ๗ (๓) แห่ง พ.ร.บ.การจัดซื้อจัดจ้างฯ พ.ศ. ๒๕๖๐ ประกอบมาตรา ๑๙ แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒", rel": "ปลดล็อกหลักเกณฑ์พัสดุวิจัยให้สถาบันอุดมศึกษาในสังกัดกระทรวง อว. จำนวน ๘๓ แห่ง", obj": "ยกเว้นและกำหนดหลักเกณฑ์เฉพาะในการจัดซื้อจัดจ้างเพื่อการวิจัยและพัฒนาของสถาบันอุดมศึกษา เช่น การแบ่งซื้อสารเคมีอายุสั้น การจ่ายเงินล่วงหน้า และการตรวจรับ ณ สถานที่ทดลอง", auth": "คณะกรรมการนโยบายการจัดซื้อจัดจ้างฯ กรมบัญชีกลาง สภานโยบายฯ และสถาบันอุดมศึกษาในระบบ ววน.", sla": "อธิการบดีอนุมัติวงเงินไม่เกิน ๒๐๐ ล้านบาท; วิธีเฉพาะเจาะจงวงเงินไม่เกิน ๑ ล้านบาท", proc: "P07, P21", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R109", code: "REG-PMO-001-2566", type: "REG", org: "REL", level: "ระดับ ๓: กฎหมายที่เกี่ยวข้อง", cluster: "A4", cat: "หมวด ๓: กฎหมายที่เกี่ยวข้อง", title: "ระเบียบสำนักนายกรัฐมนตรี ว่าด้วยการร่วมลงทุนระหว่างรัฐและเอกชนในโครงการซึ่งนำผลงานวิจัยและนวัตกรรมไปใช้ประโยชน์ พ.ศ. ๒๕๖๖", source: "ราชกิจจานุเบกษา เล่ม ๑๔๐ ตอนพิเศษ พ.ศ. ๒๕๖๖ อาศัยอำนาจตามมาตรา ๑๑ (๘) แห่ง พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน พ.ศ. ๒๕๓๔ ประกอบมาตรา ๓๑ วรรคสาม แห่ง พ.ร.บ.การส่งเสริมวิทยาศาสตร์ฯ พ.ศ. ๒๕๖๒", rel": "ใช้ควบคู่กับระเบียบสภานโยบายฯ REG-NSC-004-2566", obj": "กำหนดหลักเกณฑ์การจัดตั้งนิติบุคคลเพื่อร่วมลงทุน (Holding Company) และบริษัทร่วมทุนของสถาบันอุดมศึกษาและหน่วยงานวิจัยของรัฐ", auth": "คณะรัฐมนตรี สภานโยบายฯ สถาบันอุดมศึกษา และหน่วยงานวิจัยของรัฐ", sla": "ต้องจัดทำรายงานวิเคราะห์ความเป็นไปได้ทางธุรกิจและรายงานผลการร่วมลงทุนประจำปี", proc: "P11", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R110", code: "ANN-NSC-012-2568", type: "ANN", org: "NSC", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "A4", cat: "หมวด ๔: กฎรอง สภานโยบายฯ", title: "ประกาศสภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ เรื่อง การกำหนดหน่วยงานของรัฐที่มีภารกิจและวัตถุประสงค์ด้านการวิจัยและนวัตกรรมตามระเบียบสำนักนายกรัฐมนตรี ว่าด้วยการร่วมลงทุนระหว่างรัฐและเอกชนในโครงการซึ่งนำผลงานวิจัยและนวัตกรรมไปใช้ประโยชน์ พ.ศ. ๒๕๖๖ พ.ศ. ๒๕๖๘", source: "ประกาศในราชกิจจานุเบกษา พ.ศ. ๒๕๖๘", rel": "ออกตามระเบียบสำนักนายกรัฐมนตรีว่าด้วยการร่วมลงทุนฯ พ.ศ. ๒๕๖๖", obj": "กำหนดรายชื่อหน่วยงานวิจัยของรัฐที่มีสิทธิจัดตั้งนิติบุคคลเพื่อร่วมลงทุนกับภาคเอกชนได้เช่นเดียวกับสถาบันอุดมศึกษา", auth": "สภานโยบายฯ และหน่วยงานวิจัยของรัฐ", sla": "มีผลบังคับใช้ตั้งแต่วันประกาศในราชกิจจานุเบกษา", proc: "P11", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R111", code: "REG-CSRP-010-2563", type: "REG", org: "CSRP", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "B1", cat: "หมวด ๕: กฎรอง กสว.", title: "ระเบียบคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการประชุมและการดำเนินงานของคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๓", source: "ออกตามมาตรา ๔๒ ประกอบมาตรา ๙ และมาตรา ๑๖ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒", rel": "กำกับกระบวนการประชุมและมติของ กสว. โดยมี สกสว. เป็นฝ่ายเลขานุการ", obj": "กำหนดหลักเกณฑ์การนัดประชุม องค์ประชุม การลงมติ และการจัดทำรายงานการประชุมของคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.)", auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) และ สกสว. (ฝ่ายเลขานุการ)", sla": "องค์ประชุมต้องมีกรรมการมาประชุมไม่น้อยกว่ากึ่งหนึ่งของจำนวนกรรมการทั้งหมดเท่าที่มีอยู่", proc: "P23", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R112", code: "REG-CSRP-011-2563", type: "REG", org: "CSRP", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "B1", cat: "หมวด ๕: กฎรอง กสว.", title: "ระเบียบคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยหลักเกณฑ์และวิธีการสรรหาและแต่งตั้งกรรมการผู้ทรงคุณวุฒิในคณะกรรมการอำนวยการ สกสว. พ.ศ. ๒๕๖๓", source: "ออกตามมาตรา ๔๖ (๔) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒", rel": "กำหนดที่มาของกรรมการผู้ทรงคุณวุฒิ ๗ คนในคณะกรรมการอำนวยการ สกสว.", obj": "กำหนดคุณสมบัติ หลักเกณฑ์ และวิธีการสรรหากรรมการผู้ทรงคุณวุฒิจำนวน ๗ คนในคณะกรรมการอำนวยการ สกสว.", auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) และ สกสว.", sla": "ผู้ทรงคุณวุฒิมีวาระการดำรงตำแหน่งคราวละ ๔ ปี และดำรงตำแหน่งติดต่อกันเกิน ๒ วาระไม่ได้", proc: "P22, P23", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R113", code: "REG-CSRP-012-2563", type: "REG", org: "CSRP", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "B1", cat: "หมวด ๕: กฎรอง กสว.", title: "ระเบียบคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยหลักเกณฑ์และวิธีการสรรหาผู้อำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๓", source: "ออกตามมาตรา ๔๘ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒", rel": "ใช้ประกอบการแต่งตั้งผู้อำนวยการ สกสว. ตามประกาศ ANN-CSRP-017-2567", obj": "กำหนดหลักเกณฑ์ วิธีการสรรหา การคัดเลือก และการเสนอชื่อบุคคลเพื่อแต่งตั้งเป็นผู้อำนวยการ สกสว.", auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) และคณะกรรมการอำนวยการ สกสว.", sla": "ดำเนินการสรรหาก่อนครบวาระหรือภายใน ๙๐ วันนับแต่วันที่ตำแหน่งว่างลง", proc: "P22, P23", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R114", code: "REG-BOARD-010-2563", type: "REG", org: "BOARD", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "B1", cat: "หมวด ๖: กฎรอง อนก.สกสว.", title: "ระเบียบคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการรักษาการแทนและการปฏิบัติหน้าที่แทนผู้อำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๓", source": "ออกตามมาตรา ๔๗ ประกอบมาตรา ๒๕ (๔) (ข) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒", rel": "เชื่อมโยงกับคำสั่งแต่งตั้งรองผู้อำนวยการ สกสว. ORD-TSRI-001-2568", obj": "กำหนดลำดับและหลักเกณฑ์การรักษาการแทนและการมอบหมายให้รองผู้อำนวยการปฏิบัติหน้าที่แทนผู้อำนวยการ สกสว. เพื่อความต่อเนื่องในการบริหารงาน", auth": "คณะกรรมการอำนวยการ สกสว. ผู้อำนวยการ สกสว. และรองผู้อำนวยการ สกสว.", sla": "มีผลทันทีเมื่อผู้อำนวยการไม่อยู่หรือไม่อาจปฏิบัติหน้าที่ได้", proc: "P22", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R115", code: "REG-BOARD-011-2563", type: "REG", org: "BOARD", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "B1, B4", cat: "หมวด ๖: กฎรอง อนก.สกสว.", title: "ระเบียบคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการประชุมคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๓", source": "ออกตามมาตรา ๔๗ ประกอบมาตรา ๒๗ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒", rel": "กำกับกระบวนการประชุมและมติของ อนก.สกสว. โดยมีฝ่ายเลขานุการคณะกรรมการ (F5) สนับสนุน", obj": "กำหนดระเบียบวาระการประชุม การส่งหนังสือเชิญประชุม องค์ประชุม การลงมติ และการบันทึกการประชุมของคณะกรรมการอำนวยการ สกสว.", auth": "คณะกรรมการอำนวยการ สกสว. ผู้อำนวยการ สกสว. และฝ่ายเลขานุการคณะกรรมการ (F5)", sla": "จัดส่งระเบียบวาระและเอกสารประกอบการประชุมล่วงหน้าตามกำหนดเวลา", proc: "P23", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R116", code: "REG-BOARD-012-2564", type: "REG", org: "BOARD", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "B4", cat: "หมวด ๖: กฎรอง อนก.สกสว.", title: "ระเบียบคณะกรรมการอำนวยการสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ว่าด้วยการตรวจสอบภายในและการควบคุมภายใน สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม พ.ศ. ๒๕๖๔", source": "ออกตามมาตรา ๔๗ ประกอบมาตรา ๒๕ (๔) (ฌ) และ (ญ) แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒", rel": "สอดคล้องกับมาตรา ๗๙ แห่ง พ.ร.บ.วินัยการเงินการคลังของรัฐ พ.ศ. ๒๕๖๑", obj": "กำหนดขอบเขตอำนาจหน้าที่ ความเป็นอิสระ และมาตรฐานการปฏิบัติงานของคณะกรรมการตรวจสอบและหน่วยตรวจสอบภายใน (IA) ของ สกสว.", auth": "คณะกรรมการอำนวยการ สกสว. คณะกรรมการตรวจสอบ และหน่วยตรวจสอบภายใน (IA)", sla": "หน่วยตรวจสอบภายในรายงานผลการสอบทานการเงินและการควบคุมภายในต่อคณะกรรมการตรวจสอบทุกไตรมาส", proc: "P27", link: "https://drive.google.com/drive/folders/tsri-additional" },
+      { id: "R117", code: "ORD-TSRI-013-2568", type: "ORD", org: "TSRI", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "B3", cat: "หมวด ๙: คำสั่งมอบอำนาจ สกสว.", title: "คำสั่งสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ที่ กง. ๑/๒๕๖๘ เรื่อง มอบอำนาจการอนุมัติสั่งจ่ายเงินและการบริหารจัดการด้านการเงิน",
+        source": "สั่ง ณ วันที่ ๒ มกราคม พ.ศ. ๒๕๖๘ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบข้อบังคับ BYL-BOARD-003-2563",
+        rel": "อ้างอิงในผัง BPMN 2.0 / Swimlane กลุ่ม B2 (ภาพที่ ๓.๕) และคู่มือการเงิน GUIDE-TSRI-003",
+        obj": "กำหนดวงเงินมอบอำนาจในการอนุมัติสั่งจ่ายเงินงบประมาณสำนักงานและโครงการ ORG ให้แก่รองผู้อำนวยการบริหาร รองผู้อำนวยการสายงาน และผู้อำนวยการสำนัก",
+        "auth": "ผู้อำนวยการ สกสว. รองผู้อำนวยการบริหาร (๕๐๐,๐๐๐ บาท) รองผู้อำนวยการสายงาน (๓๐๐,๐๐๐ บาท) และผู้อำนวยการสำนัก (๑๐๐,๐๐๐ บาท)",
+        "sla": "รองผู้อำนวยการบริหารอนุมัติไม่เกิน ๕๐๐,๐๐๐ บาท; รองผู้อำนวยการสายงานไม่เกิน ๓๐๐,๐๐๐ บาท; ผู้อำนวยการสำนักไม่เกิน ๑๐๐,๐๐๐ บาท",
+        "proc": "P19, P20, P22",
+        "link": "https://drive.google.com/drive/folders/tsri-additional"
+      },
+      { id: "R118", code: "ORD-TSRI-014-2567", type: "ORD", org: "TSRI", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "B3", cat: "หมวด ๙: คำสั่งมอบอำนาจ สกสว.", title: "คำสั่งสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ที่ กง. ๒/๒๕๖๗ เรื่อง หลักเกณฑ์การเบิกจ่ายและส่งคืนเงินยืมทดรองจ่าย",
+        "source": "สั่ง ณ พ.ศ. ๒๕๖๗ อาศัยอำนาจตามมาตรา ๕๐ แห่ง พ.ร.บ.สภานโยบายฯ พ.ศ. ๒๕๖๒ ประกอบระเบียบ REG-BOARD-004-2563",
+        "rel": "อ้างอิงในผัง BPMN 2.0 / Swimlane กลุ่ม B2 (ภาพที่ ๓.๕) และคู่มือการเงิน GUIDE-TSRI-003",
+        "obj": "กำหนดแนวปฏิบัติและเงื่อนไขการยืมเงินทดรองจ่ายตามสิทธิและการส่งหลักฐานล้างหนี้เงินยืมให้เกิดความรัดกุมและตรวจสอบได้",
+        "auth": "ผู้อำนวยการ สกสว. กลุ่มบัญชีและการเงิน (F5) และผู้ปฏิบัติงานผู้ยืมเงิน",
+        "sla": "ส่งคืนเงินยืมภายใน ๑๕ วัน (เดินทาง) หรือ ๓๐ วัน (ปฏิบัติงานอื่น); กรณีเหลือจ่ายเกินร้อยละ ๓๐ ต้องชี้แจงเหตุผลเป็นลายลักษณ์อักษร",
+        "proc": "P20",
+        "link": "https://drive.google.com/drive/folders/tsri-additional"
+      },
+      { id: "R119", code: "RES-CSRP-007-2567", type: "SOP", org: "CSRP", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "A2, A5", cat: "หมวด ๕: กฎรอง กสว.", title: "มติคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม ครั้งที่ ๗/๒๕๖๗ เรื่อง หลักเกณฑ์การประเมินผลการดำเนินงานในอดีต (Past Performance) เพื่อประกอบการจัดสรรงบประมาณงานมูลฐาน (FF)",
+        "source": "มติที่ประชุม กสว. ครั้งที่ ๗/๒๕๖๗",
+        "rel": "อ้างอิงในผัง BPMN 2.0 / Swimlane กลุ่ม A2 (ภาพที่ ๓.๒) และ SOP-TSRI-001-2569",
+        "obj": "กำหนดเงื่อนไขการนำคะแนน Past Performance ของหน่วยรับงบประมาณ FF มาคำนวณปรับเพิ่มหรือลดกรอบวงเงินงบประมาณประจำปีเพื่อสร้างวินัยในการปิดโครงการและส่งมอบผลผลิต",
+        "auth": "คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) และ สกสว. (สำนัก F1 และ F2)",
+        "sla": "Trigger ปรับลดกรอบวงเงิน FF ร้อยละ ๕ กรณีหน่วยรับงบประมาณปิดโครงการล่าช้าหรือไม่ส่งรายงานสังเคราะห์ตามกำหนด",
+        "proc": "P04, P05, P14",
+        "link": "https://drive.google.com/drive/folders/tsri-additional"
+      },
+      { id: "R120", code: "ANN-TSRI-015-2569", type: "ANN", org: "TSRI", level: "ระดับ ๒: กฎหมายลำดับรอง", cluster: "B1, B3", cat: "หมวด ๘: ประกาศ สกสว.", title: "ประกาศสำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม เรื่อง หลักเกณฑ์และวิธีการจัดทำนิติกรรมสัญญาและการตรวจร่างสัญญาของสำนักงาน พ.ศ. ๒๕๖๙",
+        "source": "สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.)",
+        "rel": "เชื่อมโยงกับภารกิจของฝ่ายกฎหมาย (สำนัก F5) และระเบียบว่าด้วยการบริหารจัดการ การเงิน การบัญชีและทรัพย์สิน (BYL-BOARD-003-2563)",
+        "obj": "กำหนดขั้นตอนการยกร่าง การตรวจพิจารณาความชอบด้วยกฎหมายของสัญญาและบันทึกข้อตกลง (MOU/MOA) และการลงนามผูกพันนิติบุคคลของ สกสว.",
+        "auth": "ผู้อำนวยการ สกสว. ฝ่ายกฎหมาย (F5) และส่วนงานเจ้าของเรื่อง",
+        "sla": "ตรวจพิจารณาร่างสัญญาให้แล้วเสร็จตามกรอบเวลาการให้บริการมาตรฐานของฝ่ายกฎหมาย",
+        "proc": "P24",
+        "link": "https://drive.google.com/drive/folders/tsri-additional"
+      }
+    ];
+
+    // Combine exact 100 items
+    const ALL_DOCS = [...TSRI_LAWS_100, ...ADDITIONAL_TSRI_DOCS].slice(0, 100);
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & THAI NUMERAL UTILITIES
+    // =========================================================================
+    let state = {
+      searchQuery: '',
+      cluster: '',
+      type: '',
+      org: '',
+      selectedDocId: 'LAW-NSC-001-2562',
+      basket: [] // Array of doc codes
+    };
+
+    const TYPE_LABELS = {
+      LAW: 'พระราชบัญญัติ',
+      REG: 'ระเบียบ',
+      ANN: 'ประกาศ',
+      BYL: 'ข้อบังคับ',
+      ORD: 'คำสั่ง',
+      GUIDE: 'คู่มือ / แนวทาง',
+      SOP: 'SOP มาตรฐาน',
+      EVD: 'หลักฐานประกอบ',
+      TOR: 'TOR / สัญญา',
+      REP: 'รายงานวิจัย'
+    };
+
+    const ORG_LABELS = {
+      NSC: 'สภานโยบายฯ',
+      CSRP: 'กสว.',
+      BOARD: 'อนก.สกสว.',
+      TSRI: 'สกสว.',
+      SRI: 'ระบบ ววน.',
+      REL: 'กฎหมายกลาง/TRIUP',
+      PROJ: 'โครงการวิจัย'
+    };
+
+    function toThaiDigits(numOrStr) {
+      const thaiDigits = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
+      return String(numOrStr).replace(/\d/g, d => thaiDigits[d]);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // =========================================================================
+    // 4. FORMAL THAI LEGAL TEXT GENERATORS (NO DOC-ID IN BODY TEXT)
+    // =========================================================================
+    function generateSingleBodyText(doc) {
+      const cleanObj = doc.obj.replace(/^เพื่อ/, '').trim();
+      return `ตาม${doc.title} กำหนดให้มีกลไกและหลักเกณฑ์สำคัญเพื่อ${cleanObj} โดยอยู่ภายใต้ความรับผิดชอบและการกำกับดูแลของ${doc.auth} ทั้งนี้ มีเงื่อนไขและกรอบระยะเวลาสำคัญในการปฏิบัติงานคือ ${doc.sla}`;
+    }
+
+    function generateSingleFootnoteText(doc) {
+      return `อารัมภบทและบทบัญญัติแห่ง${doc.title} (${doc.source})`;
+    }
+
+    function generateGroupBodyText(docs) {
+      if (!docs || docs.length === 0) return '';
+      const countThai = toThaiDigits(docs.length);
+      const firstDoc = docs[0];
+      const typeName = TYPE_LABELS[firstDoc.type] || 'เอกสาร';
+
+      // Special smart lead-in for the 5 Agency Classification Announcements
+      if (docs.every(d => d.code.startsWith('ANN-NSC-00') && d.title.includes('การจัดประเภทหน่วยงาน'))) {
+        return `ปัจจุบัน สภานโยบายการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรมแห่งชาติ ได้ออกประกาศจำนวน ${countThai} ฉบับ เพื่อจัดประเภทหน่วยงานในระบบวิจัยและนวัตกรรมให้เป็นไปในทิศทางเดียวกันตามมาตรา ๗ แห่งพระราชบัญญัติการส่งเสริมวิทยาศาสตร์ การวิจัยและนวัตกรรม พ.ศ. ๒๕๖๒`;
+      }
+
+      // Special smart lead-in for CSRP Budget Criteria
+      if (docs.every(d => d.cluster.includes('A2') && d.org === 'CSRP')) {
+        return `ในการบริหารจัดการและจัดสรรงบประมาณของกองทุนส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) ได้ออกประกาศกำหนดหลักเกณฑ์และเงื่อนไขที่เกี่ยวข้องจำนวน ${countThai} ฉบับ เพื่อใช้เป็นมาตรฐานในการจัดทำคำของบประมาณ การจัดสรร การใช้จ่ายเงินอุดหนุน และการปรับงบประมาณระหว่างปี`;
+      }
+
+      // Special smart lead-in for TRIUP Act & Regulations
+      if (docs.some(d => d.code === 'LAW-REL-004-2564' || d.code.startsWith('REG-CSRP-00'))) {
+        return `สำหรับการส่งเสริมการนำผลงานวิจัยและนวัตกรรมไปใช้ประโยชน์และการบริหารจัดการสิทธิในทรัพย์สินทางปัญญา คณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (กสว.) และสภานโยบายฯ ได้ออกกฎหมายและระเบียบที่เกี่ยวข้องรวมจำนวน ${countThai} ฉบับ เพื่อกำกับการเปิดเผยข้อค้นพบ การขอเป็นเจ้าของผลงาน การรายงานผล และการจัดสรรรายได้แก่นักวิจัย`;
+      }
+
+      // General formal lead-in
+      const orgName = ORG_LABELS[firstDoc.org] || 'หน่วยงานที่เกี่ยวข้อง';
+      return `ในการดำเนินงานตามภารกิจดังกล่าว ${orgName} และหน่วยงานที่เกี่ยวข้องได้ออก${typeName}และข้อกำหนดที่เกี่ยวข้องรวมจำนวน ${countThai} ฉบับ เพื่อกำหนดหลักเกณฑ์ วิธีการ และกลไกการปฏิบัติงานให้เป็นไปอย่างมีระบบ โปร่งใส และสอดคล้องกับกรอบกฎหมายที่บังคับใช้`;
+    }
+
+    function generateGroupFootnoteText(docs) {
+      if (!docs || docs.length === 0) return '';
+      const titles = docs.map(d => d.title.trim());
+      if (titles.length === 1) {
+        return `ได้แก่ ${titles[0]}`;
+      }
+      if (titles.length === 2) {
+        return `ได้แก่ ${titles[0]} และ${titles[1]}`;
+      }
+      const allExceptLast = titles.slice(0, -1).join(', ');
+      const last = titles[titles.length - 1];
+      return `ได้แก่ ${allExceptLast} และ${last}`;
+    }
+
+    // =========================================================================
+    // 5. CLIPBOARD & TOAST NOTIFICATION (Using document.execCommand fallback)
+    // =========================================================================
+    function copyTextToClipboard(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.top = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      let success = false;
+      try {
+        success = document.execCommand('copy');
+      } catch (err) {
+        success = false;
+      }
+      document.body.removeChild(textarea);
+
+      if (success) {
+        showToast(`คัดลอก "${label}" เรียบร้อยแล้ว พร้อมวางใน Word (Ctrl+V)`, 'success');
+      } else {
+        showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาลากคลุมข้อความแล้วกด Ctrl+C', 'error');
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-slate-900 border-tsriOrange' : 'bg-red-700 border-red-300';
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl text-white text-xs sm:text-sm font-medium shadow-xl border-l-4 ${bgClass} transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <svg class="w-4 h-4 text-orange-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 6. FILTERING & RENDERING LOGIC
+    // =========================================================================
+    function getFilteredDocs() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return ALL_DOCS.filter(doc => {
+        if (state.cluster && !doc.cluster.includes(state.cluster)) return false;
+        if (state.type && doc.type !== state.type) return false;
+        if (state.org && doc.org !== state.org) return false;
+        if (q) {
+          const haystack = [
+            doc.id, doc.code, doc.title, doc.source, doc.rel,
+            doc.obj, doc.auth, doc.sla, doc.proc, doc.cluster, doc.cat
+          ].join(' ').toLowerCase();
+          return haystack.includes(q);
+        }
+        return true;
+      });
+    }
+
+    function renderDocList() {
+      const filtered = getFilteredDocs();
+      const container = document.getElementById('doc-list-container');
+      const emptyState = document.getElementById('empty-state');
+      const statFound = document.getElementById('stat-found');
+      const statTotal = document.getElementById('stat-total');
+      const pageIndicator = document.getElementById('page-indicator');
+
+      statFound.textContent = toThaiDigits(filtered.length);
+      statTotal.textContent = toThaiDigits(ALL_DOCS.length);
+      pageIndicator.textContent = `แสดง ${toThaiDigits(filtered.length)} จากทั้งหมด ${toThaiDigits(ALL_DOCS.length)} รายการ`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      container.innerHTML = filtered.map(doc => {
+        const isSelected = doc.code === state.selectedDocId;
+        const inBasket = state.basket.includes(doc.code);
+        const typeLabel = TYPE_LABELS[doc.type] || doc.type;
+        const orgLabel = ORG_LABELS[doc.org] || doc.org;
+
+        const cardBorder = isSelected
+          ? 'border-tsriNavy ring-2 ring-tsriNavy/20 bg-blue-50/30'
+          : 'border-slate-200 hover:border-blue-300 bg-white';
+
+        const basketBtnClass = inBasket
+          ? 'bg-tsriOrange text-white border-tsriOrange hover:bg-orange-700'
+          : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-blue-50 hover:text-tsriNavy hover:border-blue-300';
+
+        return `
+          <article data-code="${escapeHtml(doc.code)}" class="doc-card rounded-2xl border p-3.5 sm:p-4 shadow-sm transition cursor-pointer ${cardBorder}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-tsriNavy text-white">
+                  ${escapeHtml(doc.code)}
+                </span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-100 text-tsriNavy">
+                  ${escapeHtml(typeLabel)}
+                </span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-orange-100 text-tsriOrange">
+                  กลุ่ม ${escapeHtml(doc.cluster)}
+                </span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
+                  ${escapeHtml(orgLabel)}
+                </span>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">${escapeHtml(doc.id)}</span>
+            </div>
+
+            <h3 class="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
+              ${escapeHtml(doc.title)}
+            </h3>
+
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2">
+              <strong class="text-slate-600">ที่มา/ฐานอำนาจ:</strong> ${escapeHtml(doc.source)}
+            </p>
+
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button type="button" data-action="view" data-code="${escapeHtml(doc.code)}"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-tsriNavy hover:bg-blue-100 transition cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                  <span>ดูรายละเอียด</span>
+                </button>
+
+                <button type="button" data-action="toggle-basket" data-code="${escapeHtml(doc.code)}"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${basketBtnClass}">
+                  <span>${inBasket ? '✓ อยู่ในชุดเชิงอรรถรวม' : '+ เพิ่มลงชุดเชิงอรรถรวม'}</span>
+                </button>
+              </div>
+
+              <a href="${escapeHtml(doc.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-tsriNavy transition">
+                <span>เปิดไฟล์ต้นฉบับ (Drive)</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderDetailPanel() {
+      const doc = ALL_DOCS.find(d => d.code === state.selectedDocId) || ALL_DOCS[0];
+      if (!doc) return;
+
+      document.getElementById('detail-doc-id').textContent = doc.code;
+      document.getElementById('detail-reg-id').textContent = `${doc.id} (${doc.proc})`;
+      document.getElementById('detail-title').textContent = doc.title;
+      document.getElementById('detail-source').textContent = doc.source;
+      document.getElementById('detail-rel').textContent = doc.rel;
+      document.getElementById('detail-obj').textContent = doc.obj;
+      document.getElementById('detail-auth').textContent = doc.auth;
+      document.getElementById('detail-sla').textContent = doc.sla;
+      document.getElementById('detail-drive-link').href = doc.link;
+
+      const badgesContainer = document.getElementById('detail-badges');
+      badgesContainer.innerHTML = `
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-white">${escapeHtml(doc.level)}</span>
+        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-100 text-tsriNavy">${escapeHtml(TYPE_LABELS[doc.type] || doc.type)}</span>
+        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-orange-100 text-tsriOrange">กลุ่ม ${escapeHtml(doc.cluster)}</span>
+      `;
+
+      document.getElementById('preview-single-body').textContent = generateSingleBodyText(doc);
+      document.getElementById('preview-single-footnote').textContent = generateSingleFootnoteText(doc);
+    }
+
+    function renderBasketPanel() {
+      const countBadge = document.getElementById('basket-count-badge');
+      const emptyMsg = document.getElementById('basket-empty-msg');
+      const itemsList = document.getElementById('basket-items-list');
+      const outputsBox = document.getElementById('basket-outputs');
+
+      const docs = state.basket
+        .map(code => ALL_DOCS.find(d => d.code === code))
+        .filter(Boolean);
+
+      countBadge.textContent = `${toThaiDigits(docs.length)} ฉบับ`;
+
+      if (docs.length === 0) {
+        emptyMsg.classList.remove('hidden');
+        itemsList.classList.add('hidden');
+        outputsBox.classList.add('hidden');
+        itemsList.innerHTML = '';
+        return;
+      }
+
+      emptyMsg.classList.add('hidden');
+      itemsList.classList.remove('hidden');
+      outputsBox.classList.remove('hidden');
+
+      itemsList.innerHTML = docs.map((doc, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-5 h-5 rounded-full bg-tsriNavy text-white text-[11px] font-bold flex items-center justify-center shrink-0">
+              ${toThaiDigits(idx + 1)}
+            </span>
+            <div class="truncate">
+              <span class="font-mono font-bold text-tsriNavy">${escapeHtml(doc.code)}</span>
+              <span class="text-slate-600 ml-1">${escapeHtml(doc.title)}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-basket-move="up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''}
+              class="p-1 rounded hover:bg-slate-200 disabled:opacity-30 text-slate-600 cursor-pointer" title="เลื่อนขึ้น">
+              ▲
+            </button>
+            <button type="button" data-basket-move="down" data-idx="${idx}" ${idx === docs.length - 1 ? 'disabled' : ''}
+              class="p-1 rounded hover:bg-slate-200 disabled:opacity-30 text-slate-600 cursor-pointer" title="เลื่อนลง">
+              ▼
+            </button>
+            <button type="button" data-basket-remove="${escapeHtml(doc.code)}"
+              class="p-1 rounded hover:bg-red-100 text-red-600 font-bold cursor-pointer" title="นำออกจากชุด">
+              ✕
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('preview-group-body').textContent = generateGroupBodyText(docs);
+      document.getElementById('preview-group-footnote').textContent = generateGroupFootnoteText(docs);
+    }
+
+    function toggleBasketItem(code) {
+      const idx = state.basket.indexOf(code);
+      if (idx === -1) {
+        state.basket.push(code);
+        showToast(`เพิ่ม ${code} ลงในชุดเชิงอรรถรวมแล้ว`, 'success');
+      } else {
+        state.basket.splice(idx, 1);
+        showToast(`นำ ${code} ออกจากชุดเชิงอรรถรวมแล้ว`, 'success');
+      }
+      renderDocList();
+      renderBasketPanel();
+    }
+
+    // =========================================================================
+    // 7. EVENT LISTENERS & PRESETS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('search-input');
+      const btnClearSearch = document.getElementById('btn-clear-search');
+      const filterCluster = document.getElementById('filter-cluster');
+      const filterType = document.getElementById('filter-type');
+      const filterOrg = document.getElementById('filter-org');
+
+      // Real-time search
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        btnClearSearch.classList.toggle('hidden', !state.searchQuery);
+        renderDocList();
+      });
+
+      btnClearSearch.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        btnClearSearch.classList.add('hidden');
+        renderDocList();
+      });
+
+      filterCluster.addEventListener('change', (e) => {
+        state.cluster = e.target.value;
+        renderDocList();
+      });
+
+      filterType.addEventListener('change', (e) => {
+        state.type = e.target.value;
+        renderDocList();
+      });
+
+      filterOrg.addEventListener('change', (e) => {
+        state.org = e.target.value;
+        renderDocList();
+      });
+
+      function resetAllFilters() {
+        state.searchQuery = '';
+        state.cluster = '';
+        state.type = '';
+        state.org = '';
+        searchInput.value = '';
+        btnClearSearch.classList.add('hidden');
+        filterCluster.value = '';
+        filterType.value = '';
+        filterOrg.value = '';
+        renderDocList();
+      }
+
+      document.getElementById('btn-reset-all').addEventListener('click', resetAllFilters);
+      document.getElementById('btn-empty-reset').addEventListener('click', resetAllFilters);
+
+      // Preset Chips
+      document.querySelectorAll('.preset-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const preset = btn.getAttribute('data-preset');
+          resetAllFilters();
+          if (preset === 'org-type') {
+            state.searchQuery = 'การจัดประเภทหน่วยงานในระบบวิจัยและนวัตกรรม';
+            searchInput.value = state.searchQuery;
+            btnClearSearch.classList.remove('hidden');
+            state.basket = [
+              'ANN-NSC-002-2564',
+              'ANN-NSC-003-2566',
+              'ANN-NSC-004-2567',
+              'ANN-NSC-005-2568',
+              'ANN-NSC-006-2569'
+            ];
+            state.selectedDocId = 'ANN-NSC-002-2564';
+            showToast('โหลดชุดประกาศจัดประเภทหน่วยงานทั้ง ๕ ฉบับเข้าสู่เครื่องมือรวมเชิงอรรถแล้ว', 'success');
+          } else if (preset === 'mother-laws') {
+            state.type = 'LAW';
+            filterType.value = 'LAW';
+            state.searchQuery = '๒๕๖๒';
+            searchInput.value = '๒๕๖๒';
+            btnClearSearch.classList.remove('hidden');
+            state.selectedDocId = 'LAW-NSC-001-2562';
+          } else if (preset === 'triup') {
+            state.cluster = 'A4';
+            filterCluster.value = 'A4';
+            state.selectedDocId = 'LAW-REL-004-2564';
+          } else if (preset === 'budget-csrp') {
+            state.cluster = 'A2';
+            filterCluster.value = 'A2';
+            state.org = 'CSRP';
+            filterOrg.value = 'CSRP';
+            state.selectedDocId = 'ANN-CSRP-003-2566';
+          } else if (preset === 'org-manual') {
+            state.searchQuery = 'ORG';
+            searchInput.value = 'ORG';
+            btnClearSearch.classList.remove('hidden');
+            state.selectedDocId = 'GUIDE-TSRI-002-2568';
+          }
+          renderDocList();
+          renderDetailPanel();
+          renderBasketPanel();
+        });
+      });
+
+      // Delegated clicks on Document Cards
+      document.getElementById('doc-list-container').addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-action="toggle-basket"]');
+        if (toggleBtn) {
+          e.stopPropagation();
+          toggleBasketItem(toggleBtn.getAttribute('data-code'));
+          return;
+        }
+
+        const card = e.target.closest('.doc-card');
+        if (card) {
+          state.selectedDocId = card.getAttribute('data-code');
+          renderDocList();
+          renderDetailPanel();
+        }
+      });
+
+      // Basket reorder & remove actions
+      document.getElementById('basket-items-list').addEventListener('click', (e) => {
+        const moveBtn = e.target.closest('[data-basket-move]');
+        if (moveBtn) {
+          const dir = moveBtn.getAttribute('data-basket-move');
+          const idx = parseInt(moveBtn.getAttribute('data-idx'), 10);
+          if (dir === 'up' && idx > 0) {
+            [state.basket[idx - 1], state.basket[idx]] = [state.basket[idx], state.basket[idx - 1]];
+          } else if (dir === 'down' && idx < state.basket.length - 1) {
+            [state.basket[idx + 1], state.basket[idx]] = [state.basket[idx], state.basket[idx + 1]];
+          }
+          renderBasketPanel();
+          return;
+        }
+
+        const removeBtn = e.target.closest('[data-basket-remove]');
+        if (removeBtn) {
+          toggleBasketItem(removeBtn.getAttribute('data-basket-remove'));
+        }
+      });
+
+      document.getElementById('btn-clear-basket').addEventListener('click', () => {
+        state.basket = [];
+        renderDocList();
+        renderBasketPanel();
+        showToast('ล้างรายการในชุดเชิงอรรถรวมเรียบร้อยแล้ว', 'success');
+      });
+
+      document.getElementById('btn-load-sample-basket').addEventListener('click', () => {
+        state.basket = [
+          'ANN-NSC-002-2564',
+          'ANN-NSC-003-2566',
+          'ANN-NSC-004-2567',
+          'ANN-NSC-005-2568',
+          'ANN-NSC-006-2569'
+        ];
+        renderDocList();
+        renderBasketPanel();
+        showToast('เพิ่มประกาศจัดประเภทหน่วยงานทั้ง ๕ ฉบับเข้าชุดเรียบร้อยแล้ว', 'success');
+      });
+
+      // Single Copy Buttons
+      document.getElementById('btn-copy-single-body').addEventListener('click', () => {
+        const text = document.getElementById('preview-single-body').textContent;
+        copyTextToClipboard(text, 'ข้อความสรุปเข้าเนื้อหารายงาน');
+      });
+
+      document.getElementById('btn-copy-single-footnote').addEventListener('click', () => {
+        const text = document.getElementById('preview-single-footnote').textContent;
+        copyTextToClipboard(text, 'เชิงอรรถรายฉบับ (Footnote)');
+      });
+
+      // Group Copy Buttons
+      document.getElementById('btn-copy-group-body').addEventListener('click', () => {
+        const text = document.getElementById('preview-group-body').textContent;
+        copyTextToClipboard(text, 'ข้อความเกริ่นนำในเนื้อหาหลัก');
+      });
+
+      document.getElementById('btn-copy-group-footnote').addEventListener('click', () => {
+        const text = document.getElementById('preview-group-footnote').textContent;
+        copyTextToClipboard(text, 'ข้อความเชิงอรรถรวมทั้งชุด');
+      });
+
+      // Initial Render
+      renderDocList();
+      renderDetailPanel();
+      renderBasketPanel();
+    });
+  </script>
+</body>
+</html>

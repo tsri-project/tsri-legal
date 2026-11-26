@@ -1,0 +1,17 @@
+{
+  "name": "tsri-legal-search-org68f5004",
+  "version": "1.0.0",
+  "description": "ระบบสืบค้นเอกสารกฎหมายและข้อกำหนด สกสว. (๑๐๐ รายการ) โครงการ ORG68F5004",
+  "scripts": {
+    "dev": "npx serve -s . -l 3000",
+    "sync-data": "python3 scripts/sync_excel_to_json.py"
+  },
+  "keywords": [
+    "TSRI",
+    "สกสว",
+    "Legal-Research",
+    "ORG68F5004",
+    "ISO-15489"
+  ],
+  "author": "คณะผู้วิจัยโครงการ ORG68F5004"
+}
