@@ -112,16 +112,72 @@ def parse_sections(raw_txt):
 
 def extract_full_formal_title(doc_id, raw_txt, fname):
     first_line = raw_txt.split("\n")[0].strip() if raw_txt else ""
+    candidate = ""
     if ":" in first_line:
-        candidate = first_line.split(":")[0].strip()
-        if any(candidate.startswith(p) for p in ["พระราชบัญญัติ", "ระเบียบ", "ประกาศ", "ข้อบังคับ", "คำสั่ง", "แนวทาง", "คู่มือ", "กระบวนการ", "รายงาน", "แผนภาพ", "เอกสารแนบท้าย"]):
-            return to_thai_digits(candidate)
-    if not fname:
-        fname = doc_id
-    if "_" in fname:
-        fname = fname.split("_", 1)[1]
-    fname = fname.replace("-", " ").replace("พรบ.", "พระราชบัญญัติ")
-    return to_thai_digits(fname)
+        cand = first_line.split(":")[0].strip()
+        if any(cand.startswith(p) for p in ["พระราชบัญญัติ", "ระเบียบ", "ประกาศ", "ข้อบังคับ", "คำสั่ง", "แนวทาง", "คู่มือ", "กระบวนการ", "รายงาน", "แผนภาพ", "เอกสารแนบท้าย"]):
+            candidate = cand
+    if not candidate:
+        if not fname:
+            fname = doc_id
+        if "_" in fname:
+            fname = fname.split("_", 1)[1]
+        fname = fname.replace("-", " ").replace("พรบ.", "พระราชบัญญัติ")
+        candidate = fname
+        
+    candidate = re.sub(r"\s*มีรายละเอียดการวิเคราะห์และสรุปเนื้อหาตามโครงสร้างที่กำหนด ดังนี้\s*", "", candidate)
+    return to_thai_digits(candidate.strip())
+
+def clean_citation_source(doc_id, s, t):
+    if not s:
+        return ""
+    s = s.strip()
+    
+    # 1. Gazette (ราชกิจจานุเบกษา)
+    if "ราชกิจจานุเบกษา" in s:
+        idx = s.find("ราชกิจจานุเบกษา")
+        sub = s[idx:].strip()
+        sub = re.sub(r"\s*อาศัยอำนาจ.*$", "", sub)
+        sub = re.sub(r"\s*ตามมาตรา.*$", "", sub)
+        return to_thai_digits(sub.rstrip("."))
+        
+    # 2. Orders (สั่ง ณ วันที่ ...)
+    if "สั่ง ณ วันที่" in s:
+        m = re.search(r"(สั่ง ณ วันที่\s+[๐-๙0-9a-zA-Zก-๙\s\.]+?)(?:\s+(?:ตาม|อาศัย|ข้อ|$))", s)
+        if m:
+            return to_thai_digits(m.group(1).strip().rstrip("."))
+            
+    # 3. Announcements (ประกาศ ณ วันที่ ...)
+    if "ประกาศ ณ วันที่" in s:
+        m = re.search(r"(ประกาศ ณ วันที่\s+[๐-๙0-9a-zA-Zก-๙\s\.]+?)(?:\s+(?:ตาม|อาศัย|ข้อ|พ\.ร\.บ\.|$))", s)
+        if m:
+            return to_thai_digits(m.group(1).strip().rstrip("."))
+        idx = s.find("ประกาศ ณ วันที่")
+        sub = s[idx:].split("อาศัย")[0].split("ตาม")[0].strip()
+        return to_thai_digits(sub.rstrip("."))
+        
+    # 4. Contracts (สัญญาเลขที่ ...)
+    if "สัญญาเลขที่" in s or "เอกสารแนบท้ายสัญญา" in s:
+        return to_thai_digits(s.strip().rstrip("."))
+        
+    # 5. Known special documents
+    if doc_id == "GUIDE-NSC-001-2565":
+        return to_thai_digits("ประกาศ ณ วันที่ ๒๙ ธันวาคม พ.ศ. ๒๕๖๕")
+    if doc_id == "GUIDE-TSRI-001-2568":
+        return to_thai_digits("คู่มือการดำเนินการทางวินัย พนักงานและลูกจ้างของ สกสว. (กันยายน พ.ศ. ๒๕๖๘)")
+    if doc_id == "GUIDE-TSRI-003":
+        return to_thai_digits("จัดทำโดย สำนักบริหารและพัฒนาองค์กร (F๕) สกสว. วันที่ ๑ มิถุนายน พ.ศ. ๒๕๖๘")
+        
+    # 6. Redundancy filter (if source just repeats title)
+    clean_s = re.sub(r"[\s\.\(\)\-_]", "", s)
+    clean_t = re.sub(r"[\s\.\(\)\-_]", "", t)
+    if not clean_s or clean_s in clean_t or clean_t in clean_s or clean_s[:15] in clean_t:
+        return ""
+        
+    if any(k in s for k in ["คู่มือการจัดทำ", "คู่มือบริหารโครงการ", "กระบวนการทำงาน", "แผนภาพโครงสร้าง", "รายงานประเมินผล"]):
+        return ""
+        
+    return to_thai_digits(s.rstrip("."))
 
 def read_xlsx_rows(xlsx_path):
     with zipfile.ZipFile(xlsx_path, "r") as z:
@@ -248,6 +304,13 @@ def main():
             
         obj_s, auth_s, sla_s, proc_s = parse_sections(raw_txt)
         title = extract_full_formal_title(doc_id, raw_txt, fname)
+        clean_src = clean_citation_source(doc_id, source_loc, title)
+        
+        # Standard academic citation (ISO 15489 & Research Report standard)
+        if clean_src:
+            citation = f"{title}, {clean_src}."
+        else:
+            citation = f"{title}."
         
         item = {
             "id": f"R{idx+2:03d}",
@@ -258,7 +321,8 @@ def main():
             "cluster": cluster_guess,
             "cat": cat_func,
             "title": title,
-            "source": source_loc,
+            "source": clean_src if clean_src else source_loc,
+            "citation": citation,
             "rel": to_thai_digits(" | ".join(rel_map.get(doc_id, ["ฉบับหลัก / เอกสารเดี่ยว"]))),
             "obj": obj_s,
             "auth": auth_s,
