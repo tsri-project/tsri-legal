@@ -243,13 +243,13 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold mb-1">
-              โหมด ๒ • ศูนย์การเรียนรู้กฎหมายและสมรรถนะ ๓๐:๗๐
+              โหมด ๒ • ศูนย์การเรียนรู้ LMS สกสว.
             </span>
-            <h2 class="text-base sm:text-xl font-bold">สื่อการเรียนรู้แยกตาม ๓ กลุ่มเป้าหมาย สกสว.</h2>
+            <h2 class="text-base sm:text-xl font-bold">สื่อการเรียนรู้แยกตาม ๓ กลุ่มเป้าหมาย</h2>
           </div>
-          <div id="quizScorePill" class="px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs font-semibold text-emerald-300">
-            คะแนนทดสอบ: ๐ / ๑๕
-          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs font-semibold text-amber-300">
+            LMS Learning Hub
+          </span>
         </div>
 
         <!-- 3 Target Group Selector Cards -->
@@ -261,61 +261,85 @@
       <!-- Selected Target Group Banner -->
       <div id="groupFocusBanner" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-3.5 sm:p-4"></div>
 
-      <!-- Mode 2 Sub-tabs -->
+      <!-- Mode 2 Sub-tabs (2 Sub-tabs: LMS Clips + Infographics & E-Books) -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         <button id="subTabClips" onclick="switchLearnSubTab('clips')"
           class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-900 text-white shadow-sm">
-          🎬 วิดีโอการเรียนรู้ (<span id="countClips">๑๕</span>)
+          🎬 คลิปวิดีโอ LMS (<span id="countClips">๑๕</span>)
         </button>
         <button id="subTabMedia" onclick="switchLearnSubTab('media')"
           class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">
-          📘 คัมภีร์ &amp; อินโฟกราฟิก (<span id="countMedia">๑๐</span>)
-        </button>
-        <button id="subTabExam" onclick="switchLearnSubTab('exam')"
-          class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">
-          📝 แบบทดสอบสมรรถนะ (<span id="countExam">๑๕</span>)
+          🖼️ อินโฟกราฟิก &amp; คู่มือ E-Book (<span id="countMedia">๑๐</span>)
         </button>
       </div>
 
-      <!-- Sub-view 1: Clips -->
-      <div id="learnClipsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      <!-- Sub-view 1: LMS Video Clips -->
+      <div id="learnClipsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-      <!-- Sub-view 2: Playbooks & Infographics -->
-      <div id="learnMediaGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-
-      <!-- Sub-view 3: Interactive Scenario Exam -->
-      <div id="learnExamList" class="hidden space-y-4"></div>
+      <!-- Sub-view 2: Infographics (Images) & Manuals (PDF E-Book Mockup) -->
+      <div id="learnMediaGrid" class="hidden space-y-6"></div>
     </main>
   </div>
 
-  <!-- Clip Storyboard Modal -->
-  <div id="clipModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 bg-slate-900 text-white flex items-start justify-between gap-3">
+  <!-- LMS Video Player Modal -->
+  <div id="clipModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-start justify-between gap-3">
         <div>
           <span id="modalClipCode" class="inline-block px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[11px] font-bold mb-1"></span>
           <h3 id="modalClipTitle" class="text-sm sm:text-base font-bold leading-snug"></h3>
         </div>
         <button onclick="closeClipModal()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-bold">✕</button>
       </div>
-      <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
+        <!-- 16:9 LMS Video Player Container -->
+        <div id="modalVideoPlayer" class="aspect-video w-full rounded-xl bg-slate-950 border border-slate-800 overflow-hidden flex flex-col items-center justify-center text-white relative"></div>
         <div class="flex flex-wrap gap-2">
           <span id="modalClipDuration" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 font-semibold text-xs"></span>
           <span id="modalClipRole" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-semibold text-xs"></span>
-          <span id="modalClipRatio" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 font-semibold text-xs"></span>
-        </div>
-        <div>
-          <div class="font-bold text-slate-800 mb-1">วัตถุประสงค์การเรียนรู้</div>
-          <p id="modalClipObj" class="text-slate-600 leading-relaxed"></p>
-        </div>
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-          <div class="font-bold text-slate-800 mb-1">โครงเรื่อง (Storyboard &amp; ประเด็นหลัก)</div>
-          <p id="modalClipStory" class="text-slate-700 leading-relaxed whitespace-pre-line"></p>
         </div>
         <div>
           <div class="font-bold text-slate-800 mb-1.5">กฎหมายที่เกี่ยวข้อง (แตะเพื่อเปิดดูในโหมด ๑)</div>
           <div id="modalClipDocs" class="flex flex-wrap gap-1.5"></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Infographic Image Lightbox Modal -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="infoModalCode" class="px-2 py-0.5 rounded bg-emerald-500 text-slate-950 text-[11px] font-bold shrink-0"></span>
+          <h3 id="infoModalTitle" class="text-xs sm:text-sm font-bold truncate"></h3>
+        </div>
+        <button onclick="closeInfoModal()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-bold shrink-0">✕</button>
+      </div>
+      <div id="infoModalBody" class="p-4 sm:p-6 overflow-y-auto bg-slate-100 flex-1 flex flex-col items-center"></div>
+    </div>
+  </div>
+
+  <!-- PDF / E-Book Reader Mockup Modal -->
+  <div id="ebookModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5">
+    <div class="bg-slate-800 w-full max-w-3xl rounded-2xl shadow-2xl h-[88vh] flex flex-col overflow-hidden border border-slate-700">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2 border-b border-slate-700">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="ebookModalCode" class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[11px] font-bold shrink-0"></span>
+          <h3 id="ebookModalTitle" class="text-xs sm:text-sm font-bold truncate"></h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="hidden sm:inline-block px-2 py-0.5 rounded bg-slate-800 border border-slate-600 text-[11px] text-slate-300">PDF E-Book Mockup</span>
+          <button onclick="closeEbookModal()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-bold">✕</button>
+        </div>
+      </div>
+      <!-- E-Book Reader Page Canvas -->
+      <div id="ebookPageCanvas" class="flex-1 overflow-y-auto p-4 sm:p-8 flex justify-center bg-slate-700/60"></div>
+      <!-- E-Book Bottom Controls -->
+      <div class="px-4 py-2.5 bg-slate-900 text-white border-t border-slate-700 flex items-center justify-between text-xs">
+        <button onclick="turnEbookPage(-1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 font-semibold transition">← หน้าก่อน</button>
+        <span id="ebookPageIndicator" class="font-bold text-amber-400">หน้า ๑ / ๔</span>
+        <button onclick="turnEbookPage(1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 font-semibold transition">หน้าถัดไป →</button>
       </div>
     </div>
   </div>
@@ -350,8 +374,9 @@
 
     let currentMode = 'search'; // 'search' | 'learn'
     let selectedGroup = 'ALL'; // 'ALL' | 'G1' | 'G2' | 'G3'
-    let currentLearnSubTab = 'clips'; // 'clips' | 'media' | 'exam'
-    let examAnswers = {}; // { item_id: selectedIndex }
+    let currentLearnSubTab = 'clips'; // 'clips' | 'media'
+    let currentEbook = null;
+    let currentEbookPage = 1;
     let deferredPrompt = null;
 
     const thaiDigits = ['๐','๑','๒','๓','๔','๕','๖','๗','๘','๙'];
@@ -670,7 +695,7 @@
       if (rerender) renderList();
     }
 
-    // ==================== MODE 2: LEARNING HUB (3 TARGET GROUPS) ====================
+    // ==================== MODE 2: LEARNING HUB (LMS 3 TARGET GROUPS) ====================
     function selectTargetGroup(gid) {
       selectedGroup = gid;
       renderLearningHub();
@@ -678,8 +703,8 @@
 
     function switchLearnSubTab(tab) {
       currentLearnSubTab = tab;
-      const tabs = { clips: 'subTabClips', media: 'subTabMedia', exam: 'subTabExam' };
-      const views = { clips: 'learnClipsGrid', media: 'learnMediaGrid', exam: 'learnExamList' };
+      const tabs = { clips: 'subTabClips', media: 'subTabMedia' };
+      const views = { clips: 'learnClipsGrid', media: 'learnMediaGrid' };
 
       Object.keys(tabs).forEach(k => {
         const btn = document.getElementById(tabs[k]);
@@ -698,14 +723,14 @@
       if (!learningHub) return;
       const groups = learningHub.target_groups;
 
-      // 1. Target Group Selector Cards
+      // 1. Target Group Selector Cards (No ratios/percentages)
       const gridEl = document.getElementById('targetGroupGrid');
       const allActive = selectedGroup === 'ALL';
       let cardsHtml = `
         <button onclick="selectTargetGroup('ALL')" class="text-left p-3 rounded-xl border transition ${allActive ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-md' : 'bg-slate-800/70 text-slate-200 border-slate-700 hover:bg-slate-800'}">
           <div class="text-[11px] font-bold opacity-80">ภาพรวมทั้งองค์กร</div>
           <div class="text-xs sm:text-sm font-bold mt-0.5">ทุกกลุ่มเป้าหมาย (๓ กลุ่ม)</div>
-          <div class="text-[11px] mt-1 opacity-85">๑๕ คลิป • ๑๐ สื่อ • ๑๕ ข้อ</div>
+          <div class="text-[11px] mt-1 opacity-85">๑๕ คลิป • ๘ อินโฟฯ • ๒ คู่มือ</div>
         </button>
       `;
 
@@ -713,44 +738,32 @@
         const active = selectedGroup === g.id;
         return `
           <button onclick="selectTargetGroup('${g.id}')" class="text-left p-3 rounded-xl border transition ${active ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-md' : 'bg-slate-800/70 text-slate-200 border-slate-700 hover:bg-slate-800'}">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-[11px] font-bold opacity-85">${g.code}</span>
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${active ? 'bg-slate-950 text-amber-400' : 'bg-slate-700 text-amber-300'}">${g.ratio}</span>
-            </div>
-            <div class="text-xs sm:text-sm font-bold mt-0.5 line-clamp-1">${g.short_name}</div>
+            <div class="text-[11px] font-bold opacity-85">${g.code}</div>
+            <div class="text-xs sm:text-sm font-bold mt-0.5 line-clamp-1">${g.name}</div>
             <div class="text-[11px] mt-1 opacity-85 line-clamp-1">${g.roles}</div>
           </button>
         `;
       }).join('');
       gridEl.innerHTML = cardsHtml;
 
-      // 2. Group Focus Banner
+      // 2. Concise Group Banner (No research-team descriptions or ratios)
       const bannerEl = document.getElementById('groupFocusBanner');
       if (selectedGroup === 'ALL') {
         bannerEl.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <div class="text-xs font-bold text-blue-900">มุมมองบูรณาการทั้ง ๓ กลุ่มเป้าหมาย</div>
-              <p class="text-xs text-slate-600 mt-0.5">เลือกกลุ่มเป้าหมายด้านบนเพื่อกรองสื่อวิดีโอ คัมภีร์กฎหมาย อินโฟกราฟิก และแบบทดสอบสมรรถนะให้ตรงกับบทบาทของท่าน</p>
-            </div>
-            <span class="shrink-0 self-start px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">สัดส่วนมาตรฐาน ๓๐:๗๐</span>
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-bold text-slate-900">คลังสื่อการเรียนรู้ LMS — แสดงผลครบทั้ง ๓ กลุ่มเป้าหมาย</div>
+            <span class="shrink-0 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 text-[11px] font-bold">LMS Ready</span>
           </div>
         `;
       } else {
         const g = groups.find(x => x.id === selectedGroup);
         bannerEl.innerHTML = `
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-400 text-xs font-bold">${g.code}</span>
-                <h3 class="text-sm font-bold text-slate-900">${g.name}</h3>
-              </div>
-              <p class="text-xs text-slate-600 mt-1">${g.description}</p>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-400 text-xs font-bold">${g.code}</span>
+              <h3 class="text-sm font-bold text-slate-900">${g.name}</h3>
             </div>
-            <div class="shrink-0 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 text-xs">
-              <div class="font-bold text-slate-700">สัดส่วนกฎหมาย : ปฏิบัติงาน</div>
-              <div class="text-blue-900 font-bold mt-0.5">${g.ratio}</div>
-            </div>
+            <span class="text-xs text-slate-500">${g.roles}</span>
           </div>
         `;
       }
@@ -758,115 +771,123 @@
       // Filter datasets
       const clips = learningHub.clips.filter(c => selectedGroup === 'ALL' || c.target_group_id === selectedGroup);
       const media = learningHub.playbooks_and_infographics.filter(m => selectedGroup === 'ALL' || m.target_group_ids.includes(selectedGroup));
-      const exams = learningHub.exam_items.filter(e => selectedGroup === 'ALL' || e.target_group_id === selectedGroup);
+      const infographics = media.filter(m => m.media_format === 'infographic');
+      const ebooks = media.filter(m => m.media_format === 'ebook');
 
       document.getElementById('countClips').textContent = toThaiNum(clips.length);
       document.getElementById('countMedia').textContent = toThaiNum(media.length);
-      document.getElementById('countExam').textContent = toThaiNum(exams.length);
 
-      // Render Clips
+      // Render LMS Video Cards (Clean, no research explanations)
       document.getElementById('learnClipsGrid').innerHTML = clips.map(c => {
         const isLong = c.format_duration.includes('คลิปยาว');
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 flex flex-col justify-between hover:border-blue-300 transition">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col justify-between hover:border-blue-400 transition group">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-bold">${c.clip_code}</span>
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${isLong ? 'bg-amber-100 text-amber-900' : 'bg-blue-50 text-blue-800'}">${c.format_duration}</span>
+              <!-- LMS 16:9 Video Thumbnail Mockup -->
+              <div onclick="openClipModal('${c.clip_code}')" class="aspect-video bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 relative flex items-center justify-center cursor-pointer">
+                <div class="w-12 h-12 rounded-full bg-amber-500/95 group-hover:scale-110 transition flex items-center justify-center text-slate-950 shadow-lg pl-0.5">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-slate-950/80 text-amber-400 text-[10px] font-bold">${c.clip_code}</span>
+                <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-slate-950/80 text-white text-[10px] font-semibold">${c.format_duration}</span>
               </div>
-              <div class="text-[11px] text-slate-500 mb-1">${c.cluster} • <strong class="text-slate-700">${c.target_role}</strong></div>
-              <h4 class="text-sm font-bold text-slate-900 leading-snug mb-2">${c.title}</h4>
-              <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed">${c.learning_objective}</p>
+              <div class="p-4">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-[11px] font-semibold text-blue-900 truncate">${c.target_role}</span>
+                  <span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-bold ${isLong ? 'bg-amber-100 text-amber-900' : 'bg-emerald-50 text-emerald-800'}">เตรียมอัปโหลดคลิป</span>
+                </div>
+                <h4 class="text-sm font-bold text-slate-900 leading-snug line-clamp-2">${c.title}</h4>
+                <div class="text-[11px] text-slate-500 mt-1.5">${c.cluster}</div>
+              </div>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-              <span class="text-[11px] text-slate-500 font-medium">สัดส่วน ${c.ratio}</span>
+            <div class="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400 font-medium">LMS Video</span>
               <button onclick="openClipModal('${c.clip_code}')" class="px-3 py-1.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold transition">
-                ดู Storyboard →
+                ▶ เปิดเล่นคลิป
               </button>
             </div>
           </div>
         `;
       }).join('');
 
-      // Render Playbooks & Infographics
-      document.getElementById('learnMediaGrid').innerHTML = media.map(m => {
-        const isPlaybook = m.media_code.startsWith('PLAYBOOK');
-        const docs = (m.linked_docs || '').split(',').map(s => s.trim()).filter(Boolean);
-        return `
-          <div class="bg-white rounded-2xl border ${isPlaybook ? 'border-amber-300 bg-amber-50/20' : 'border-slate-200'} shadow-xs p-4 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${isPlaybook ? 'bg-amber-500 text-slate-950' : 'bg-emerald-100 text-emerald-900'}">${m.media_code}</span>
-              <span class="text-[11px] text-slate-500 font-medium">${m.scope_clusters}</span>
-            </div>
-            <h4 class="text-sm font-bold text-slate-900">${m.media_type}</h4>
-            <div class="text-[11px] text-blue-900 font-semibold">กลุ่มเป้าหมาย: ${m.target_audience}</div>
-            <p class="text-xs text-slate-600 leading-relaxed">${m.core_content}</p>
-            <div class="pt-2 flex flex-wrap gap-1.5">
-              ${docs.map(d => `<button onclick="jumpToLawFromLearn('${d}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-900 text-[11px] font-semibold transition">${d} ↗</button>`).join('')}
-            </div>
+      // Render Media View: Section 1 (Infographics as Images) + Section 2 (Manuals as PDF E-Book Mockup)
+      let mediaHtml = '';
+
+      // Section 1: Infographics
+      mediaHtml += `
+        <section class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">🖼️ อินโฟกราฟิก (รูปภาพพร้อมกดดู — ${toThaiNum(infographics.length)} ชิ้น)</h3>
           </div>
-        `;
-      }).join('');
-
-      // Render Exam Items
-      document.getElementById('learnExamList').innerHTML = exams.map(ex => {
-        const chosen = examAnswers[ex.item_id];
-        const answered = chosen !== undefined;
-        const isCorrect = answered && ex.options[chosen] === ex.correct_answer;
-
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-400 text-xs font-bold">${ex.item_id}</span>
-                <span class="text-xs font-semibold text-slate-600">${ex.cluster_clip}</span>
-              </div>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-medium">${ex.target_role}</span>
-            </div>
-            <p class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed">${ex.scenario_stem}</p>
-            <div class="space-y-2">
-              ${ex.options.map((opt, idx) => {
-                let cls = 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800';
-                if (answered) {
-                  if (opt === ex.correct_answer) {
-                    cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
-                  } else if (idx === chosen) {
-                    cls = 'border-rose-400 bg-rose-50 text-rose-900';
-                  } else {
-                    cls = 'border-slate-200 bg-white text-slate-400';
-                  }
-                }
-                return `
-                  <button onclick="answerExam('${ex.item_id}', ${idx})" class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition ${cls}">
-                    ${opt}
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            ${infographics.map(inf => `
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col justify-between hover:border-emerald-400 transition group">
+                <div onclick="openInfoModal('${inf.media_code}')" class="aspect-[4/3] bg-gradient-to-br from-emerald-50 via-teal-50 to-blue-50 border-b border-slate-100 p-3 flex flex-col justify-between cursor-pointer relative">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-bold">${inf.media_code}</span>
+                    <span class="px-2 py-0.5 rounded bg-white/90 text-slate-700 text-[10px] font-bold shadow-xs">IMAGE</span>
+                  </div>
+                  <div class="my-auto flex flex-col items-center justify-center text-center gap-1.5 py-2">
+                    <div class="w-10 h-10 rounded-xl bg-white shadow-xs border border-emerald-200 flex items-center justify-center text-emerald-700">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="text-[11px] font-bold text-slate-800 line-clamp-2 px-1">${inf.scope_clusters}</div>
+                  </div>
+                  <div class="text-[10px] text-emerald-800 font-semibold text-center group-hover:underline">แตะเพื่อดูรูปภาพขนาดเต็ม 🔍</div>
+                </div>
+                <div class="p-3.5 space-y-2">
+                  <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${inf.media_type}</h4>
+                  <div class="text-[11px] text-slate-500 truncate">${inf.target_audience}</div>
+                  <button onclick="openInfoModal('${inf.media_code}')" class="w-full py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                    กดดูรูปภาพ
                   </button>
-                `;
-              }).join('')}
-            </div>
-            ${answered ? `
-              <div class="p-3.5 rounded-xl border text-xs leading-relaxed ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-amber-50 border-amber-200 text-amber-950'}">
-                <div class="font-bold mb-1">${isCorrect ? '✓ คำตอบถูกต้อง' : '✕ ยังไม่ถูกต้อง — เฉลย: ' + ex.correct_answer}</div>
-                <div>${ex.rationale_30_70}</div>
+                </div>
               </div>
-            ` : ''}
+            `).join('')}
           </div>
-        `;
-      }).join('');
-    }
+        </section>
+      `;
 
-    function answerExam(itemId, optIdx) {
-      examAnswers[itemId] = optIdx;
-      const total = learningHub ? learningHub.exam_items.length : 15;
-      let score = 0;
-      if (learningHub) {
-        learningHub.exam_items.forEach(ex => {
-          if (examAnswers[ex.item_id] !== undefined && ex.options[examAnswers[ex.item_id]] === ex.correct_answer) {
-            score++;
-          }
-        });
-      }
-      document.getElementById('quizScorePill').textContent = `คะแนนทดสอบ: ${toThaiNum(score)} / ${toThaiNum(total)}`;
-      renderLearningHub();
+      // Section 2: PDF / E-Book Manuals
+      mediaHtml += `
+        <section class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">📕 คู่มือ &amp; คัมภีร์กฎหมาย (PDF / E-Book Mockup — ${toThaiNum(ebooks.length)} เล่ม)</h3>
+          </div>
+          ${ebooks.length === 0 ? '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-400">ไม่มีคู่มือเฉพาะสำหรับกลุ่มนี้</div>' : `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${ebooks.map(eb => {
+              const docs = (eb.linked_docs || '').split(',').map(s => s.trim()).filter(Boolean);
+              return `
+                <div class="bg-white rounded-2xl border border-amber-300 shadow-xs p-4 flex gap-4 items-start">
+                  <!-- E-Book Cover Mockup -->
+                  <div onclick="openEbookModal('${eb.media_code}')" class="w-24 sm:w-28 aspect-[3/4] rounded-xl bg-gradient-to-b from-slate-900 to-blue-950 text-white p-2.5 flex flex-col justify-between shrink-0 shadow-md cursor-pointer border-l-4 border-amber-500">
+                    <span class="text-[9px] font-bold text-amber-400 uppercase tracking-wider">PDF E-BOOK</span>
+                    <div class="text-[11px] font-bold leading-snug line-clamp-4">${eb.media_type}</div>
+                    <span class="text-[9px] text-slate-300">สกสว. • ORG</span>
+                  </div>
+                  <div class="flex-1 min-w-0 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-bold">${eb.media_code}</span>
+                      <span class="text-[10px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded">PDF / E-Book</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-slate-900 leading-snug">${eb.media_type}</h4>
+                    <div class="text-[11px] text-slate-500">${eb.target_audience}</div>
+                    <div class="flex flex-wrap gap-1 pt-1">
+                      ${docs.slice(0, 3).map(d => `<button onclick="jumpToLawFromLearn('${d}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700 text-[10px] font-semibold transition">${d} ↗</button>`).join('')}
+                    </div>
+                    <button onclick="openEbookModal('${eb.media_code}')" class="mt-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-bold transition w-full sm:w-auto">
+                      📖 เปิดอ่าน E-Book (Mockup)
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>`}
+        </section>
+      `;
+
+      document.getElementById('learnMediaGrid').innerHTML = mediaHtml;
     }
 
     function openClipModal(clipCode) {
@@ -877,9 +898,23 @@
       document.getElementById('modalClipTitle').textContent = c.title;
       document.getElementById('modalClipDuration').textContent = c.format_duration;
       document.getElementById('modalClipRole').textContent = c.target_role;
-      document.getElementById('modalClipRatio').textContent = `สัดส่วน ${c.ratio}`;
-      document.getElementById('modalClipObj').textContent = c.learning_objective;
-      document.getElementById('modalClipStory').textContent = c.storyboard;
+
+      const player = document.getElementById('modalVideoPlayer');
+      if (c.video_url) {
+        player.innerHTML = `<video controls autoplay class="w-full h-full object-contain" src="${c.video_url}"></video>`;
+      } else {
+        player.innerHTML = `
+          <div class="text-center p-6 space-y-2.5">
+            <div class="w-16 h-16 mx-auto rounded-full bg-amber-500 text-slate-950 flex items-center justify-center shadow-lg pl-1">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div class="text-sm font-bold text-white">${c.clip_code} • ${c.format_duration}</div>
+            <div class="inline-block px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-amber-300 text-xs font-semibold">
+              พื้นที่เล่นวิดีโอ LMS — เตรียมอัปโหลดไฟล์คลิปจริง (.mp4)
+            </div>
+          </div>
+        `;
+      }
 
       const docs = (c.linked_docs || '').split(',').map(s => s.trim()).filter(Boolean);
       document.getElementById('modalClipDocs').innerHTML = docs.map(d =>
@@ -891,6 +926,145 @@
 
     function closeClipModal() {
       document.getElementById('clipModal').classList.add('hidden');
+      document.getElementById('modalVideoPlayer').innerHTML = '';
+    }
+
+    function openInfoModal(mediaCode) {
+      if (!learningHub) return;
+      const inf = learningHub.playbooks_and_infographics.find(x => x.media_code === mediaCode);
+      if (!inf) return;
+      document.getElementById('infoModalCode').textContent = inf.media_code;
+      document.getElementById('infoModalTitle').textContent = inf.media_type;
+
+      const body = document.getElementById('infoModalBody');
+      if (inf.file_url) {
+        body.innerHTML = `<img src="${inf.file_url}" alt="${inf.media_type}" class="max-w-full rounded-xl shadow-lg" />`;
+      } else {
+        const docs = (inf.linked_docs || '').split(',').map(s => s.trim()).filter(Boolean);
+        body.innerHTML = `
+          <div class="w-full max-w-xl bg-white rounded-2xl border-2 border-emerald-200 shadow-xl overflow-hidden">
+            <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-emerald-900 text-white p-5">
+              <div class="flex items-center justify-between text-xs text-emerald-300 font-bold mb-1">
+                <span>INFOGRAPHIC POSTER • สกสว.</span>
+                <span>${inf.media_code}</span>
+              </div>
+              <h4 class="text-base sm:text-lg font-bold leading-snug">${inf.media_type}</h4>
+              <p class="text-xs text-slate-300 mt-1">${inf.scope_clusters}</p>
+            </div>
+            <div class="p-5 space-y-4">
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="p-3 rounded-xl bg-blue-50 border border-blue-100">
+                  <div class="text-lg font-bold text-blue-900">๑</div>
+                  <div class="text-[11px] font-bold text-slate-700 mt-0.5">หลักกฎหมาย</div>
+                </div>
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
+                  <div class="text-lg font-bold text-amber-800">๒</div>
+                  <div class="text-[11px] font-bold text-slate-700 mt-0.5">ขั้นตอนปฏิบัติ</div>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                  <div class="text-lg font-bold text-emerald-800">๓</div>
+                  <div class="text-[11px] font-bold text-slate-700 mt-0.5">จุดตรวจสอบ</div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">
+                ภาพตัวอย่าง (Mockup) — พร้อมเชื่อมไฟล์รูปภาพความละเอียดสูง (.png / .jpg)
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${docs.map(d => `<button onclick="closeInfoModal(); jumpToLawFromLearn('${d}')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-bold transition">${d} ↗</button>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('infoModal').classList.add('hidden');
+    }
+
+    function openEbookModal(mediaCode) {
+      if (!learningHub) return;
+      currentEbook = learningHub.playbooks_and_infographics.find(x => x.media_code === mediaCode);
+      if (!currentEbook) return;
+      currentEbookPage = 1;
+      document.getElementById('ebookModalCode').textContent = currentEbook.media_code;
+      document.getElementById('ebookModalTitle').textContent = currentEbook.media_type;
+      renderEbookPage();
+      document.getElementById('ebookModal').classList.remove('hidden');
+    }
+
+    function closeEbookModal() {
+      document.getElementById('ebookModal').classList.add('hidden');
+    }
+
+    function turnEbookPage(delta) {
+      const next = currentEbookPage + delta;
+      if (next < 1 || next > 4) return;
+      currentEbookPage = next;
+      renderEbookPage();
+    }
+
+    function renderEbookPage() {
+      if (!currentEbook) return;
+      document.getElementById('ebookPageIndicator').textContent = `หน้า ${toThaiNum(currentEbookPage)} / ๔`;
+      const canvas = document.getElementById('ebookPageCanvas');
+      const docs = (currentEbook.linked_docs || '').split(',').map(s => s.trim()).filter(Boolean);
+
+      let pageContent = '';
+      if (currentEbookPage === 1) {
+        pageContent = `
+          <div class="h-full flex flex-col justify-between text-center py-8">
+            <div class="text-xs font-bold text-amber-700 tracking-widest uppercase">สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.)</div>
+            <div class="space-y-4 my-auto">
+              <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-900 text-amber-400 font-bold text-xl flex items-center justify-center shadow">สกสว.</div>
+              <h2 class="text-lg sm:text-2xl font-bold text-slate-900 leading-snug">${currentEbook.media_type}</h2>
+              <div class="text-xs sm:text-sm text-slate-600">${currentEbook.target_audience}</div>
+            </div>
+            <div class="text-xs text-slate-400">PDF E-Book Reader (Mockup) • ${currentEbook.media_code}</div>
+          </div>
+        `;
+      } else if (currentEbookPage === 2) {
+        pageContent = `
+          <div class="space-y-4">
+            <h3 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2">สารบัญ (Table of Contents)</h3>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+              <li class="flex justify-between border-b border-dotted border-slate-300 pb-1"><span>บทที่ ๑ กรอบอำนาจหน้าที่ตามกฎหมายแม่บท</span><span class="font-bold">หน้า ๓</span></li>
+              <li class="flex justify-between border-b border-dotted border-slate-300 pb-1"><span>บทที่ ๒ รายการกฎหมายและเอกสารอ้างอิงหลัก</span><span class="font-bold">หน้า ๔</span></li>
+              <li class="flex justify-between border-b border-dotted border-slate-300 pb-1"><span>บทที่ ๓ แนวทางปฏิบัติและจุดตรวจสอบสำคัญ</span><span class="font-bold">หน้า ๕</span></li>
+            </ul>
+          </div>
+        `;
+      } else if (currentEbookPage === 3) {
+        pageContent = `
+          <div class="space-y-3">
+            <div class="text-xs font-bold text-blue-900">บทที่ ๑ • ${currentEbook.scope_clusters}</div>
+            <h3 class="text-base font-bold text-slate-900">โครงสร้างการเชื่อมโยงกฎหมายสู่การปฏิบัติ</h3>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+              หน้าตัวอย่าง E-Book (Mockup) — พร้อมนำเข้าไฟล์ PDF ฉบับจริงของคู่มือ ${currentEbook.media_code} เพื่อเปิดอ่านและดาวน์โหลดภายในแอป
+            </div>
+          </div>
+        `;
+      } else {
+        pageContent = `
+          <div class="space-y-3">
+            <h3 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2">กฎหมายอ้างอิงในเล่ม (แตะเพื่อเปิดในโหมด ๑)</h3>
+            <div class="flex flex-wrap gap-2 pt-2">
+              ${docs.map(d => `<button onclick="closeEbookModal(); jumpToLawFromLearn('${d}')" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-bold transition">${d} ↗</button>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      canvas.innerHTML = `
+        <div class="w-full max-w-xl bg-white rounded-xl shadow-2xl p-6 sm:p-10 min-h-[520px] flex flex-col justify-between border border-slate-200">
+          ${pageContent}
+          <div class="pt-4 border-t border-slate-100 flex justify-between text-[11px] text-slate-400">
+            <span>${currentEbook.media_code}</span>
+            <span>หน้า ${toThaiNum(currentEbookPage)}</span>
+          </div>
+        </div>
+      `;
     }
 
     // ==================== BOOTSTRAP ====================
