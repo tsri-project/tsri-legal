@@ -116,7 +116,7 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
           <div class="md:col-span-5 relative flex gap-2">
             <div class="relative flex-1">
-              <input id="searchInput" type="text" placeholder="ค้นหา DOC-ID หรือ ประเภท+องค์กร (เช่น ระเบียบ สภานโยบาย, ประกาศ กสว.)..."
+              <input id="searchInput" type="text" placeholder="ค้นหาด้วยรหัส DOC-ID (เช่น LAW-NSC-001-2562, ANN-CSRP-001)..."
                 class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none" />
               <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -598,8 +598,7 @@
     }
 
     function renderList() {
-      const qRaw = document.getElementById('searchInput').value.trim();
-      const q = normSearch(qRaw);
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const cf = document.getElementById('clusterFilter').value;
       const tf = document.getElementById('typeFilter').value;
       const of = document.getElementById('orgFilter').value;
@@ -609,24 +608,7 @@
         if (tf && d.type !== tf) return false;
         if (of && d.org !== of) return false;
         if (!q) return true;
-        if (q === 'triup') {
-          return normSearch([d.code, d.title, d.obj, d.cluster, d.cat].join(' ')).includes('ใช้ประโยชน์') ||
-                 normSearch(d.code).includes('triup');
-        }
-        const secText = allSections
-          .filter(s => s.doc_code === d.code)
-          .map(s => `${s.section} ${s.actor} ${s.action} ${s.topic} ${s.conditions} ${s.evidence}`)
-          .join(' ');
-        const pdfText = allRagChunks
-          .filter(c => c.doc_code === d.code)
-          .map(c => c.text)
-          .join(' ');
-        const haystack = normSearch([
-          d.id, d.code, d.type, d.org, `${d.type || ''} ${d.org || ''}`, d.title, d.source, d.rel, d.obj, d.auth, d.sla, d.proc, d.cluster, d.cat, secText, pdfText
-        ].filter(Boolean).join(' '));
-        if (haystack.includes(q)) return true;
-        const tokens = q.split(/\s+/).filter(Boolean);
-        return tokens.length > 1 && !/^มาตรา\s+\d+$/.test(q) && tokens.every(t => haystack.includes(t));
+        return (d.code || '').toLowerCase().includes(q) || (d.id || '').toLowerCase().includes(q);
       });
 
       const listEl = document.getElementById('docList');
