@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tsri-legal-pwa-v6';
+const CACHE_NAME = 'tsri-legal-pwa-v7';
 
 const CORE_ASSETS = [
   './',

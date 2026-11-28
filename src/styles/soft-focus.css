@@ -59,6 +59,26 @@
   --focus: #714181;
 }
 
+:root[data-theme='tsri'] {
+  --bg: #f4f5f8;
+  --surface: #ffffff;
+  --surface-soft: #eaedf4;
+  --ink: #1e2842;
+  --muted: #5c6680;
+  --border: #d7dce8;
+  --primary: #31416b;
+  --on-primary: #ffffff;
+  --accent: #e85b26;
+  --on-accent: #ffffff;
+  --lilac: #e6eaf5;
+  --rose: #fdebe4;
+  --mint: #e1f0e8;
+  --sky: #e1ecf7;
+  --positive: #256847;
+  --negative: #c43b2b;
+  --focus: #e85b26;
+}
+
 * {
   box-sizing: border-box;
 }
