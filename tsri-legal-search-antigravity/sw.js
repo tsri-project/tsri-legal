@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tsri-legal-pwa-v13';
+const CACHE_NAME = 'tsri-legal-pwa-v14';
 
 const CORE_ASSETS = [
   './',
@@ -6,7 +6,8 @@ const CORE_ASSETS = [
   './favicon.png',
   './manifest.json',
   './data/laws_100.json',
-  './data/learning_hub.json'
+  './data/learning_hub.json',
+  './data/sections.json'
 ];
 
 // Install: pre-cache core shell & JSON databases

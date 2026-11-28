@@ -242,6 +242,20 @@
               </div>
               <div id="detProc" class="space-y-1 text-slate-700 leading-relaxed max-h-96 overflow-y-auto scrollbar-thin pr-1"></div>
             </div>
+
+            <!-- Section-by-Section Extraction (รายมาตรา) -->
+            <div id="detSectionsBox" class="bg-[#eef2fa]/60 p-4 rounded-2xl border border-[#cfd8ec] space-y-3" style="display: none;">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-bold text-[#31416b] text-xs flex items-center gap-1.5">
+                  <span class="w-1.5 h-4 rounded-full bg-[#e85b26]"></span>
+                  <span>การสกัดข้อกำหนดรายมาตรา</span>
+                  <span id="detSectionsCount" class="px-2 py-0.5 rounded-full bg-[#31416b] text-white text-[10px] font-bold"></span>
+                </div>
+                <input id="sectionFilterInput" type="text" oninput="renderDocSections()" placeholder="ค้นหาเลขมาตรา, ผู้มีหน้าที่, เรื่อง..."
+                  class="w-full sm:w-56 px-3 py-1.5 text-xs bg-white border border-[#cfd8ec] rounded-xl focus:ring-2 focus:ring-[#31416b] outline-none" />
+              </div>
+              <div id="detSectionsList" class="space-y-2.5 max-h-[28rem] overflow-y-auto scrollbar-thin pr-1"></div>
+            </div>
           </div>
 
           <!-- Ready-to-copy Single Citation -->
@@ -420,6 +434,7 @@
 
   <script>
     let allDocs = [];
+    let allSections = [];
     let learningHub = null;
     let selectedDoc = null;
     let bundleCodes = [];
@@ -692,6 +707,10 @@
         document.getElementById('detProcBox').style.display = 'none';
       }
 
+      const secFilter = document.getElementById('sectionFilterInput');
+      if (secFilter) secFilter.value = '';
+      renderDocSections();
+
       document.getElementById('detDriveLink').href = selectedDoc.link || '#';
       document.getElementById('btnAddToBundle').onclick = () => addToBundle(selectedDoc.code);
 
@@ -707,6 +726,56 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
       renderList();
+    }
+
+    function renderDocSections() {
+      const box = document.getElementById('detSectionsBox');
+      const list = document.getElementById('detSectionsList');
+      const countEl = document.getElementById('detSectionsCount');
+      if (!selectedDoc || !allSections.length) {
+        if (box) box.style.display = 'none';
+        return;
+      }
+
+      const docSections = allSections.filter(s => s.doc_code === selectedDoc.code);
+      if (docSections.length === 0) {
+        box.style.display = 'none';
+        return;
+      }
+
+      box.style.display = 'block';
+      const q = (document.getElementById('sectionFilterInput')?.value || '').trim().toLowerCase();
+      const filtered = q ? docSections.filter(s =>
+        [s.section, s.actor, s.action, s.topic, s.recipient, s.conditions, s.evidence]
+          .some(v => (v || '').toLowerCase().includes(q))
+      ) : docSections;
+
+      countEl.textContent = `${toThaiNum(filtered.length)} / ${toThaiNum(docSections.length)} มาตรา`;
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="p-4 text-center text-xs text-slate-500 bg-white rounded-xl border border-slate-200">ไม่พบมาตราที่ตรงกับคำค้นหา</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(s => `
+        <div class="bg-white rounded-xl border border-[#d7dce8] p-3.5 space-y-2 shadow-2xs">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-slate-100 pb-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-md bg-[#31416b] text-white text-xs font-bold">${escapeHtml(s.section)}</span>
+              ${s.page ? `<span class="px-2 py-0.5 rounded-md bg-[#f4f6fb] text-slate-600 text-[11px] font-medium">${escapeHtml(s.page)}</span>` : ''}
+            </div>
+            ${s.status ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[10px] font-bold">${escapeHtml(s.status)}</span>` : ''}
+          </div>
+          <div class="text-xs sm:text-[13px] space-y-1 text-slate-700 leading-relaxed">
+            ${s.actor ? `<div><strong class="text-[#31416b]">ผู้มีหน้าที่:</strong> ${escapeHtml(s.actor)}</div>` : ''}
+            ${s.action ? `<div><strong class="text-[#b84317]">การกระทำ:</strong> ${escapeHtml(s.action)}</div>` : ''}
+            ${s.topic ? `<div><strong class="text-slate-900">เรื่อง:</strong> ${escapeHtml(s.topic)}</div>` : ''}
+            ${s.recipient ? `<div><strong class="text-slate-900">ผู้รับเรื่อง:</strong> ${escapeHtml(s.recipient)}</div>` : ''}
+            ${s.conditions ? `<div class="bg-[#fdf0ea]/70 p-2 rounded-lg border border-[#f5cfc0] text-xs"><strong class="text-[#b84317]">เงื่อนไขและข้อยกเว้น:</strong> ${escapeHtml(s.conditions)}</div>` : ''}
+            ${s.evidence ? `<div class="bg-emerald-50/70 p-2 rounded-lg border border-emerald-200 text-xs"><strong class="text-emerald-900">หลักฐานงานจริงที่ต้องขอ:</strong> ${escapeHtml(s.evidence)}</div>` : ''}
+          </div>
+        </div>
+      `).join('');
     }
 
     function jumpToLawFromLearn(docRef) {
@@ -1202,12 +1271,14 @@
     // ==================== BOOTSTRAP ====================
     async function initApp() {
       try {
-        const [lawsRes, hubRes] = await Promise.all([
+        const [lawsRes, hubRes, secRes] = await Promise.all([
           fetch('./data/laws_100.json'),
-          fetch('./data/learning_hub.json')
+          fetch('./data/learning_hub.json'),
+          fetch('./data/sections.json')
         ]);
         allDocs = await lawsRes.json();
         learningHub = await hubRes.json();
+        allSections = await secRes.json();
 
         initFilters();
         selectDoc('LAW-NSC-001-2562', false);
