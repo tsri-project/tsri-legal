@@ -19,6 +19,11 @@ binding = "AI"
 binding = "VECTORIZE_INDEX"
 index_name = "tsri-legal-bge-m3-index"
 
+# 4. Cloudflare R2 Object Storage Vault (เก็บไฟล์ PDF กฎหมายฉบับเต็ม)
+[[r2_buckets]]
+binding = "R2_VAULT"
+bucket_name = "tsri-documents-vault"
+
 [vars]
 PROJECT_CODE = "PRJ-TSRI-2569-001"
 TOR_REFERENCE = "TOR-PROJ-001-2569"

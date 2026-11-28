@@ -78,17 +78,22 @@
         </div>
       </div>
 
-      <!-- Desktop 2-Mode Switcher -->
+      <!-- Desktop 3-Mode Switcher -->
       <nav aria-label="เลือกโหมดการใช้งาน" class="hidden md:flex items-center bg-[#243154] p-1 rounded-2xl border border-white/10">
         <button id="desktopTabSearch" onclick="switchMode('search')"
-          class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-[#e85b26] text-white shadow-sm">
+          class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-[#e85b26] text-white shadow-sm">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <span>โหมด ๑: สืบค้นกฎหมาย (๑๐๐)</span>
+          <span>โหมด ๑: สืบค้น (๑๐๐)</span>
         </button>
         <button id="desktopTabLearn" onclick="switchMode('learn')"
-          class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:text-white">
+          class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:text-white">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-          <span>โหมด ๒: ศูนย์การเรียนรู้ (๓ กลุ่มเป้าหมาย)</span>
+          <span>โหมด ๒: เรียนรู้ (๓ กลุ่ม)</span>
+        </button>
+        <button id="desktopTabRag" onclick="switchMode('rag')"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>โหมด ๓: AI PDF RAG &amp; R2</span>
         </button>
       </nav>
 
@@ -411,18 +416,102 @@
     </div>
   </div>
 
+  <!-- ==================== MODE 3: AI PDF RAG & R2 VAULT ==================== -->
+  <div id="modeRag" class="hidden flex-1 flex-col pb-24 md:pb-8">
+    <section class="bg-gradient-to-br from-[#31416b] via-[#243154] to-[#1a2440] text-white border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#e85b26]/20 border border-[#e85b26]/40 text-[#ffb599] text-[11px] font-bold mb-1">
+            โหมด ๓ • Cloudflare R2 + Vectorize (@cf/baai/bge-m3) + Workers AI
+          </span>
+          <h2 class="text-base sm:text-xl font-bold">ผู้ช่วย AI สืบค้นจากไฟล์ PDF &amp; คลังเอกสาร R2</h2>
+        </div>
+        <button id="btnSyncVectorize" onclick="ingestAllChunksToVectorize()"
+          class="px-3.5 py-2 rounded-xl bg-[#e85b26] hover:bg-[#cf4b19] text-white text-xs font-bold shadow transition">
+          ⚡ ซิงก์ ๕๒๑ ช่วง PDF เข้า Vectorize
+        </button>
+      </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto w-full px-3 sm:px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Left: AI PDF RAG Q&A (7 cols) -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl border border-[#d7dce8] shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="font-bold text-[#31416b] text-sm">ถามคำถามข้อกฎหมายจากเนื้อหา PDF ฉบับจริง</div>
+          <div class="flex gap-2">
+            <input id="ragQueryInput" type="text" placeholder="เช่น อำนาจหน้าที่ กสว. ตามมาตรา ๔๔ หรือ เงื่อนไขการใช้ประโยชน์ TRIUP ๒ ปี..."
+              onkeydown="if(event.key==='Enter') askRagAi()"
+              class="flex-1 px-3.5 py-2.5 text-sm border border-[#d7dce8] rounded-xl focus:ring-2 focus:ring-[#31416b] outline-none" />
+            <button id="btnAskRag" onclick="askRagAi()"
+              class="px-4 py-2.5 rounded-xl bg-[#31416b] hover:bg-[#243154] text-white text-xs sm:text-sm font-bold transition shrink-0">
+              ถาม AI
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <span class="text-slate-500 font-medium py-1">ตัวอย่างคำถาม:</span>
+            <button onclick="setRagSample('อำนาจหน้าที่ของ กสว. ตามมาตรา ๔๔ แห่ง พ.ร.บ.สภานโยบายฯ มีอะไรบ้าง')" class="px-2.5 py-1 rounded-lg bg-[#f4f6fb] hover:bg-[#e6eaf5] text-[#31416b] font-semibold transition">อำนาจ กสว. ม.๔๔</button>
+            <button onclick="setRagSample('พ.ร.บ.ส่งเสริมการใช้ประโยชน์ฯ TRIUP กำหนดกรอบเวลาใช้ประโยชน์และอุทธรณ์กี่วัน')" class="px-2.5 py-1 rounded-lg bg-[#fdf0ea] hover:bg-[#f9dcd0] text-[#b84317] font-semibold transition">กรอบเวลา TRIUP</button>
+            <button onclick="setRagSample('การส่งงบการเงินให้ผู้สอบบัญชีและรายงานประจำปีของ สกสว. ต้องทำภายในกี่วัน')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold transition">ส่งงบ ๙๐/๑๘๐ วัน</button>
+          </div>
+        </div>
+
+        <div id="ragAnswerCard" class="hidden bg-white rounded-2xl border border-[#d7dce8] shadow-xs p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold text-[#31416b]">คำตอบจากระบบ AI RAG (อ้างอิง PDF ใน R2)</span>
+            <span id="ragEngineBadge" class="px-2 py-0.5 rounded-md bg-[#e6eaf5] text-[#31416b] text-[10px] font-bold"></span>
+          </div>
+          <div id="ragAnswerText" class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line"></div>
+          <div id="ragCitationsBox" class="space-y-2 pt-2 border-t border-slate-100"></div>
+        </div>
+      </div>
+
+      <!-- Right: R2 Document Vault & Upload (5 cols) -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-white rounded-2xl border border-[#d7dce8] shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="font-bold text-[#31416b] text-sm">อัปโหลดไฟล์ PDF เข้าระบบ R2 (tsri-documents-vault)</div>
+          <div class="space-y-2 text-xs">
+            <input id="r2DocCodeInput" type="text" placeholder="รหัสเอกสาร (ไม่บังคับ เช่น LAW-NSC-001-2562)"
+              class="w-full px-3 py-2 border border-[#d7dce8] rounded-xl outline-none focus:ring-2 focus:ring-[#31416b]" />
+            <input id="r2FileInput" type="file" accept="application/pdf,.pdf"
+              class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#e6eaf5] file:text-[#31416b] hover:file:bg-[#d7dce8]" />
+            <button id="btnUploadR2" onclick="uploadPdfToR2()"
+              class="w-full py-2.5 rounded-xl bg-[#e85b26] hover:bg-[#cf4b19] text-white text-xs font-bold transition shadow-xs">
+              ⬆ อัปโหลด PDF ขึ้น R2
+            </button>
+            <div id="r2UploadStatus" class="text-[11px] text-slate-600"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#d7dce8] shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-[#31416b] text-sm">คลังไฟล์ PDF บน Cloudflare R2</span>
+            <button onclick="loadR2List()" class="text-xs font-bold text-[#e85b26] hover:underline">รีเฟรช</button>
+          </div>
+          <div id="r2FileList" class="divide-y divide-slate-100 max-h-96 overflow-y-auto scrollbar-thin text-xs">
+            <div class="py-4 text-center text-slate-400">กำลังโหลดรายการไฟล์จาก R2...</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
   <!-- Mobile Bottom Navigation Bar -->
   <nav aria-label="เมนูหลักด้านล่าง" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] pb-safe">
-    <div class="grid grid-cols-2 h-16">
-      <button id="mobileNavSearch" onclick="switchMode('search')" class="flex flex-col items-center justify-center gap-0.5 text-blue-900 font-bold relative">
-        <span id="mobileIndicatorSearch" class="absolute top-0 w-12 h-1 rounded-b-full bg-blue-900"></span>
+    <div class="grid grid-cols-3 h-16">
+      <button id="mobileNavSearch" onclick="switchMode('search')" class="flex flex-col items-center justify-center gap-0.5 text-[#31416b] font-bold relative">
+        <span id="mobileIndicatorSearch" class="absolute top-0 w-10 h-1 rounded-b-full bg-[#31416b]"></span>
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        <span class="text-[11px]">สืบค้นกฎหมาย (๑๐๐)</span>
+        <span class="text-[10px]">สืบค้น (๑๐๐)</span>
       </button>
       <button id="mobileNavLearn" onclick="switchMode('learn')" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium relative">
-        <span id="mobileIndicatorLearn" class="hidden absolute top-0 w-12 h-1 rounded-b-full bg-amber-500"></span>
+        <span id="mobileIndicatorLearn" class="hidden absolute top-0 w-10 h-1 rounded-b-full bg-[#e85b26]"></span>
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-        <span class="text-[11px]">ศูนย์เรียนรู้ (๓ กลุ่ม)</span>
+        <span class="text-[10px]">เรียนรู้ (๓ กลุ่ม)</span>
+      </button>
+      <button id="mobileNavRag" onclick="switchMode('rag')" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium relative">
+        <span id="mobileIndicatorRag" class="hidden absolute top-0 w-10 h-1 rounded-b-full bg-[#e85b26]"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <span class="text-[10px]">AI PDF (R2)</span>
       </button>
     </div>
   </nav>
@@ -516,46 +605,207 @@
       setAppTheme(saved);
     })();
 
-    // ==================== 2-MODE SWITCHER ====================
+    // ==================== 3-MODE SWITCHER ====================
     function switchMode(mode) {
       currentMode = mode;
-      const modeSearchEl = document.getElementById('modeSearch');
-      const modeLearnEl = document.getElementById('modeLearn');
+      const modeMap = {
+        search: { el: 'modeSearch', d: 'desktopTabSearch', m: 'mobileNavSearch', ind: 'mobileIndicatorSearch' },
+        learn: { el: 'modeLearn', d: 'desktopTabLearn', m: 'mobileNavLearn', ind: 'mobileIndicatorLearn' },
+        rag: { el: 'modeRag', d: 'desktopTabRag', m: 'mobileNavRag', ind: 'mobileIndicatorRag' }
+      };
 
-      const dSearch = document.getElementById('desktopTabSearch');
-      const dLearn = document.getElementById('desktopTabLearn');
-      const mSearch = document.getElementById('mobileNavSearch');
-      const mLearn = document.getElementById('mobileNavLearn');
-      const mIndSearch = document.getElementById('mobileIndicatorSearch');
-      const mIndLearn = document.getElementById('mobileIndicatorLearn');
+      Object.keys(modeMap).forEach(k => {
+        const cfg = modeMap[k];
+        const el = document.getElementById(cfg.el);
+        const dBtn = document.getElementById(cfg.d);
+        const mBtn = document.getElementById(cfg.m);
+        const mInd = document.getElementById(cfg.ind);
+        const active = k === mode;
 
-      if (mode === 'search') {
-        modeSearchEl.classList.remove('hidden');
-        modeLearnEl.classList.add('hidden');
+        if (el) {
+          el.classList.toggle('hidden', !active);
+          if (active && k !== 'search') el.classList.add('flex');
+        }
+        if (dBtn) {
+          dBtn.className = active
+            ? 'px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-[#e85b26] text-white shadow-sm'
+            : 'px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:text-white';
+        }
+        if (mBtn && mInd) {
+          mBtn.className = active
+            ? 'flex flex-col items-center justify-center gap-0.5 text-[#e85b26] font-bold relative'
+            : 'flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium relative';
+          mInd.classList.toggle('hidden', !active);
+        }
+      });
 
-        dSearch.className = 'px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-[#e85b26] text-white shadow-sm';
-        dLearn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:text-white';
-
-        mSearch.className = 'flex flex-col items-center justify-center gap-0.5 text-[#31416b] font-bold relative';
-        mLearn.className = 'flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium relative';
-        mIndSearch.classList.remove('hidden');
-        mIndLearn.classList.add('hidden');
-      } else {
-        modeSearchEl.classList.add('hidden');
-        modeLearnEl.classList.remove('hidden');
-        modeLearnEl.classList.add('flex');
-
-        dLearn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-[#e85b26] text-white shadow-sm';
-        dSearch.className = 'px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:text-white';
-
-        mLearn.className = 'flex flex-col items-center justify-center gap-0.5 text-[#e85b26] font-bold relative';
-        mSearch.className = 'flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium relative';
-        mIndLearn.classList.remove('hidden');
-        mIndSearch.classList.add('hidden');
-
-        if (learningHub) renderLearningHub();
-      }
+      if (mode === 'learn' && learningHub) renderLearningHub();
+      if (mode === 'rag') loadR2List();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== MODE 3: AI PDF RAG & R2 VAULT ====================
+    function setRagSample(q) {
+      document.getElementById('ragQueryInput').value = q;
+      askRagAi();
+    }
+
+    async function askRagAi() {
+      const q = document.getElementById('ragQueryInput').value.trim();
+      if (!q) return;
+      const btn = document.getElementById('btnAskRag');
+      const card = document.getElementById('ragAnswerCard');
+      const ansEl = document.getElementById('ragAnswerText');
+      const citEl = document.getElementById('ragCitationsBox');
+      const badgeEl = document.getElementById('ragEngineBadge');
+
+      btn.disabled = true;
+      btn.textContent = 'กำลังค้นหา...';
+      card.classList.remove('hidden');
+      ansEl.textContent = 'กำลังค้นหาข้อมูลจากไฟล์ PDF ใน Cloudflare Vectorize & R2...';
+      citEl.innerHTML = '';
+
+      try {
+        const res = await fetch('/api/ai/query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q })
+        });
+        if (!res.ok) throw new Error('API unavailable');
+        const data = await res.json();
+        badgeEl.textContent = 'Cloudflare Vectorize + Workers AI';
+        ansEl.textContent = data.answer || 'ไม่พบคำตอบ';
+
+        const pdfCits = data.pdfCitations || [];
+        if (pdfCits.length > 0) {
+          citEl.innerHTML = `<div class="text-xs font-bold text-[#31416b] mb-1">แหล่งอ้างอิงจากไฟล์ PDF ใน R2:</div>` +
+            pdfCits.map(c => `
+              <div class="p-2.5 rounded-xl bg-[#f4f6fb] border border-[#d7dce8] text-xs space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-[#31416b]">${escapeHtml(c.doc_code)} • หน้า ${toThaiNum(c.page)}</span>
+                  <div class="flex gap-1.5">
+                    <button onclick="jumpToLawFromLearn('${escapeHtml(c.doc_code)}')" class="px-2 py-0.5 rounded bg-white border border-[#d7dce8] text-[#31416b] font-bold">ดูมาตรา</button>
+                    ${c.r2_url ? `<a href="${c.r2_url}#page=${c.page}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded bg-[#e85b26] text-white font-bold">เปิด PDF R2 ↗</a>` : ''}
+                  </div>
+                </div>
+                <p class="text-slate-600 line-clamp-2">${escapeHtml(c.text)}</p>
+              </div>
+            `).join('');
+        }
+      } catch (err) {
+        // Local fallback using data/rag_chunks.json
+        badgeEl.textContent = 'Local PDF Chunks Fallback';
+        try {
+          const chunksRes = await fetch('./data/rag_chunks.json');
+          const chunks = await chunksRes.json();
+          const words = q.toLowerCase().split(/\s+/).filter(w => w.length > 1);
+          const scored = chunks.map(ch => {
+            const t = ch.text.toLowerCase();
+            const score = words.reduce((acc, w) => acc + (t.includes(w) ? 1 : 0), 0);
+            return { ...ch, score };
+          }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 5);
+
+          if (scored.length === 0) {
+            ansEl.textContent = 'ไม่พบข้อความที่ตรงกับคำถามในคลัง PDF';
+          } else {
+            ansEl.textContent = `พบข้อความที่เกี่ยวข้องจากไฟล์ PDF จำนวน ${toThaiNum(scored.length)} ช่วง:\n\n` +
+              scored.map((s, i) => `${toThaiNum(i + 1)}. [${s.doc_code} หน้า ${toThaiNum(s.page)}] ${s.text}`).join('\n\n');
+          }
+        } catch (_) {
+          ansEl.textContent = 'ไม่สามารถเชื่อมต่อ API หรือโหลดคลัง PDF ได้';
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ถาม AI';
+      }
+    }
+
+    async function loadR2List() {
+      const listEl = document.getElementById('r2FileList');
+      try {
+        const res = await fetch('/api/r2/list');
+        if (!res.ok) throw new Error('R2 API unavailable');
+        const data = await res.json();
+        const objs = data.objects || [];
+        if (objs.length === 0) {
+          listEl.innerHTML = '<div class="py-4 text-center text-slate-400">ยังไม่มีไฟล์ใน R2 Bucket</div>';
+          return;
+        }
+        listEl.innerHTML = objs.map(o => `
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold text-[#31416b] truncate">${escapeHtml(o.key)}</div>
+              <div class="text-[11px] text-slate-400">${(o.size / 1024).toFixed(1)} KB</div>
+            </div>
+            <a href="${o.url}" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#e6eaf5] hover:bg-[#d7dce8] text-[#31416b] font-bold">
+              เปิด PDF ↗
+            </a>
+          </div>
+        `).join('');
+      } catch (_) {
+        listEl.innerHTML = '<div class="py-4 text-center text-slate-400">เชื่อมต่อ R2 API ได้เมื่อเปิดผ่าน Cloudflare Pages</div>';
+      }
+    }
+
+    async function uploadPdfToR2() {
+      const fileInput = document.getElementById('r2FileInput');
+      const codeInput = document.getElementById('r2DocCodeInput');
+      const statusEl = document.getElementById('r2UploadStatus');
+      const btn = document.getElementById('btnUploadR2');
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) {
+        statusEl.textContent = 'กรุณาเลือกไฟล์ PDF ก่อนอัปโหลด';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'กำลังอัปโหลด...';
+      statusEl.textContent = 'กำลังส่งไฟล์ไปยัง Cloudflare R2...';
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        if (codeInput.value.trim()) fd.append('doc_code', codeInput.value.trim());
+        const res = await fetch('/api/r2/upload', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Upload failed');
+        statusEl.innerHTML = `<span class="text-emerald-700 font-bold">✓ อัปโหลดสำเร็จ: ${escapeHtml(data.key)}</span>`;
+        fileInput.value = '';
+        codeInput.value = '';
+        loadR2List();
+      } catch (err) {
+        statusEl.innerHTML = `<span class="text-rose-600">อัปโหลดไม่สำเร็จ: ${escapeHtml(err.message)}</span>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⬆ อัปโหลด PDF ขึ้น R2';
+      }
+    }
+
+    async function ingestAllChunksToVectorize() {
+      const btn = document.getElementById('btnSyncVectorize');
+      btn.disabled = true;
+      try {
+        const res = await fetch('./data/rag_chunks.json');
+        const chunks = await res.json();
+        const batchSize = 25;
+        let done = 0;
+        for (let i = 0; i < chunks.length; i += batchSize) {
+          const batch = chunks.slice(i, i + batchSize);
+          btn.textContent = `กำลังซิงก์ ${toThaiNum(done)}/${toThaiNum(chunks.length)}...`;
+          const r = await fetch('/api/ai/ingest-chunks', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chunks: batch })
+          });
+          if (!r.ok) throw new Error('Ingest failed');
+          done += batch.length;
+        }
+        btn.textContent = `✓ ซิงก์ครบ ${toThaiNum(done)} ช่วงแล้ว`;
+        showToast('ซิงก์ข้อมูล PDF เข้า Vectorize สำเร็จ');
+      } catch (err) {
+        btn.textContent = '⚡ ซิงก์ ๕๒๑ ช่วง PDF เข้า Vectorize';
+        showToast('ต้องรันบน Cloudflare Pages ที่ผูก Vectorize แล้ว');
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     function toggleMobileFilters() {
