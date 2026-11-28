@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tsri-legal-app-v2';
+const CACHE_NAME = 'tsri-legal-app-v3';
 const ASSETS = [
   './',
   './index.html',
