@@ -535,14 +535,11 @@
         if (tf && d.type !== tf) return false;
         if (of && d.org !== of) return false;
         if (!q) return true;
-        return (
-          (d.code || '').toLowerCase().includes(q) ||
-          (d.title || '').toLowerCase().includes(q) ||
-          (d.source || '').toLowerCase().includes(q) ||
-          (d.obj || '').toLowerCase().includes(q) ||
-          (d.auth || '').toLowerCase().includes(q) ||
-          (d.sla || '').toLowerCase().includes(q)
-        );
+        const terms = q === 'triup' ? ['triup', 'ใช้ประโยชน์'] : [q];
+        const haystack = [
+          d.code, d.title, d.source, d.obj, d.auth, d.sla, d.proc, d.cluster, d.cat
+        ].map(x => (x || '').toLowerCase()).join(' ');
+        return terms.some(t => haystack.includes(t));
       });
 
       document.getElementById('statBadge').textContent = `${toThaiNum(filtered.length)}/${toThaiNum(allDocs.length)} รายการ`;
