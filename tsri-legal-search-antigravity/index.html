@@ -172,47 +172,67 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-              <div class="font-bold text-slate-700 mb-1">แหล่งที่มา / ราชกิจจานุเบกษา / มาตรา</div>
-              <div id="detSource" class="text-slate-600 leading-relaxed"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[13px] sm:text-sm">
+            <div class="bg-[#f4f6fb] p-3.5 rounded-2xl border border-[#d7dce8]">
+              <div class="font-bold text-[#31416b] text-xs mb-1.5 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#31416b]"></span>
+                แหล่งที่มา / ราชกิจจานุเบกษา / มาตรา
+              </div>
+              <div id="detSource" class="text-slate-700 leading-relaxed"></div>
             </div>
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-              <div class="font-bold text-slate-700 mb-1">ความสัมพันธ์ฉบับแก้ไข (Cross-Reference)</div>
-              <div id="detRel" class="text-slate-600 leading-relaxed"></div>
+            <div class="bg-[#f8f9fc] p-3.5 rounded-2xl border border-[#d7dce8]">
+              <div class="font-bold text-[#31416b] text-xs mb-1.5 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#e85b26]"></span>
+                ความสัมพันธ์ฉบับแก้ไข (Cross-Reference)
+              </div>
+              <div id="detRel" class="text-slate-700 leading-relaxed"></div>
             </div>
           </div>
 
-          <div class="space-y-3 text-xs">
-            <div>
-              <span class="font-bold text-slate-800">วัตถุประสงค์และสาระสำคัญ:</span>
-              <p id="detObj" class="text-slate-600 mt-1 leading-relaxed whitespace-pre-line"></p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div class="bg-blue-50/50 p-3 rounded-xl border border-blue-100 flex flex-col">
-                <div class="font-bold text-blue-900 mb-1">ขอบเขตอำนาจหน้าที่และผู้รับผิดชอบ</div>
-                <div id="detAuth" class="text-slate-700 leading-relaxed whitespace-pre-line max-h-72 overflow-y-auto scrollbar-thin pr-1"></div>
+          <div class="space-y-3.5 text-[13px] sm:text-sm">
+            <div class="bg-white p-4 rounded-2xl border border-[#d7dce8]">
+              <div class="font-bold text-[#31416b] text-xs uppercase tracking-wide mb-2 flex items-center gap-1.5">
+                <span class="w-1.5 h-4 rounded-full bg-[#e85b26]"></span>
+                วัตถุประสงค์และสาระสำคัญ
               </div>
-              <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-100 flex flex-col">
-                <div class="font-bold text-amber-900 mb-1">เงื่อนไขเวลาวิกฤต / เพดาน (SLA &amp; Triggers)</div>
-                <div id="detSla" class="text-slate-700 leading-relaxed whitespace-pre-line max-h-72 overflow-y-auto scrollbar-thin pr-1"></div>
+              <div id="detObj" class="space-y-1 text-slate-700 leading-relaxed"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div class="bg-[#eef2fa]/70 p-4 rounded-2xl border border-[#cfd8ec] flex flex-col">
+                <div class="font-bold text-[#31416b] text-xs mb-2 flex items-center gap-1.5">
+                  <span class="w-1.5 h-4 rounded-full bg-[#31416b]"></span>
+                  ขอบเขตอำนาจหน้าที่และผู้รับผิดชอบ
+                </div>
+                <div id="detAuth" class="space-y-1 text-slate-700 leading-relaxed max-h-80 overflow-y-auto scrollbar-thin pr-1"></div>
+              </div>
+              <div class="bg-[#fdf0ea]/80 p-4 rounded-2xl border border-[#f5cfc0] flex flex-col">
+                <div class="font-bold text-[#b84317] text-xs mb-2 flex items-center gap-1.5">
+                  <span class="w-1.5 h-4 rounded-full bg-[#e85b26]"></span>
+                  เงื่อนไขเวลาวิกฤต / เพดาน (SLA &amp; Triggers)
+                </div>
+                <div id="detSla" class="space-y-1 text-slate-700 leading-relaxed max-h-80 overflow-y-auto scrollbar-thin pr-1"></div>
               </div>
             </div>
-            <div id="detProcBox" class="bg-slate-50 p-3 rounded-xl border border-slate-200" style="display: none;">
-              <div class="font-bold text-slate-800 mb-1">กระบวนการดำเนินงานและหลักเกณฑ์สำคัญ:</div>
-              <div id="detProc" class="text-slate-700 leading-relaxed whitespace-pre-line max-h-60 overflow-y-auto scrollbar-thin pr-1"></div>
+
+            <div id="detProcBox" class="bg-[#f8f9fc] p-4 rounded-2xl border border-[#d7dce8]" style="display: none;">
+              <div class="font-bold text-[#31416b] text-xs mb-2 flex items-center gap-1.5">
+                <span class="w-1.5 h-4 rounded-full bg-[#31416b]"></span>
+                กระบวนการดำเนินงานและหลักเกณฑ์สำคัญ
+              </div>
+              <div id="detProc" class="space-y-1 text-slate-700 leading-relaxed max-h-96 overflow-y-auto scrollbar-thin pr-1"></div>
             </div>
           </div>
 
           <!-- Ready-to-copy Single Citation -->
-          <div class="bg-slate-900 text-slate-100 rounded-xl p-3.5 space-y-2">
+          <div class="bg-[#31416b] text-slate-100 rounded-2xl p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-amber-400">ข้อความอ้างอิงและเชิงอรรถรายฉบับ</span>
-              <button onclick="copySingleFootnote()" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition shrink-0">
+              <span class="text-xs font-bold text-[#ffb599]">ข้อความอ้างอิงและเชิงอรรถรายฉบับ</span>
+              <button onclick="copySingleFootnote()" class="px-3 py-1 rounded-lg bg-[#e85b26] hover:bg-[#cf4b19] text-white text-xs font-bold transition shrink-0">
                 คัดลอกเชิงอรรถ
               </button>
             </div>
-            <p id="singleFootnotePreview" class="text-xs text-slate-200 leading-relaxed font-normal"></p>
+            <p id="singleFootnotePreview" class="text-xs sm:text-[13px] text-slate-100 leading-relaxed font-normal"></p>
           </div>
         </div>
 
@@ -551,6 +571,54 @@
       }).join('');
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function formatLegalText(raw, tone = 'navy') {
+      if (!raw || !raw.trim()) return '<p class="text-slate-400">-</p>';
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const headingBorder = tone === 'orange' ? 'border-[#e85b26] text-[#b84317]' : 'border-[#31416b] text-[#31416b]';
+      const dotColor = tone === 'orange' ? 'text-[#e85b26]' : 'text-[#31416b]';
+
+      return lines.map(line => {
+        const isExplicitBullet = /^[•\-\*\u2022]/.test(line);
+        const clean = line.replace(/^[•\-\*\u2022]\s*/, '').trim();
+
+        const isSectionHeading = !isExplicitBullet && (
+          /^(?:[๑-๙\d]+\.\s*)?(?:วัตถุประสงค์|ขอบเขต|ขั้นตอน|กระบวนการ|หลักเกณฑ์|อัตราส่วน|เงื่อนไขเพิ่มเติม|บทเฉพาะกาล|รูปแบบการ|การบริหาร|การจัดทำ|การตรวจสอบ|การเปลี่ยนแปลง|การคืนเงิน|การจำหน่ายหนี้|จุดเชื่อมโยง|การโอนย้าย|องค์ประชุม|การจัดสรร)/.test(clean) && clean.length <= 95
+          || (clean.endsWith(':') && clean.length <= 85)
+        );
+
+        if (isSectionHeading) {
+          return `<div class="font-bold text-xs sm:text-[13px] bg-white/90 px-3 py-1.5 rounded-lg border-l-4 ${headingBorder} mt-2.5 first:mt-0 mb-1 shadow-2xs">${escapeHtml(clean)}</div>`;
+        }
+
+        const colonIdx = clean.indexOf(':');
+        if (isExplicitBullet || (colonIdx > 0 && colonIdx <= 55 && !clean.startsWith('http'))) {
+          if (colonIdx > 0 && colonIdx <= 55 && !clean.startsWith('http')) {
+            const label = clean.slice(0, colonIdx).trim();
+            const val = clean.slice(colonIdx + 1).trim();
+            return `
+              <div class="flex items-start gap-2 pl-1 py-0.5">
+                <span class="${dotColor} font-bold mt-0.5 shrink-0">•</span>
+                <div class="leading-relaxed"><strong class="font-bold text-slate-900">${escapeHtml(label)}:</strong> <span class="text-slate-700">${escapeHtml(val)}</span></div>
+              </div>`;
+          }
+          return `
+            <div class="flex items-start gap-2 pl-1 py-0.5">
+              <span class="${dotColor} font-bold mt-0.5 shrink-0">•</span>
+              <div class="text-slate-700 leading-relaxed">${escapeHtml(clean)}</div>
+            </div>`;
+        }
+
+        return `<p class="text-slate-700 leading-relaxed py-0.5">${escapeHtml(clean)}</p>`;
+      }).join('');
+    }
+
     function selectDoc(code, openOnMobile = false) {
       selectedDoc = allDocs.find(d => d.code === code) || allDocs[0];
       if (!selectedDoc) return;
@@ -566,18 +634,18 @@
         relElem.innerHTML = '<span class="text-slate-400">ฉบับหลัก / เอกสารเดี่ยว</span>';
       } else {
         const formatted = selectedDoc.rel.replace(/([A-Z]{2,}(?:-[A-Z0-9]+)+)/g, (m) => {
-          return `<button onclick="selectDoc('${m}', true)" class="inline-flex items-center px-1.5 py-0.5 rounded bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold transition mx-0.5 cursor-pointer">${m} ↗</button>`;
+          return `<button onclick="selectDoc('${m}', true)" class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#e6eaf5] hover:bg-[#d7dce8] text-[#31416b] font-bold transition mx-0.5 cursor-pointer">${m} ↗</button>`;
         });
         relElem.innerHTML = formatted;
       }
 
-      document.getElementById('detObj').textContent = selectedDoc.obj || '-';
-      document.getElementById('detAuth').textContent = selectedDoc.auth || '-';
-      document.getElementById('detSla').textContent = selectedDoc.sla || '-';
+      document.getElementById('detObj').innerHTML = formatLegalText(selectedDoc.obj, 'navy');
+      document.getElementById('detAuth').innerHTML = formatLegalText(selectedDoc.auth, 'navy');
+      document.getElementById('detSla').innerHTML = formatLegalText(selectedDoc.sla, 'orange');
 
       if (selectedDoc.proc) {
         document.getElementById('detProcBox').style.display = 'block';
-        document.getElementById('detProc').textContent = selectedDoc.proc;
+        document.getElementById('detProc').innerHTML = formatLegalText(selectedDoc.proc, 'navy');
       } else {
         document.getElementById('detProcBox').style.display = 'none';
       }
