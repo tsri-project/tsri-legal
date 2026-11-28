@@ -760,8 +760,17 @@
 
     function applyPreset(keyword) {
       resetFilters(false);
+      if (keyword === 'TRIUP') {
+        document.getElementById('clusterFilter').value = 'A4 ความร่วมมือและการใช้ประโยชน์';
+        renderList();
+        selectDoc('LAW-REL-004-2564', false);
+        backToMobileList();
+        return;
+      }
       document.getElementById('searchInput').value = keyword;
       renderList();
+      const firstMatch = allDocs.find(d => (d.code || '').toLowerCase().includes(keyword.toLowerCase()));
+      if (firstMatch) selectDoc(firstMatch.code, false);
       backToMobileList();
     }
 
