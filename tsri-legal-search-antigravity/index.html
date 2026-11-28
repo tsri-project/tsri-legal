@@ -435,6 +435,7 @@
   <script>
     let allDocs = [];
     let allSections = [];
+    let allRagChunks = [];
     let learningHub = null;
     let selectedDoc = null;
     let bundleCodes = [];
@@ -586,8 +587,19 @@
       orgs.forEach(o => oSel.innerHTML += `<option value="${o}">${o}</option>`);
     }
 
+    function normSearch(str) {
+      if (!str) return '';
+      let s = String(str).replace(/[๐-๙]/g, ch => String('๐๑๒๓๔๕๖๗๘๙'.indexOf(ch)));
+      s = s.toLowerCase();
+      s = s.replace(/ม\.\s*(\d+)/g, 'มาตรา $1');
+      s = s.replace(/มาตรา\s*(\d+)/g, 'มาตรา $1');
+      s = s.replace(/\s+/g, ' ').trim();
+      return s;
+    }
+
     function renderList() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const qRaw = document.getElementById('searchInput').value.trim();
+      const q = normSearch(qRaw);
       const cf = document.getElementById('clusterFilter').value;
       const tf = document.getElementById('typeFilter').value;
       const of = document.getElementById('orgFilter').value;
@@ -598,9 +610,17 @@
         if (of && d.org !== of) return false;
         if (!q) return true;
         const terms = q === 'triup' ? ['triup', 'ใช้ประโยชน์'] : [q];
-        const haystack = [
-          d.code, d.title, d.source, d.obj, d.auth, d.sla, d.proc, d.cluster, d.cat
-        ].map(x => (x || '').toLowerCase()).join(' ');
+        const secText = allSections
+          .filter(s => s.doc_code === d.code)
+          .map(s => `${s.section} ${s.actor} ${s.action} ${s.topic} ${s.conditions} ${s.evidence}`)
+          .join(' ');
+        const pdfText = allRagChunks
+          .filter(c => c.doc_code === d.code)
+          .map(c => c.text)
+          .join(' ');
+        const haystack = normSearch([
+          d.id, d.code, d.title, d.source, d.rel, d.obj, d.auth, d.sla, d.proc, d.cluster, d.cat, secText, pdfText
+        ].filter(Boolean).join(' '));
         return terms.some(t => haystack.includes(t));
       });
 
@@ -744,10 +764,9 @@
       }
 
       box.style.display = 'block';
-      const q = (document.getElementById('sectionFilterInput')?.value || '').trim().toLowerCase();
+      const q = normSearch(document.getElementById('sectionFilterInput')?.value || '');
       const filtered = q ? docSections.filter(s =>
-        [s.section, s.actor, s.action, s.topic, s.recipient, s.conditions, s.evidence]
-          .some(v => (v || '').toLowerCase().includes(q))
+        normSearch([s.section, s.actor, s.action, s.topic, s.recipient, s.conditions, s.evidence].join(' ')).includes(q)
       ) : docSections;
 
       countEl.textContent = `${toThaiNum(filtered.length)} / ${toThaiNum(docSections.length)} มาตรา`;
@@ -1284,6 +1303,15 @@
         selectDoc('LAW-NSC-001-2562', false);
         renderBundle();
         renderLearningHub();
+
+        // Load full-text PDF chunks in background for deep search
+        fetch('./data/rag_chunks.json')
+          .then(r => r.ok ? r.json() : [])
+          .then(chunks => {
+            allRagChunks = chunks;
+            if (document.getElementById('searchInput').value.trim()) renderList();
+          })
+          .catch(() => {});
       } catch (err) {
         document.getElementById('docList').innerHTML = `
           <div class="p-6 text-center text-xs text-rose-600">
