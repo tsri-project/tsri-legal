@@ -1,8 +1,9 @@
-const CACHE_NAME = 'tsri-legal-pwa-v5';
+const CACHE_NAME = 'tsri-legal-pwa-v6';
 
 const CORE_ASSETS = [
   './',
   './index.html',
+  './favicon.png',
   './manifest.json',
   './data/laws_100.json',
   './data/learning_hub.json'

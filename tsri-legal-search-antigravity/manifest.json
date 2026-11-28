@@ -13,10 +13,10 @@
   "categories": ["education", "reference", "productivity"],
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230f172a'/%3E%3Crect x='28' y='28' width='456' height='456' rx='72' fill='none' stroke='%23f59e0b' stroke-width='12'/%3E%3Ctext x='256' y='230' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='116' fill='%23f59e0b'%3E%E0%B8%AA%E0%B8%81%E0%B8%AA%E0%B8%A7.%3C/text%3E%3Ctext x='256' y='345' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='56' fill='%23f8fafc'%3E%E0%B8%81%E0%B8%8E%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%20%E0%B9%91%E0%B9%90%E0%B9%90%3C/text%3E%3C/svg%3E",
+      "src": "./favicon.png",
       "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
