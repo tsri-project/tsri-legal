@@ -104,9 +104,6 @@
         <button id="btnInstallPwa" onclick="installPwa()" class="hidden px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-bold transition shadow">
           + ติดตั้งแอป
         </button>
-        <span id="statBadge" class="bg-black/25 border border-white/15 px-2.5 py-1 rounded-full text-amber-300 text-[11px] font-medium">
-          กำลังโหลด...
-        </span>
       </div>
     </div>
   </header>
@@ -591,8 +588,6 @@
         ].map(x => (x || '').toLowerCase()).join(' ');
         return terms.some(t => haystack.includes(t));
       });
-
-      document.getElementById('statBadge').textContent = `${toThaiNum(filtered.length)}/${toThaiNum(allDocs.length)} รายการ`;
 
       const listEl = document.getElementById('docList');
       if (filtered.length === 0) {
@@ -1219,7 +1214,6 @@
         renderBundle();
         renderLearningHub();
       } catch (err) {
-        document.getElementById('statBadge').textContent = 'โหลดข้อมูลไม่สำเร็จ';
         document.getElementById('docList').innerHTML = `
           <div class="p-6 text-center text-xs text-rose-600">
             ไม่สามารถโหลดไฟล์ JSON ได้ (กรุณาเปิดผ่าน HTTP Server เช่น <code>npm run dev</code>)
