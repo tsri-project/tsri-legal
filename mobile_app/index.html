@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <title>TSRI Legal & Learning App | สกสว.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 16px); }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-0">
+
+  <!-- App Top Bar -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-bold flex items-center justify-center text-base shadow-inner shrink-0">
+          สกสว.
+        </div>
+        <div>
+          <h1 class="text-base md:text-lg font-bold leading-tight">TSRI Legal & Learning</h1>
+          <p class="text-[11px] md:text-xs text-slate-300">คลังกฎหมายและศูนย์เรียนรู้ตามอำนาจหน้าที่ (ORG๖๘F๕๐๐๔)</p>
+        </div>
+      </div>
+
+      <!-- Desktop Mode Switcher -->
+      <nav class="hidden md:flex bg-slate-800 p-1 rounded-xl border border-slate-700">
+        <button onclick="switchAppMode('library')" id="deskBtnLibrary"
+          class="px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition bg-amber-500 text-slate-950 shadow">
+          <span>📚 Library Mode (สืบค้นเอกสาร)</span>
+        </button>
+        <button onclick="switchAppMode('learning')" id="deskBtnLearning"
+          class="px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition text-slate-300 hover:text-white">
+          <span>🎓 Learning Mode (ช่องทางเรียนรู้)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MODE 1: LIBRARY MODE (สืบค้นเอกสารกฎหมาย ๑๐๐ รายการ)                 -->
+  <!-- ===================================================================== -->
+  <main id="libraryView" class="flex-1 max-w-6xl w-full mx-auto px-3 md:px-4 py-4 space-y-4">
+    <!-- Search & Filter Card -->
+    <div class="bg-white rounded-2xl p-3.5 md:p-4 shadow-sm border border-slate-200/80 space-y-3">
+      <div class="relative">
+        <input id="searchInput" type="search" placeholder="ค้นหาชื่อกฎหมาย, มาตรา, DOC-ID, อำนาจหน้าที่ หรือ SLA..."
+          class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition" />
+        <svg class="w-5 h-5 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+
+      <!-- Horizontal Scrollable Chips (Mobile-Friendly Filters) -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <select id="clusterFilter" class="px-3 py-1.5 text-xs font-medium border border-slate-300 rounded-full bg-white text-slate-700 shrink-0 outline-none">
+          <option value="">ทุกกลุ่มภารกิจ (9 Clusters)</option>
+        </select>
+        <select id="typeFilter" class="px-3 py-1.5 text-xs font-medium border border-slate-300 rounded-full bg-white text-slate-700 shrink-0 outline-none">
+          <option value="">ทุกประเภทเอกสาร</option>
+        </select>
+        <button onclick="applyPreset('LAW-')" class="px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold shrink-0 active:scale-95 transition">
+          กฎหมายแม่บท/กลาง
+        </button>
+        <button onclick="applyPreset('TRIUP')" class="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold shrink-0 active:scale-95 transition">
+          พ.ร.บ. TRIUP
+        </button>
+        <button onclick="resetFilters()" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold shrink-0 active:scale-95 transition">
+          ล้างตัวกรอง
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-100">
+        <span id="statBadge" class="font-semibold text-slate-700">กำลังโหลดข้อมูล...</span>
+        <button onclick="openBundleModal()" class="text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded-lg">
+          <span>📑 ชุดเชิงอรรถรวม (<span id="bundleCountBadge">0</span>)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Document Cards Feed (Mobile-first Card List) -->
+    <div id="docList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODE 2: LEARNING MODE (Knowledge Matrix 3 กลุ่มผู้ใช้งาน)             -->
+  <!-- ===================================================================== -->
+  <main id="learningView" class="hidden flex-1 max-w-6xl w-full mx-auto px-3 md:px-4 py-4 space-y-4">
+    <!-- Hero Banner -->
+    <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-4 md:p-6 shadow-md">
+      <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold mb-2">
+        Knowledge Matrix Learning Hub
+      </span>
+      <h2 class="text-lg md:text-2xl font-bold">ช่องทางเรียนรู้กฎหมายและอำนาจหน้าที่ สกสว.</h2>
+      <p class="text-xs md:text-sm text-slate-300 mt-1">
+        เลือกกลุ่มบทบาทหน้าที่ของคุณ เพื่อเข้าถึงสื่อการเรียนรู้ที่ออกแบบเฉพาะตามระดับการตัดสินใจและการปฏิบัติงาน
+      </p>
+    </div>
+
+    <!-- Step 1: Select User Group (3 Roles) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5" id="roleSelectorGrid"></div>
+
+    <!-- Step 2: Sub-mode Tabs (4 Content Categories) -->
+    <div class="bg-white rounded-2xl p-2 shadow-sm border border-slate-200 flex overflow-x-auto no-scrollbar gap-1.5" id="learningSubTabs">
+      <button onclick="switchLearningTab('all')" data-ltab="all"
+        class="ltab-btn px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition bg-slate-900 text-white">
+        ทั้งหมด (Overview)
+      </button>
+      <button onclick="switchLearningTab('videos')" data-ltab="videos"
+        class="ltab-btn px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition text-slate-600 hover:bg-slate-100">
+        🎬 คลิปวิดีโอความรู้กฎหมาย
+      </button>
+      <button onclick="switchLearningTab('infographics')" data-ltab="infographics"
+        class="ltab-btn px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition text-slate-600 hover:bg-slate-100">
+        📊 สื่อ Infographic
+      </button>
+      <button onclick="switchLearningTab('manuals')" data-ltab="manuals"
+        class="ltab-btn px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition text-slate-600 hover:bg-slate-100">
+        📘 คู่มือปฏิบัติงานตามกฎหมายฯ
+      </button>
+    </div>
+
+    <!-- Dynamic Learning Content Container -->
+    <div id="learningContentContainer" class="space-y-5"></div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR                                          -->
+  <!-- ===================================================================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-40 pb-safe">
+    <div class="grid grid-cols-2 h-16">
+      <button onclick="switchAppMode('library')" id="mobBtnLibrary"
+        class="flex flex-col items-center justify-center gap-1 text-blue-700 font-bold border-t-2 border-blue-700 bg-blue-50/40">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+        <span class="text-[11px]">Library (สืบค้น)</span>
+      </button>
+      <button onclick="switchAppMode('learning')" id="mobBtnLearning"
+        class="flex flex-col items-center justify-center gap-1 text-slate-500 font-medium border-t-2 border-transparent">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span class="text-[11px]">Learning (เรียนรู้)</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- DOCUMENT DETAIL BOTTOM SHEET / MODAL (Responsive for Mobile & Web)    -->
+  <!-- ===================================================================== -->
+  <div id="docDetailModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end md:items-center justify-center">
+    <div class="bg-white w-full md:max-w-2xl max-h-[90vh] rounded-t-3xl md:rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-slide-up">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-100 flex items-start justify-between gap-3 bg-slate-50">
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span id="mCode" class="px-2 py-0.5 rounded bg-blue-900 text-white text-[11px] font-bold"></span>
+            <span id="mType" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[11px] font-medium"></span>
+            <span id="mCluster" class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-medium"></span>
+          </div>
+          <h3 id="mTitle" class="text-sm md:text-base font-bold text-slate-900 leading-snug"></h3>
+        </div>
+        <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="p-5 overflow-y-auto space-y-4 text-xs md:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+            <div class="font-bold text-slate-700 text-xs mb-1">แหล่งที่มา / ราชกิจจานุเบกษา</div>
+            <div id="mSource" class="text-slate-600 text-xs leading-relaxed"></div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+            <div class="font-bold text-slate-700 text-xs mb-1">ความสัมพันธ์ฉบับแก้ไข</div>
+            <div id="mRel" class="text-slate-600 text-xs leading-relaxed"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-bold text-slate-800 text-xs mb-1">วัตถุประสงค์และสาระสำคัญ</div>
+          <p id="mObj" class="text-slate-600 text-xs leading-relaxed whitespace-pre-line bg-white p-3 rounded-xl border border-slate-100"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-blue-50/70 p-3 rounded-xl border border-blue-100">
+            <div class="font-bold text-blue-900 text-xs mb-1">ขอบเขตอำนาจหน้าที่</div>
+            <div id="mAuth" class="text-slate-700 text-xs leading-relaxed whitespace-pre-line"></div>
+          </div>
+          <div class="bg-amber-50/70 p-3 rounded-xl border border-amber-100">
+            <div class="font-bold text-amber-900 text-xs mb-1">เงื่อนไขเวลาวิกฤต (SLA)</div>
+            <div id="mSla" class="text-slate-700 text-xs leading-relaxed whitespace-pre-line"></div>
+          </div>
+        </div>
+
+        <!-- Ready-to-copy Footnote -->
+        <div class="bg-slate-900 text-white p-3.5 rounded-xl space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-amber-400">เชิงอรรถมาตรฐานงานวิจัย (เลขไทย)</span>
+            <button onclick="copySingleFootnote()" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold active:scale-95 transition">
+              คัดลอกเชิงอรรถ
+            </button>
+          </div>
+          <p id="mFootnote" class="text-xs text-slate-200 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Modal Action Footer -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50 grid grid-cols-2 gap-2.5 pb-safe">
+        <button id="mAddBundleBtn" class="py-2.5 px-4 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm active:scale-95 transition">
+          + เพิ่มลงชุดเชิงอรรถรวม
+        </button>
+        <a id="mDriveBtn" href="#" target="_blank" class="py-2.5 px-4 rounded-xl bg-blue-900 text-white text-xs font-bold text-center shadow-sm active:scale-95 transition">
+          เปิดไฟล์ต้นฉบับ (PDF) ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MULTI-DOCUMENT FOOTNOTE BUNDLE MODAL                                  -->
+  <!-- ===================================================================== -->
+  <div id="bundleModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end md:items-center justify-center">
+    <div class="bg-white w-full md:max-w-xl rounded-t-3xl md:rounded-2xl p-5 space-y-4 shadow-2xl animate-slide-up pb-safe">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-sm font-bold text-slate-900">ชุดรวบรวมเชิงอรรถหลายฉบับ (Multi-Document Citation)</h3>
+        <button onclick="closeBundleModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+      </div>
+      <div id="bundleChipList" class="flex flex-wrap gap-1.5 min-h-[40px] p-2.5 bg-slate-50 rounded-xl border border-slate-200"></div>
+      <textarea id="bundleOutputText" rows="4" readonly class="w-full p-3 text-xs bg-emerald-50/50 border border-emerald-200 rounded-xl text-slate-800 leading-relaxed"></textarea>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="clearBundle()" class="py-2.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">ล้างรายการ</button>
+        <button onclick="copyBundleFootnote()" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow">คัดลอกเชิงอรรถรวม</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    คัดลอกเรียบร้อยแล้ว
+  </div>
+
+  <script>
+    // Register Service Worker for Mobile PWA
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    let allDocs = [];
+    let learningData = { roles: [] };
+    let currentRoleIndex = 0;
+    let currentLearningTab = 'all';
+    let selectedDoc = null;
+    let bundleCodes = ['ANN-NSC-002-2564', 'ANN-NSC-003-2566', 'ANN-NSC-004-2567'];
+
+    const thaiDigits = ['๐','๑','๒','๓','๔','๕','๖','๗','๘','๙'];
+    const toThaiNum = (str) => String(str).replace(/\d/g, d => thaiDigits[d]);
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 2200);
+    }
+
+    // Load both JSON datasets
+    async function initApp() {
+      try {
+        const [lawsRes, learnRes] = await Promise.all([
+          fetch('data/laws_100.json'),
+          fetch('data/learning_hub.json')
+        ]);
+        allDocs = await lawsRes.json();
+        learningData = await learnRes.json();
+      } catch (err) {
+        console.error('Error loading JSON datasets:', err);
+      }
+
+      populateFilters();
+      renderDocList();
+      updateBundleUI();
+      renderLearningHub();
+    }
+
+    // Switch between Library Mode & Learning Mode
+    function switchAppMode(mode) {
+      const isLib = mode === 'library';
+      document.getElementById('libraryView').classList.toggle('hidden', !isLib);
+      document.getElementById('learningView').classList.toggle('hidden', isLib);
+
+      // Desktop Nav Styles
+      document.getElementById('deskBtnLibrary').className = isLib
+        ? 'px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition bg-amber-500 text-slate-950 shadow'
+        : 'px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition text-slate-300 hover:text-white';
+      document.getElementById('deskBtnLearning').className = !isLib
+        ? 'px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition bg-amber-500 text-slate-950 shadow'
+        : 'px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition text-slate-300 hover:text-white';
+
+      // Mobile Bottom Nav Styles
+      document.getElementById('mobBtnLibrary').className = isLib
+        ? 'flex flex-col items-center justify-center gap-1 text-blue-700 font-bold border-t-2 border-blue-700 bg-blue-50/40'
+        : 'flex flex-col items-center justify-center gap-1 text-slate-500 font-medium border-t-2 border-transparent';
+      document.getElementById('mobBtnLearning').className = !isLib
+        ? 'flex flex-col items-center justify-center gap-1 text-blue-700 font-bold border-t-2 border-blue-700 bg-blue-50/40'
+        : 'flex flex-col items-center justify-center gap-1 text-slate-500 font-medium border-t-2 border-transparent';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // LIBRARY MODE FUNCTIONS
+    // =========================================================================
+    function populateFilters() {
+      const clusters = [...new Set(allDocs.map(d => d.cluster))].sort();
+      const types = [...new Set(allDocs.map(d => d.type))].sort();
+      const cSel = document.getElementById('clusterFilter');
+      const tSel = document.getElementById('typeFilter');
+      clusters.forEach(c => cSel.innerHTML += `<option value="${c}">${c}</option>`);
+      types.forEach(t => tSel.innerHTML += `<option value="${t}">${t}</option>`);
+    }
+
+    function renderDocList() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cf = document.getElementById('clusterFilter').value;
+      const tf = document.getElementById('typeFilter').value;
+
+      const filtered = allDocs.filter(d => {
+        if (cf && d.cluster !== cf) return false;
+        if (tf && d.type !== tf) return false;
+        if (!q) return true;
+        return (
+          d.code.toLowerCase().includes(q) ||
+          d.title.toLowerCase().includes(q) ||
+          (d.source && d.source.toLowerCase().includes(q)) ||
+          (d.obj && d.obj.toLowerCase().includes(q)) ||
+          (d.auth && d.auth.toLowerCase().includes(q))
+        );
+      });
+
+      document.getElementById('statBadge').textContent = `พบเอกสาร ${toThaiNum(filtered.length)} จาก ${toThaiNum(allDocs.length)} รายการ`;
+
+      const container = document.getElementById('docList');
+      container.innerHTML = filtered.map(d => `
+        <article onclick="openDetailModal('${d.code}')"
+          class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs hover:border-blue-400 active:scale-[0.99] transition cursor-pointer flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-slate-900 text-amber-400 text-[11px] font-bold tracking-wide">${d.code}</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-medium">${d.type}</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 leading-snug line-clamp-2">${d.title}</h3>
+            <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">${d.obj || d.source || ''}</p>
+          </div>
+          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
+            <span class="text-blue-800 font-semibold truncate max-w-[65%]">${d.cluster}</span>
+            <button onclick="event.stopPropagation(); addToBundle('${d.code}')"
+              class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold transition">
+              + รวมเชิงอรรถ
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openDetailModal(code) {
+      selectedDoc = allDocs.find(d => d.code === code);
+      if (!selectedDoc) return;
+
+      document.getElementById('mCode').textContent = selectedDoc.code;
+      document.getElementById('mType').textContent = selectedDoc.type;
+      document.getElementById('mCluster').textContent = selectedDoc.cluster;
+      document.getElementById('mTitle').textContent = selectedDoc.title;
+      document.getElementById('mSource').textContent = selectedDoc.source || '-';
+      document.getElementById('mRel').textContent = selectedDoc.rel || '-';
+      document.getElementById('mObj').textContent = selectedDoc.obj || selectedDoc.proc || '-';
+      document.getElementById('mAuth').textContent = selectedDoc.auth || '-';
+      document.getElementById('mSla').textContent = selectedDoc.sla || '-';
+      document.getElementById('mDriveBtn').href = selectedDoc.link || '#';
+      document.getElementById('mAddBundleBtn').onclick = () => addToBundle(selectedDoc.code);
+
+      const fnText = selectedDoc.source
+        ? `${selectedDoc.title}, ${selectedDoc.source}.`
+        : `${selectedDoc.title}.`;
+      document.getElementById('mFootnote').textContent = fnText;
+
+      document.getElementById('docDetailModal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('docDetailModal').classList.add('hidden');
+    }
+
+    function addToBundle(code) {
+      if (!bundleCodes.includes(code)) {
+        bundleCodes.push(code);
+        updateBundleUI();
+        showToast(`เพิ่ม ${code} ลงในชุดเชิงอรรถแล้ว`);
+      } else {
+        showToast(`${code} อยู่ในชุดเชิงอรรถแล้ว`);
+      }
+    }
+
+    function removeFromBundle(code) {
+      bundleCodes = bundleCodes.filter(c => c !== code);
+      updateBundleUI();
+    }
+
+    function clearBundle() {
+      bundleCodes = [];
+      updateBundleUI();
+    }
+
+    function updateBundleUI() {
+      document.getElementById('bundleCountBadge').textContent = toThaiNum(bundleCodes.length);
+      const chipList = document.getElementById('bundleChipList');
+      if (bundleCodes.length === 0) {
+        chipList.innerHTML = '<span class="text-xs text-slate-400">ยังไม่มีรายการที่เลือก</span>';
+        document.getElementById('bundleOutputText').value = '';
+        return;
+      }
+      chipList.innerHTML = bundleCodes.map((c, i) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">
+          <span>${toThaiNum(i + 1)}. ${c}</span>
+          <button onclick="removeFromBundle('${c}')" class="text-rose-700 font-bold">×</button>
+        </span>
+      `).join('');
+
+      const titles = bundleCodes.map(c => allDocs.find(d => d.code === c)).filter(Boolean).map(d => d.title);
+      let combined = '';
+      if (titles.length === 1) combined = `ได้แก่ ${titles[0]}`;
+      else if (titles.length > 1) {
+        const last = titles[titles.length - 1];
+        combined = `ได้แก่ ${titles.slice(0, -1).join(', ')} และ${last}`;
+      }
+      document.getElementById('bundleOutputText').value = combined;
+    }
+
+    function openBundleModal() { document.getElementById('bundleModal').classList.remove('hidden'); }
+    function closeBundleModal() { document.getElementById('bundleModal').classList.add('hidden'); }
+
+    function copySingleFootnote() {
+      navigator.clipboard.writeText(document.getElementById('mFootnote').textContent);
+      showToast('คัดลอกเชิงอรรถเรียบร้อยแล้ว');
+    }
+
+    function copyBundleFootnote() {
+      const txt = document.getElementById('bundleOutputText').value;
+      if (!txt) return;
+      navigator.clipboard.writeText(txt);
+      showToast('คัดลอกเชิงอรรถรวมเรียบร้อยแล้ว');
+    }
+
+    function applyPreset(kw) {
+      resetFilters(false);
+      document.getElementById('searchInput').value = kw;
+      renderDocList();
+    }
+
+    function resetFilters(rerender = true) {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clusterFilter').value = '';
+      document.getElementById('typeFilter').value = '';
+      if (rerender) renderDocList();
+    }
+
+    // =========================================================================
+    // LEARNING MODE FUNCTIONS (Knowledge Matrix 3 กลุ่มผู้ใช้งาน)
+    // =========================================================================
+    function renderLearningHub() {
+      const roles = learningData.roles || [];
+      if (!roles.length) return;
+
+      // Render 3 Role Cards
+      const roleGrid = document.getElementById('roleSelectorGrid');
+      roleGrid.innerHTML = roles.map((r, idx) => {
+        const isSelected = idx === currentRoleIndex;
+        return `
+          <button onclick="selectRole(${idx})"
+            class="text-left p-4 rounded-2xl border-2 transition active:scale-[0.99] ${
+              isSelected
+                ? 'bg-blue-950 text-white border-amber-400 shadow-md'
+                : 'bg-white text-slate-800 border-slate-200 hover:border-blue-300'
+            }">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                isSelected ? 'bg-amber-400 text-slate-950' : 'bg-slate-100 text-slate-600'
+              }">${r.badge}</span>
+              ${isSelected ? '<span class="text-xs text-amber-400 font-bold">● กำลังเลือก</span>' : ''}
+            </div>
+            <div class="text-sm font-bold mt-1">${r.title}</div>
+            <div class="text-[11px] mt-0.5 ${isSelected ? 'text-slate-300' : 'text-slate-500'}">${r.subtitle}</div>
+          </button>
+        `;
+      }).join('');
+
+      renderLearningContent();
+    }
+
+    function selectRole(idx) {
+      currentRoleIndex = idx;
+      renderLearningHub();
+    }
+
+    function switchLearningTab(tab) {
+      currentLearningTab = tab;
+      document.querySelectorAll('.ltab-btn').forEach(btn => {
+        const active = btn.dataset.ltab === tab;
+        btn.className = active
+          ? 'ltab-btn px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition bg-slate-900 text-white'
+          : 'ltab-btn px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition text-slate-600 hover:bg-slate-100';
+      });
+      renderLearningContent();
+    }
+
+    function renderLearningContent() {
+      const role = learningData.roles[currentRoleIndex];
+      if (!role) return;
+
+      const container = document.getElementById('learningContentContainer');
+      let html = '';
+
+      // 1. คลิปวิดีโอความรู้ด้านกฎหมาย
+      if (currentLearningTab === 'all' || currentLearningTab === 'videos') {
+        html += `
+          <section class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm md:text-base font-bold text-slate-900">🎬 คลิปวิดีโอความรู้ด้านกฎหมาย (${role.title})</h3>
+              <span class="text-xs text-slate-500">${toThaiNum(role.videos.length)} รายการ</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${role.videos.map(v => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs flex flex-col">
+                  <div class="aspect-video bg-slate-900 relative">
+                    <iframe class="w-full h-full" src="${v.url}" title="${v.title}" frameborder="0" allowfullscreen></iframe>
+                  </div>
+                  <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between text-[11px] mb-1">
+                        <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-bold">${v.cluster}</span>
+                        <span class="text-slate-500 font-medium">⏱ ${v.duration}</span>
+                      </div>
+                      <h4 class="text-sm font-bold text-slate-900 leading-snug">${v.title}</h4>
+                      <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${v.summary}</p>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      // 2. สื่อ Infographic องค์ความรู้ด้านกฎหมาย
+      if (currentLearningTab === 'all' || currentLearningTab === 'infographics') {
+        html += `
+          <section class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm md:text-base font-bold text-slate-900">📊 สื่อ Infographic องค์ความรู้ด้านกฎหมาย</h3>
+              <span class="text-xs text-slate-500">${toThaiNum(role.infographics.length)} ชิ้นงาน</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${role.infographics.map(inf => `
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex items-start gap-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-lg shrink-0">
+                    🖼️
+                  </div>
+                  <div class="flex-1 space-y-1.5">
+                    <span class="text-[11px] font-bold text-amber-700">${inf.id} • ${inf.pages}</span>
+                    <h4 class="text-sm font-bold text-slate-900 leading-snug">${inf.title}</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">${inf.desc}</p>
+                    <div class="pt-1">
+                      <a href="${inf.url}" target="_blank" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">
+                        เปิดดูภาพขยาย / ดาวน์โหลด ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      // 3 & 4. คู่มือปฏิบัติงานตามกฎหมายและอำนาจหน้าที่ (กสว.) และ คู่มือเฉพาะระดับตำแหน่ง
+      if (currentLearningTab === 'all' || currentLearningTab === 'manuals') {
+        html += `
+          <section class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm md:text-base font-bold text-slate-900">📘 คู่มือปฏิบัติงานตามกฎหมายและอำนาจหน้าที่</h3>
+              <span class="text-xs text-slate-500">ฉบับรวม กสว. & ฉบับเฉพาะกลุ่มตำแหน่ง</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${role.manuals.map(m => {
+                const isGeneral = m.category === 'general_law';
+                return `
+                  <div class="bg-white rounded-2xl p-4 border-2 ${isGeneral ? 'border-blue-200' : 'border-emerald-200'} shadow-xs flex flex-col justify-between gap-3">
+                    <div>
+                      <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold mb-2 ${
+                        isGeneral ? 'bg-blue-100 text-blue-900' : 'bg-emerald-100 text-emerald-900'
+                      }">
+                        ${isGeneral ? 'คู่มือกลาง กสว. และ สกสว.' : 'คู่มือเฉพาะกลุ่มผู้ใช้งาน'}
+                      </span>
+                      <div class="text-[11px] font-semibold text-slate-400">${m.code}</div>
+                      <h4 class="text-sm font-bold text-slate-900 mt-0.5 leading-snug">${m.title}</h4>
+                      <p class="text-xs text-slate-600 mt-1">${m.pages}</p>
+                    </div>
+                    <a href="${m.url}" target="_blank"
+                      class="w-full py-2.5 px-4 rounded-xl text-center text-xs font-bold text-white transition ${
+                        isGeneral ? 'bg-blue-900 hover:bg-blue-800' : 'bg-emerald-700 hover:bg-emerald-600'
+                      }">
+                      เปิดอ่าน / ดาวน์โหลดคู่มือ (PDF) ↗
+                    </a>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    ['searchInput', 'clusterFilter', 'typeFilter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderDocList);
+      document.getElementById(id).addEventListener('change', renderDocList);
+    });
+
+    initApp();
+  </script>
+</body>
+</html>
